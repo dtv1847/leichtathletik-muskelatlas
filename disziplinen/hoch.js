@@ -1,0 +1,42 @@
+{
+const{arm}=ATLAS,up=(f=150,a=18,el=35)=>({sh:[f,a,0],el}),K={
+f1:{b:[0,0,0,18,3,20],r:[0,2,0,0,-6],ld:[16,0,0,34,-18],lg:[44,0,0,112,0],st:['D',-2.75,-1.75],ad:arm(0,88),ag:arm(6,88)},
+f2:{b:[0,0,0,46,-13,13],r:[8,-2,0,4],ld:[46,-2,0,19,-2],lg:[12,0,0,80,15],st:['D',-1.0,-.62],ad:arm(-45,70,12),ag:arm(-38,70,12)},
+f3:{b:[0,0,0,82,-3,2],r:[0,-4,-20,-4],ld:[-5,-2,0,11,37],lg:[92,-4,0,106,-5],st:['D',-1.0,-.62],ad:up(150,14,40),ag:up(120,14,60)},
+f4a:{b:[-.782,-.359,1.203,116,-21.4],r:[0,-10.6,-26,-6],ld:[-10,0,0,16,34],lg:[80,0,0,100,4],ad:{sh:[158,12,0],el:30},ag:{sh:[80,30,0],el:50}},
+f4:{b:[-.601,-.238,1.418,150,-36.1],r:[0,-11.3,-30,-8],ld:[-7.9,3,0,30.9,30],lg:[40.4,4,0,91.2,12],ad:{sh:[165,12,0],el:20},ag:{sh:[40,20,18],el:60}},
+f4b:{b:[-.421,-.151,1.615,174,-56],r:[0,-24.3,-12,-16],ld:[-9.1,8,0,52.8,26],lg:[-2.1,9,0,91.8,18],ad:{sh:[120,20,0],el:16},ag:{sh:[15,24,18],el:40}},
+f5:{b:[-.163,-.044,1.781,180,-82],r:[0,-36.9,0,-22],ld:[-26,12,0,74.4,22],lg:[-26,12,0,72.6,22],ad:{sh:[8,28,0],el:20},ag:{sh:[8,28,0],el:20}},
+f5b:{b:[.101,.068,1.734,180,-100.3],r:[0,-17.8,0,-4],ld:[-6.7,11,0,66.5,16],lg:[-6,11,0,64.4,16],ad:{sh:[-5,34,0],el:18},ag:{sh:[-5,34,0],el:18}},
+f5c:{b:[.279,.172,1.547,180,-103.4],r:[0,2.4,0,18],ld:[35.2,9,0,52.8,8],lg:[39.2,9,0,52.9,8],ad:{sh:[0,40,0],el:16},ag:{sh:[0,40,0],el:16}},
+f6:{b:[.43,.274,1.373,181,-105.7],r:[0,14.4,0,34],ld:[58.1,8,0,13.2,4],lg:[71.3,8,0,26,4],ad:{sh:[5,45,0],el:15},ag:{sh:[5,45,0],el:15}},
+f6b:{b:[.632,.41,1.171,182,-117.3],r:[0,34,0,42],ld:[98,9,0,14,4],lg:[98,9,0,14,4],ad:{sh:[0,62,0],el:12},ag:{sh:[0,62,0],el:12}},
+f7:{b:[.925,.57,.913,182,-135.8],r:[0,46,0,46],ld:[104,10,0,14,4],lg:[104,10,0,14,4],ad:{sh:[-5,78,0],el:10},ag:{sh:[-5,78,0],el:10}},
+t1:{b:[0,0,0,-52,-18],r:[-6,-2,0,8],ld:[44,0,0,6,-6],lg:[-14,0,0,66,18],st:['D',-.8,.75],ad:arm(-55,45,14),ag:arm(-55,45,14)},
+t2:{b:[0,0,0,-52,-8],r:[4,-4,0,4],ld:[-3,-2,0,5,37],lg:[120,0,0,8,-12],st:['D',-.8,.75],ad:up(140,14,40),ag:up(150,14,30)},
+t3a:{b:[-.747,.508,1.293,-40.9,-6.7,26.9,6],r:[2,-3.9,0,8,8.6],ld:[-3.1,5.7,0,23.3,34],lg:[110,4.5,0,6,-6],ad:{sh:[90.4,20.2,0],el:61},ag:{sh:[151.2,17.8,0],el:30.4}},
+t3:{b:[-.578,.297,1.529,-25.9,-9.1,49.4,-8.3],r:[0,15.6,0,12,2],ld:[6.6,13.9,0,60.1,24],lg:[109.4,6.6,0,6,0],ad:{sh:[19.3,20.6,18],el:77.5},ag:{sh:[139.4,20.4,0],el:29.8}},
+t3b:{b:[-.315,.1,1.766,-6.6,-5.8,78.9,-30.5],r:[0,13.9,0,2,.1],ld:[22.3,34.6,0,87.6,6],lg:[62.7,25.6,0,8,4],ad:{sh:[-5.8,20.1,18],el:89.3},ag:{sh:[107.9,29.7,0],el:30}},
+t4:{b:[-.023,-.06,1.827,-2.2,3.2,85.1,-64.9],r:[0,13.9,0,-8,-1.2],ld:[33,54.2,0,100.2,-5],lg:[22.9,28.7,0,14,8],ad:{sh:[-20.4,13.6,18],el:70.2},ag:{sh:[80.3,30,18],el:39.7}},
+t4a:{b:[.236,-.228,1.768,0,13.4,82.6,-96.7],r:[0,11.8,0,-8,-8.9],ld:[28.9,61.2,0,95.7,-5],lg:[18.8,18.7,0,16,8],ad:{sh:[-30.9,11.7,18],el:46.1},ag:{sh:[68.2,30.4,18],el:43.8}},
+t4b:{b:[.565,-.402,1.677,4,0,92,-130.6],r:[0,26,0,4,-2.4],ld:[38,53.8,0,84.6,-2],lg:[22.5,20.4,0,20,4],ad:{sh:[-33.3,16.8,18],el:43.8},ag:{sh:[70,35,18],el:48.3}},
+t5:{b:[1.231,-.89,.932,0,0,92,-158],r:[0,18,0,24],ld:[48,34,0,72,0],lg:[42,18,0,30,0],ad:{sh:[35,45,18],el:60},ag:{sh:[60,40,18],el:40}}};
+const g={an:['hoch',{h:1.6}],fol:.85,weit:.7};
+ATLAS.add({id:'hoch',name:'Hochsprung',gr:'Sprung',seite:['Sprungbein','Sprungbeinseite','Schwungbeinseite'],
+info:'Ein einziger Abdruck mit einem Bein wandelt Anlauftempo in Höhe um. Beim Flop kommt die Kurve dazu: Sie zwingt die Hüfte, seitlich gegen die Fliehkraft zu halten.',ps:K,
+dur:{f2:650,f3:470,f4a:205,f4:220,f4b:220,f5:205,f5b:195,f5c:180,f6:180,f6b:250,f7:275,t2:550,t3a:250,t3:220,t3b:220,t4:235,t4a:235,t4b:275,t5:660},start:'f5',
+tech:[{k:'f',n:'Flop',seq:['f1','f2','f3','_f4a','f4','_f4b','f5','_f5b','_f5c','f6','_f6b','f7'],...g},{k:'s',n:'Straddle',seq:['t1','t2','_t3a','t3','_t3b','t4','_t4a','_t4b','t5'],...g}],
+ph:{
+f1:['Kurvenlauf','Der Körper lehnt sich in die Kurve, weg von der Latte.',['Kurvenlage halten|D|i|gmed obl|add|Das innere Bein stützt gegen die Fliehkraft.','Fuß stabilisieren|D|e|calf|tib|Druck über die Außenkante des Fußes.','Kniehub|G|k|ilio|gmax|Hohe, aktive Schritte.']],
+f2:['Aufsetzen','Das Sprungbein stemmt fast gestreckt vor dem Körper, der Oberkörper liegt leicht zurück.',['Stemmbelastung halten|D|e|quad|ham|Die Kniescheibensehne wird extrem belastet.','Hüfte strecken|D|k|gmax ham|ilio|Der Körper richtet sich aus der Kurvenlage auf.','Becken stabilisieren|D|i|gmed|add|Hält das Becken trotz Schräglage.','Fuß versteifen|D|e|calf|tib|Der Fuß zeigt Richtung Matte, damit das Sprunggelenk nicht verdreht.','Schwungbein vorziehen|G|k|ilio quad|gmax ham|Das Knie beginnt schon zu steigen.']],
+f3:['Absprung','Vollständige Streckung nach oben. Das Schwungbeinknie leitet die Drehung mit dem Rücken zur Latte ein.',['Hüft- und Kniestreckung|D|k|gmax quad|ilio ham|Senkrecht nach oben.','Fußstreckung|D|k|calf|tib|Letzter Impuls.','Schwungbein heben|G|k|ilio quad|gmax ham|Zieht von der Latte weg und dreht den Körper.','Arme hochziehen|B|k|delta trap|lat|Stoppen auf Kopfhöhe.']],
+f4:['Steigflug und Drehung','Der Körper dreht den Rücken zur Latte, der Arm führt über sie hinweg.',['Körper lang halten|B|i|ere gmax|rect ilio|Nicht zu früh nach hinten legen.','Arm führen|D|k|delta trap|lat|Kopf und Schulter folgen.','Schwungbein absenken|G|k|gmax ham|ilio|Hilft, die Hüfte nach oben zu bringen.']],
+f5:['Lattenüberquerung','Die Hüfte ist am höchsten Punkt, der Körper bildet eine Brücke.',['Hüfte strecken|B|k|gmax ham|ilio rect|Hebt das Becken über die Latte.','Rücken überstrecken|B|k|ere|rect|Braucht bewegliche Brustwirbelsäule und Hüfte.','Knie beugen|B|k|ham|quad|Die Fersen ziehen Richtung Gesäß.']],
+f6:['Beine anheben','Sobald die Hüfte hinter der Latte ist, werden die Beine gestreckt hochgezogen.',['Hüfte beugen|B|k|ilio rect|gmax ere|Das Kinn geht zur Brust.','Knie strecken|B|k|quad|ham|Die Fersen dürfen nicht hängen bleiben.']],
+f7:['Landung','Landung auf dem oberen Rücken, die Arme sind seitlich ausgebreitet.',['Rumpf spannen|B|i|rect obl|ere|Hält die Beine weg vom Gesicht.','Nacken schützen|B|i|trap ere||Nicht direkt auf dem Nacken landen.','Arme abfangen|B|e|deltp tri|pec|Verteilt den Aufprall.']],
+t1:['Aufsetzen','Das lattennahe Bein stemmt weit vor dem Körper, die Rücklage ist stärker als beim Flop.',['Stemmbelastung halten|D|e|quad gmax|ham|Langer Kontakt mit tiefer Beugung.','Fuß abrollen|D|e|tib calf||Von der Ferse zum Ballen.','Rücklage halten|B|i|rect obl|ere|Der Oberkörper bleibt hinter dem Fuß.','Schwungbein vorholen|G|k|ilio quad|gmax ham|Beginnt den weiten Schwung nach oben.']],
+t2:['Absprung mit Schwungbein','Das lattenferne Bein schwingt gestreckt nach oben.',['Schwungbein hochreißen|G|k|ilio quad|gmax ham|Verlangt viel Beweglichkeit der Rückseite.','Hüft- und Kniestreckung|D|k|gmax quad|ilio ham|Kräftiger, langsamer als beim Flop.','Fußstreckung|D|k|calf|tib|Bis zur Fußspitze.']],
+t3:['Aufsteigen','Der Körper legt sich parallel zur Latte, die Brust dreht zu ihr hin.',['Schwungbein oben halten|G|i|ilio gmed|gmax add|Geht zuerst über die Latte.','Rumpf eindrehen|G|k|obl|obl:D|Beginn der Wälzbewegung.','Arm nachführen|G|k|delta|lat|Greift über die Latte.','Sprungbein anziehen|D|k|ham gmed|quad add|Das Knie beugt sich und öffnet nach außen.']],
+t4:['Wälzen über die Latte','Der Körper rollt mit dem Bauch zur Latte darüber.',['Sprungbein abspreizen|D|k|gmed gmax|add|Knie und Fuß drehen nach außen weg.','Rumpf drehen|G|k|obl|obl:D|Wälzt den Körper um seine Längsachse.','Hüfte gebeugt halten|B|i|ilio rect|gmax ere|Der Körper schmiegt sich um die Latte.']],
+t5:['Landung','Der Körper dreht weiter und landet auf Seite und Rücken.',['Rumpf spannen|B|i|rect obl ere||Hält den Körper kompakt.','Arme abfangen|B|e|tri pec|bic deltp|Nicht mit gestrecktem Arm landen.']]}});
+}

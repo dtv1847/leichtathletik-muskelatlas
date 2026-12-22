@@ -1,0 +1,17 @@
+{
+const z=(td,x={})=>ATLAS.lauf({lean:4,yaw:7,step:1.42,arm:[34,40,100],td,sw1:[2,0,0,82,10],ms:[14,-4,0,36,-20],sw2:[28,0,0,98,0],to:[-13,-4,0,24,26],up:[52,0,0,82,-5],fo:[-13,0,0,44,26],re:[42,0,0,40,-3],fx:.72,fh:.885,...x});
+const v=z([26,-4,0,20,15]),m=z([26,-4,0,17,-5]),r=z([30,-4,0,8,-10]);
+const vor='Knie vorziehen|G|k|ilio|gmax|Das freie Bein pendelt locker nach vorn.',auf={
+m1:['Aufsatz Mittelfuß {D}','Der {De} Fuß setzt mit der Außenkante der Sohle flach auf. Das {Ge} Bein schwingt nach vorn.',['Aufprall dämpfen|D|e|quad calf|ham tib|Knie und Sprunggelenk teilen sich die Last.','Hüfte strecken|D|k|gmax ham|ilio|Zieht den Körper über den Fuß.','Becken stabilisieren|D|i|gmed|add|Verhindert, dass das Knie nach innen fällt.',vor]],
+v1:['Aufsatz Vorfuß {D}','Der {De} Ballen setzt zuerst auf, dann sinkt die Ferse kurz ab. Das {Ge} Bein schwingt nach vorn.',['Ferse abfangen|D|e|calf|tib|Wade und Achillessehne tragen deutlich mehr als beim Rückfußaufsatz.','Knie stabilisieren|D|e|quad|ham|Wird etwas entlastet.','Hüfte strecken|D|k|gmax ham|ilio|Zieht den Körper über den Fuß.','Becken stabilisieren|D|i|gmed|add|Hält das Becken waagerecht.',vor]],
+r1:['Aufsatz Rückfuß {D}','Die {De} Ferse setzt vor dem Körper auf, der Fuß rollt nach vorn ab. Das {Ge} Bein schwingt nach vorn.',['Fuß absenken|D|e|tib|calf|Der Schienbeinmuskel bremst das Aufklatschen.','Aufprall dämpfen|D|e|quad|ham|Das Knie trägt mehr Last als beim Vorfußaufsatz.','Hüfte strecken|D|k|gmax ham|ilio|Zieht den Körper über den Fuß.','Becken stabilisieren|D|i|gmed|add|Hält das Becken waagerecht.',vor]]},
+rest={
+k2:['Mittelstütz {D}','Der Körper steht über dem {De}n Fuß. Das {Ge} Bein überholt.',['Stützbein halten|D|e|quad gmax|ilio|Je weniger die Hüfte sinkt, desto sparsamer der Lauf.','Becken stabilisieren|D|i|gmed|add|Ermüdet die seitliche Hüfte, kippt das Becken ab.','Wade vorspannen|D|e|calf|tib|Die Achillessehne speichert Energie.','Kniehub|G|k|ilio quad|gmax ham|So viel wie nötig, so locker wie möglich.','Fuß anziehen|G|k|tib|calf|Schafft Platz zum Boden.']],
+k3:['Abdruck {D}','Flacher Abdruck nach hinten mit dem {De}n Bein. Das {Ge} Knie ist vorn, bleibt aber unter der Waagerechten.',['Fußstreckung|D|k|calf|tib|Leistet einen großen Teil des Vortriebs.','Hüftbeuger spannt sich vor|D|e|ilio|gmax|Startet gleich den Vorschwung.','Kniehub|G|k|quad ilio|ham gmax|Kleiner als im Sprint.','Rumpfdrehung ausgleichen|B|i|obl|ere|Die Arme gleichen die Beine aus.']],
+k3b:['Flug, {G} bereitet Aufsatz vor','Kurze Flugphase. Der {Ge} Unterschenkel pendelt aus, das {De} Bein schwingt nach vorn.',['Unterschenkel abbremsen|G|e|ham|quad|Verhindert einen zu langen Schritt.','Bein senken|G|k|gmax|ilio|Der Fuß landet nah am Körper.','Fuß vorspannen|G|i|calf tib||Bereitet den Aufsatz vor.','Bein nach vorn führen|D|k|ilio|gmax|Der Hüftbeuger startet den Schwung.']]},
+s=a=>[a+'1','k2','k3','k3b',a+'4','k5','k6','k7'],g={an:['bahn'],cyc:2.84,tempo:2.3,fol:1},mp=(q,a)=>({...q,[a+'1']:q.k1,[a+'4']:q.k4});
+ATLAS.add({id:'lang',name:'Mittel- und Langstrecke',gr:'Lauf',seite:['Erster Schritt','Körperseite','Körperseite'],
+info:'Die einzelne Belastung ist kleiner als im Sprint, wiederholt sich aber tausendfach. Entscheidend sind Ausdauer von Wade, Hüfte und Rumpf sowie ein sauberer Fußaufsatz.',ps:m,start:'k2',
+tech:[{k:'m',n:'Mittelfuß',seq:s('m'),ps:mp(m,'m'),...g},{k:'v',n:'Vorfuß',seq:s('v'),ps:mp(v,'v'),...g},{k:'r',n:'Rückfuß',seq:s('r'),ps:mp(r,'r'),...g}],
+ph:ATLAS.takt({...auf,...rest},{m1:'m4',v1:'v4',r1:'r4',k2:'k5',k3:'k6',k3b:'k7'})});
+}
