@@ -11,7 +11,7 @@ Code, Texte und Haltungsdaten des Projekts, © 2026 awulf1aw-cmyk, stehen unter 
 - Datensatz: BodyParts3D 4.0, https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
 - Veröffentlichung: Mitsuhashi und andere (2009), https://doi.org/10.1093/nar/gkn613
 
-**Änderungen gegenüber dem Original:** Auswahl der Strukturen, vereinfachte Geometrie, geglättete Haut mit nur einer Schicht, Gewichte für die Bewegung, Einfärbung und deutsche Namen. Der breite Rückenmuskel und der gerade Bauchmuskel fehlen im Datensatz und sind nachmodelliert. Die Sportkleidung ist nur aufgemalt.
+**Änderungen gegenüber dem Original:** Auswahl der Strukturen, vereinfachte Geometrie, geglättete Haut mit nur einer Schicht, Gewichte für die Bewegung, Einfärbung und deutsche Namen. Der breite Rückenmuskel und der gerade Bauchmuskel fehlen im Datensatz und sind nachmodelliert. Ebenfalls nachmodelliert sind die Bänder, Menisken, Gelenklippen und Knorpelflächen der Gelenke. Die Sportkleidung ist nur aufgemalt.
 
 `koerper.json` steht als Ganzes unter CC BY 4.0, auch die Bearbeitungen. Die Einschränkung auf nicht kommerzielle Nutzung gilt für diese Datei nicht.
 

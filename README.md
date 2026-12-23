@@ -10,8 +10,11 @@ Interaktiver 3D-Atlas: Welche Muskeln arbeiten in welcher Phase einer Leichtathl
 
 ## Was der Atlas kann
 
-- **Bewegung in Phasen:** 13 Disziplinen, 32 Techniken und 212 Phasen, abspielbar in Normal- und Zeitlupentempo
+- **Bewegung in Phasen:** 14 Disziplinen, 46 Techniken und 264 Phasen, abspielbar in fünf Tempi bis hinunter auf 5 Prozent, mit Zeitleiste und Einzelschritten
 - **Muskeln und Gegenspieler:** Hauptmuskeln orange, Gegenspieler gelb, mit Arbeitsweise und Hinweis
+- **Trainings- und Einsteigerformen:** Standstoß, Standwürfe, Kugelschocken vorwärts und rückwärts, Schersprung, Hochstart
+- **Staffel mit zwei Läufern:** Schub-, Druck- und Schwungtechnik sowie Sichtwechsel, beide Läufer mit eigenen Muskeln
+- **Gelenke aus der Nähe:** Fuß, Knie, Hüfte, Rumpf, Schulter, Ellenbogen und Hand mit Bändern, Menisken und Knorpel, dazu laufende Winkel, üblicher Bereich und Winkelkurve
 - **Drei Ansichten:** ohne Haut, durchscheinend, mit Haut und Sportkleidung
 - **Technische Anleitung:** Technikpunkte, typischer Fehler und dessen Folge zu jeder Phase, dazu Gelenkwinkel im Modell
 - **Muskelbalance:** Seitenvergleich und Ausgleichsübungen für die Gegenspieler
@@ -19,18 +22,19 @@ Interaktiver 3D-Atlas: Welche Muskeln arbeiten in welcher Phase einer Leichtathl
 
 | Bereich | Disziplin | Techniken |
 |---|---|---|
-| Lauf | Sprint | Blockstart, Dreipunktstart, Fliegend, Kurve |
-| Lauf | Hürden | 100 m Frauen, 110 m Männer, 400 m Frauen, 400 m Männer |
+| Lauf | Sprint | Blockstart, Dreipunktstart, Hochstart, Fliegend, Kurve |
+| Lauf | Staffellauf | Schubtechnik, Drucktechnik, Schwungtechnik, Sichtwechsel 4 × 400 m |
+| Lauf | Hürden | 100 m Frauen, 110 m Männer, 400 m Frauen, 400 m Männer, Start bis Hürde 1 |
 | Lauf | Mittel- und Langstrecke | Mittelfuß, Vorfuß, Rückfuß |
 | Lauf | Hindernislauf | Wassergraben, Hindernis |
 | Lauf | Gehen | Gehtechnik |
 | Sprung | Weitsprung | Schrittsprung, Hangsprung, Laufsprung |
 | Sprung | Dreisprung | Einarmschwung, Doppelarmschwung |
-| Sprung | Hochsprung | Flop, Straddle |
+| Sprung | Hochsprung | Flop, Flop mit Anlauf, Straddle, Schersprung |
 | Sprung | Stabhochsprung | Stabhochsprung |
-| Wurf und Stoß | Kugelstoßen | Angleiten, Drehstoß |
-| Wurf und Stoß | Diskuswurf | Mit Umsprung, Stützabwurf |
-| Wurf und Stoß | Speerwurf | 3er-, 5er- und 7er-Rhythmus, finnische Rückführung |
+| Wurf und Stoß | Kugelstoßen | Angleiten, Drehstoß, Standstoß, Nachstellschritt, Schocken vorwärts, Schocken rückwärts |
+| Wurf und Stoß | Diskuswurf | Mit Umsprung, Stützabwurf, Standwurf |
+| Wurf und Stoß | Speerwurf | 3er-, 5er- und 7er-Rhythmus, finnische Rückführung, Standwurf |
 | Wurf und Stoß | Hammerwurf | 3 Drehungen, 4 Drehungen |
 
 ## Wichtiger Hinweis
@@ -39,7 +43,7 @@ Der Atlas ist ein Lernprojekt und ersetzt weder Training mit Fachpersonal noch m
 
 - Eine Trainerin, ein Trainer oder eine medizinische Fachperson hat die Inhalte **noch nicht geprüft**.
 - Die Haltungen sind von Hand gestellt oder berechnet und an einzelnen veröffentlichten Messwerten ausgerichtet. Sie sind keine Bewegungsmessung.
-- Das Körpermodell zeigt einen erwachsenen Mann. Zwei Muskeln sind nachmodelliert, der innere schräge Bauchmuskel fehlt.
+- Das Körpermodell zeigt einen erwachsenen Mann. Zwei Muskeln sowie alle Bänder, Menisken, Gelenklippen und Knorpelflächen sind nachgebildet, der innere schräge Bauchmuskel und die Gelenkkapseln fehlen.
 
 Korrekturen von Fachleuten sind ausdrücklich willkommen.
 
@@ -68,13 +72,14 @@ Danach `http://localhost:8000` öffnen. Eine Internetverbindung ist nicht nötig
 |---|---|
 | `index.html` | Oberfläche |
 | `modell.js` | 3D-Darstellung, Skelett und Bewegung |
-| `koerper.json` | Körpermodell, etwa 5,6 MB |
+| `koerper.json` | Körpermodell, etwa 7,6 MB |
 | `disziplinen/kern.js` | Muskelgruppen, Ausgleichsübungen und Hilfen für alle Disziplinen |
 | `disziplinen/anleitung.js` | Technikpunkte, Messwerte, Quellen und Videos |
+| `disziplinen/gelenke.js` | Gelenke: Bewegungsrichtungen, übliche Bereiche, Beschreibungen und Hinweise |
 | `disziplinen/*.js` | je eine Datei pro Disziplin mit Haltungen, Phasen und Muskeln |
 | `lib/`, `schriften/` | three.js und Schriften, lokal eingebunden |
 | `werkzeuge/pruefen.js` | prüft, ob alle Techniken vollständig sind |
-| `werkzeuge/modell_bauen.py` | baut `koerper.json` neu, nur bei Änderungen am Körper nötig |
+| `werkzeuge/modell_bauen.py`, `werkzeuge/gelenke.py` | bauen `koerper.json` neu, nur bei Änderungen am Körper nötig |
 
 ### Texte ändern
 
@@ -83,6 +88,7 @@ Danach `http://localhost:8000` öffnen. Eine Internetverbindung ist nicht nötig
   - Seite: `D` aktive Seite, `G` andere Seite, `B` beide
   - Arbeitsweise: `k` konzentrisch, `e` exzentrisch, `i` isometrisch
   - Kürzel der Muskeln: siehe `kern.js`
+  - In der Staffel folgt eine zweite Liste für den übergebenden Läufer
 - Technikpunkte stehen in `anleitung.js`: `Punkt;Punkt;Punkt|Fehler|Folge`
 
 Nach Änderungen prüfen:

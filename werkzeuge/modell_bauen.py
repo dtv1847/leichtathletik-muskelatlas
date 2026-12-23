@@ -4,12 +4,15 @@
 #   git clone --depth 1 https://github.com/ashemag/human-atlas
 #   python werkzeuge/modell_bauen.py human-atlas/public/models koerper.json
 #
+# Bänder, Menisken, Gelenklippen und Knorpelflächen kommen aus gelenke.py daneben.
 # Nur nötig, wenn das Körpermodell selbst geändert werden soll.
-import json,sys,re,base64
+import json,sys,re,base64,os
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, fast_simplification as fs
 from scipy.spatial import cKDTree
 from scipy.ndimage import gaussian_filter
 from scipy.sparse import coo_matrix
+import gelenke as G_
 D=sys.argv[1]; A=json.load(open(D+'/atlas.json')); B={}
 def load(p):
     b=B.setdefault(p['chunk'],open(f"{D}/body-{p['chunk']}.bin",'rb').read())
@@ -18,7 +21,7 @@ def load(p):
     _,i,r=np.unique(np.round(v,5),axis=0,return_index=True,return_inverse=True);f=r.ravel()[f];f=f[(f[:,0]!=f[:,1])&(f[:,1]!=f[:,2])&(f[:,0]!=f[:,2])];return v[i],f
 # thighU/uarmU: Oberschenkel und Oberarm ohne Drehung um die Längsachse, für weiche Übergänge an Hüfte und Schulter
 SEG=['pelvis','lumbar','chest','neck','head']+[s+k for k in 'DG' for s in ('scap','uarm','farm','hand','thigh','shank','foot')]
-SEG+=['thighUD','thighUG','uarmUD','uarmUG'];SI={s:i for i,s in enumerate(SEG)}
+SEG+=['thighUD','thighUG','uarmUD','uarmUG','zehD','zehG','patD','patG','elleD','elleG','speiD','speiG'];SI={s:i for i,s in enumerate(SEG)}
 from scipy.sparse import diags
 from scipy.sparse.linalg import splu
 from scipy.sparse.csgraph import connected_components
@@ -96,10 +99,10 @@ quadratus femoris||Viereckiger Schenkelmuskel|T thigh|350|a
 tensor fasciae latae||Schenkelbindenspanner|T thigh|500|a
 iliacus|ilio|Darmbeinmuskel (Iliacus)|T thigh|1100|f
 psoas major|ilio|Großer Lendenmuskel (Psoas)|T thigh|1100|a
-rectus femoris|quad|Gerader Schenkelmuskel (Rectus femoris)|T thigh shank|1100|a
-vastus lateralis|quad|Äußerer Schenkelmuskel (Vastus lateralis)|thigh shank|1300|a
-vastus medialis|quad|Innerer Schenkelmuskel (Vastus medialis)|thigh shank|1000|a
-vastus intermedius|quad|Mittlerer Schenkelmuskel (Vastus intermedius)|thigh shank|800|a
+rectus femoris|quad|Gerader Schenkelmuskel (Rectus femoris)|T thigh pat|1100|a
+vastus lateralis|quad|Äußerer Schenkelmuskel (Vastus lateralis)|thigh pat|1300|a
+vastus medialis|quad|Innerer Schenkelmuskel (Vastus medialis)|thigh pat|1000|a
+vastus intermedius|quad|Mittlerer Schenkelmuskel (Vastus intermedius)|thigh pat|800|a
 sartorius||Schneidermuskel|T thigh shank|756|a
 adductor longus|add|Langer Schenkelanzieher|T thigh|560|f
 adductor brevis|add|Kurzer Schenkelanzieher|T thigh|500|f
@@ -116,17 +119,17 @@ lateral head of gastrocnemius|calf|Zwillingswadenmuskel, äußerer Kopf|thigh sh
 medial head of gastrocnemius|calf|Zwillingswadenmuskel, innerer Kopf|thigh shank foot|800|a
 soleus|calf|Schollenmuskel|shank foot|900|a
 tibialis anterior|tib|Vorderer Schienbeinmuskel|shank foot|766|a
-extensor digitorum longus||Langer Zehenstrecker|shank foot|900|a
-extensor hallucis longus||Langer Großzehenstrecker|shank foot|450|a
+extensor digitorum longus||Langer Zehenstrecker|shank foot zeh|900|a
+extensor hallucis longus||Langer Großzehenstrecker|shank foot zeh|450|a
 fibularis longus||Langer Wadenbeinmuskel|shank foot|700|a
 fibularis brevis||Kurzer Wadenbeinmuskel|shank foot|500|a
 tibialis posterior||Hinterer Schienbeinmuskel|shank foot|800|a
-flexor digitorum longus||Langer Zehenbeuger|shank foot|700|a
-flexor hallucis longus||Langer Großzehenbeuger|shank foot|560|a
-extensor hallucis brevis||Kurzer Großzehenstrecker|foot|250|a
-abductor hallucis||Großzehenabspreizer|foot|350|a
-abductor digiti minimi of foot||Kleinzehenabspreizer|foot|350|a
-flexor digitorum brevis||Kurzer Zehenbeuger|foot|400|a
+flexor digitorum longus||Langer Zehenbeuger|shank foot zeh|700|a
+flexor hallucis longus||Langer Großzehenbeuger|shank foot zeh|560|a
+extensor hallucis brevis||Kurzer Großzehenstrecker|foot zeh|250|a
+abductor hallucis||Großzehenabspreizer|foot zeh|350|a
+abductor digiti minimi of foot||Kleinzehenabspreizer|foot zeh|350|a
+flexor digitorum brevis||Kurzer Zehenbeuger|foot zeh|400|a
 calcaneal tendon|=calf|Achillessehne|shank foot|500|t
 linea alba|=|Linea alba (Sehnennaht)|T|400|t
 iliotibial tract|=|Sehnenstrang am Oberschenkel (Tractus iliotibialis)|T thigh shank|700|t'''.split('\n')]
@@ -140,7 +143,7 @@ def boneseg(n,c):
     if re.search('femur',n):return 'thigh'+s
     if re.search('tibia$|fibula$|interosseous membrane of (left|right) leg',n):return 'shank'+s
     if re.search('patella',n):return 'pat'+s
-    if y<.09:return 'foot'+s
+    if y<.09:return ('zeh' if re.search('phalanx',n) else 'foot')+s
     if re.search('radius|ulna|membrane of (left|right) forearm',n):return 'farm'+s
     if re.search('humerus',n):return 'uarm'+s
     if re.search('scapula$|clavicle',n):return 'scap'+s
@@ -178,6 +181,8 @@ def joints():
         q=h[h[:,1]<h[:,1].min()+.025];J['farm'+k]=q.mean(0)
         J['hand'+k]=np.vstack([bn[S+' scaphoid'],bn[S+' lunate']]).mean(0)
         c=bn[S+' clavicle'];m=np.abs(c[:,0]);J['scap'+k]=c[m<m.min()+.012].mean(0)
+    for S,k in(('Right','D'),('Left','G')):
+        kopf=lambda i:(lambda v:v[v[:,2]>v[:,2].max()-.010].mean(0))(bn[S+' '+i+' metatarsal bone']);a,b=kopf('first'),kopf('fifth');J['zeh'+k]=(a+b)/2;J['zeha'+k]=(a-b)/np.linalg.norm(a-b);J['pat'+k]=J['shank'+k]
     J['pelvis']=(J['thighD']+J['thighG'])/2;J['lumbar']=np.array([0,1.02,-.045]);J['chest']=np.array([0,1.14,-.045]);J['neck']=np.array([0,1.42,-.05]);J['head']=np.array([0,1.555,-.03])
     return J
 J=joints();print({k:np.round(v,3).tolist() for k,v in J.items()})
@@ -234,7 +239,6 @@ def simp(v,f,t):
 # Stützpunkte je Segment für die Bewegungsgewichte
 pts={};
 for n,g,v,f in bones:
-    if g.startswith('pat'):continue
     pts.setdefault('T' if g in('pelvis','chest','spine','head') else g,[]).append(v[::2])
 tree={k:cKDTree(np.vstack(v)) for k,v in pts.items()}
 P=[];V=[];F=[];Fi=[];SK=[];SW=[];TE=[];ID=[];MP=[];off=0
@@ -245,24 +249,58 @@ def emit(info,v,f,W,fib,ten):
         for k in 'DG':
             for g,p,q,e in(('thigh','thigh','shank',.62),('uarm','uarm','farm',.80)):
                 A0=J[p+k];d=J[q+k]-A0;t=np.clip(((v-A0)@d)/(d@d)/e,0,1);t=t*t*(3-2*t);w=W[:,SI[g+k]].copy();W[:,SI[g+'U'+k]]=w*(1-t);W[:,SI[g+k]]=w*t
+    # Unterarm: am Ellenbogen ohne Drehung (elle), zur Hand hin mit voller Drehung (spei), so kreuzt die Speiche über die Elle
+    W=W.copy()
+    for k in 'DG':
+        w=W[:,SI['farm'+k]]
+        if w.any() and 'z' not in info:
+            A0=J['farm'+k];d=J['hand'+k]-A0;t=np.clip((((v-A0)@d)/(d@d)-.08)/.86,0,1);w=w.copy();W[:,SI['elle'+k]]=w*np.clip(1-2*t,0,1);W[:,SI['spei'+k]]=w*np.clip(2*t-1,0,1);W[:,SI['farm'+k]]=w*(1-np.abs(2*t-1))
     o=np.argsort(-W,1)[:,:4];w=np.take_along_axis(W,o,1);w/=w.sum(1,keepdims=True);wi=np.round(w*255).astype(int);wi[:,0]+=255-wi.sum(1)
     P.append({**info,'i':[sum(len(x)*3 for x in F),len(f)*3],'v':[off,len(v)]});ID.append(np.full(len(v),len(P)-1));V.append(v);F.append(f);off+=len(v);Fi.append(fib);SK.append(o);SW.append(wi);TE.append(ten)
 def rigid(g,v):
     W=np.zeros((len(v),len(SEG)))
     if g=='spine':W[:,:5]=spinew(np.full(len(v),v[:,1].mean()))
-    elif g.startswith('pat'):W[:,SI['thigh'+g[-1]]]=.5;W[:,SI['shank'+g[-1]]]=.5
     else:W[:,SI[g]]=1
     return W
-BT=lambda n:(80 if 'tooth' in n else 700 if re.search('frontal|occipital|parietal|temporal|maxilla|mandible|hip bone|scapula|sacrum',n) else 600 if re.search('femur|humerus',n) else 420 if re.search('sphenoid|ethmoid|zygo|sternum|manub|clavicle|calcaneus|tibia|radius|ulna|fibula',n) else 260 if re.search('vertebra|atlas|axis',n) and 'disk' not in n else 260 if re.search(r'\brib',n) else 130)
-grp={}
+# ---- Knochen: benannt, an den Gelenken feiner, Knorpelflächen als Wert je Ecke
+NAM=[(r'femur','Oberschenkelknochen'),(r'tibia$','Schienbein'),(r'fibula$','Wadenbein'),(r'patella','Kniescheibe'),(r'talus','Sprungbein'),(r'calcaneus','Fersenbein'),(r'navicular bone|cuboid|cuneiform','Fußwurzelknochen'),(r'metatarsal|sesamoid bone of (left|right) foot','Mittelfußknochen'),(r'phalanx.*toe','Zehenknochen'),(r'humerus','Oberarmknochen'),(r'radius','Speiche'),(r'ulna','Elle'),(r'scapula','Schulterblatt'),(r'clavicle','Schlüsselbein'),(r'metacarpal','Mittelhandknochen'),(r'phalanx','Fingerknochen'),(r'scaphoid|lunate|triquetral|pisiform|trapezi|capitate|hamate','Handwurzelknochen'),(r'hip bone','Hüftbein'),(r'sacrum|coccy','Kreuzbein'),(r'disk','Bandscheiben'),(r'vertebra|atlas$|axis$','Wirbel'),(r'costal cart','Rippenknorpel'),(r'\brib','Rippen'),(r'sternum|manub|xiph','Brustbein')]
+FEIN={'femur':1,'tibia':1,'fibula':1,'patella':1,'humerus':1,'radius':1,'ulna':1};GR={'scapula':3000,'hip bone':3796,'clavicle':620}
+BT=lambda n:(80 if 'tooth' in n else 900 if re.search('frontal|occipital|parietal|temporal|maxilla|mandible|sacrum',n) else 420 if re.search('sphenoid|ethmoid|zygo|sternum|manub',n) else 420 if re.search('vertebra|atlas|axis',n) and 'disk' not in n else 260 if re.search(r'\brib',n) else 200 if 'disk' in n else 130 if 'cartilage' in n else 99999)
+hi={}
 for n,g,v,f in bones:
-    if re.search('interosseous membrane|vomer|palatine|gingiva',n,re.I):continue
-    t=BT(n.lower());t=60 if 'disk' in n.lower() else t
-    v,f=simp(v,f,t);grp.setdefault(g,[]).append((v,f))
-for g,l in grp.items():
-    vs=[];ff=[];o=0;W=[]
-    for v,f in l:vs.append(v);ff.append(f+o);o+=len(v);W.append(rigid(g,v))
-    v=np.vstack(vs);emit({'n':'Skelett','g':'','k':'B'},v,np.vstack(ff),np.vstack(W),v*.6,np.zeros(len(v)))
+    b=re.sub(r'\b(left|right) ','',n,flags=re.I).lower().strip();S='D' if v[:,0].mean()<0 else 'G'
+    if b in FEIN:v,f=G_.loop(v,f,FEIN[b])
+    elif b=='hip bone':v,f=G_.loop(v,f,1);v,f=simp(v,f,GR[b])
+    elif b in GR:v,f=simp(v,f,GR[b])
+    hi[(b,S,n)]=(g,v,f)
+KM={};TL=[]
+for S in 'DG':
+    B={b:G_.Kn(v,f) for (b,s_,n),(g,v,f) in hi.items() if s_==S and b in('femur','tibia','fibula','patella','talus','calcaneus','hip bone','humerus','scapula','clavicle','ulna','radius')}
+    find=lambda t:[G_.Kn(v,f) for (b,s_,n),(g,v,f) in hi.items() if s_==S and t in b][0]
+    B['navicular']=find('navicular');B['mt']=[find(i+' metatarsal') for i in('first','second','third','fourth','fifth')]
+    t,kn=G_.bau(S,B,J,SI);KM.update({(b,S):w for b,w in kn.items()});TL+=[(S,)+x for x in t]
+grp={}
+for (b,S,n),(g,v,f) in hi.items():
+    if re.search('interosseous membrane|vomer|palatine|gingiva|tendon|raphe|conus',n,re.I):continue
+    if (b,S) not in KM:v,f=simp(v,f,min(BT(n.lower()),max(170,int(len(f)*.55)) if g[:4] in('foot','hand','zehD','zehG') else 99999))
+    te=KM[(b,S)] if (b,S) in KM else np.zeros(len(v))
+    if g[:4] in('foot','hand','zehD','zehG') and (b,S) not in KM:
+        o=cKDTree(np.vstack([q[1] for k,q in hi.items() if k[2]!=n and q[0][:4] in('foot','hand','zehD','zehG') and (k[1]==S)]));te=np.clip(1-(o.query(v)[0]-.0016)/.0012,0,1)
+    if te.any():
+        e=np.vstack([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]);k=np.bincount(e.ravel(),minlength=len(v));q=np.zeros(len(v))
+        for _ in range(2):q[:]=0;np.add.at(q,e[:,0],te[e[:,1]]);np.add.at(q,e[:,1],te[e[:,0]]);te=.5*te+.5*q/np.maximum(k,1)
+    nm=next((d for m_,d in NAM if re.search(m_,b)),'Schädel');paar=S if g[-1] in 'DG' or nm=='Hüftbein' else ''
+    grp.setdefault((nm,paar),[]).append((g,v,f,te))
+for (nm,paar),l in grp.items():
+    vs=[];ff=[];o=0;W=[];te=[]
+    for g,v,f,t in l:vs.append(v);ff.append(f+o);o+=len(v);W.append(rigid(g,v));te.append(t)
+    v=np.vstack(vs);emit({'n':nm,'g':'','k':'B','s':paar},v,np.vstack(ff),np.vstack(W),v*.6,np.concatenate(te))
+for S,nm,gel,art,v,f,W,fi,zg in TL:emit({'n':nm,'g':'','k':S,'j':gel,'a':art,**({'z':zg} if zg else {})},v,f,W,fi*(.6 if art=='K' else 1.),np.zeros(len(v)))
+for p in A['parts']:
+    m_=re.search(r'(interosseous membrane of (?:left|right) (leg|forearm)|long plantar ligament|flexor retinaculum of (?:left|right) wrist)$',p['name'],re.I)
+    if m_:
+        v,f=load(p);S='D' if v[:,0].mean()<0 else 'G';v,f=simp(v,f,500);n=p['name'].lower();nm,gel,g=('Zwischenknochenhaut (Unterschenkel)','fuss','shank') if 'leg' in n else ('Zwischenknochenhaut (Unterarm)','ellenbogen','farm') if 'forearm' in n else ('Langes Sohlenband','fuss','foot') if 'plantar' in n else ('Beugesehnenband (Handgelenk)','hand','hand')
+        W=np.zeros((len(v),len(SEG)));W[:,SI[g+S]]=1;emit({'n':nm,'g':'','k':S,'j':gel,'a':'L'},v,f,W,v*[.6,.06,.6],np.zeros(len(v)))
 for m,s,v,f in mus:
     v,f=simp(v,f,int(m[4]));segs=m[3].split();W=np.zeros((len(v),len(SEG)))
     if segs==['T']:W[:,:5]=spinew(v[:,1])
@@ -368,7 +406,7 @@ def haut(name,ziel,label):
         vor=lambda pt,dst:.30*np.maximum(0,((pt-(v if pt.ndim==2 else v[:,None,:]))*(nv if pt.ndim==2 else nv[:,None,:])).sum(-1)/np.maximum(dst,1e-4)+.15)
         names=list(tree);dd=np.stack([tree[k].query(v)[0] for k in names],1);near=np.array(names)[dd.argmin(1)]
         # Körperteil je Stelle, verstreute Inseln werden dem Nachbarn zugeschlagen
-        teil=np.array([3+(k[-1]=='G') if k[:5] in('thigh','shank') or k[:4]=='foot' else 0 for k in near])
+        teil=np.array([3+(k[-1]=='G') if k[:5] in('thigh','shank') or k[:4]=='foot' or k[:3] in('pat','zeh') else 0 for k in near])
         # Arm: nah an der Armachse und die Haut zeigt von ihr weg (die Rumpfseite gegenüber zeigt zu ihr hin)
         for q,k in enumerate('DG'):
             sg=-1 if k=='D' else 1;hs=J['hand'+k]+(J['hand'+k]-J['farm'+k])*.9;best_=np.full(n,9.);co=np.zeros(n);th=np.zeros(n)
@@ -388,7 +426,8 @@ def haut(name,ziel,label):
         for q in range(4):np.add.at(aw,(np.arange(len(av)),o_[:,q]),x_[:,q])
         for g in('thigh','uarm'):
             for k in 'DG':aw[:,SI[g+k]]+=aw[:,SI[g+'U'+k]];aw[:,SI[g+'U'+k]]=0
-        grp_=lambda w:np.stack([w[:,:5].sum(1)+w[:,SI['scapD']]+w[:,SI['scapG']]]+[w[:,[SI[g+k] for g in l]].sum(1) for l,k in((('uarm','farm','hand'),'D'),(('uarm','farm','hand'),'G'),(('thigh','shank','foot'),'D'),(('thigh','shank','foot'),'G'))],1)
+        for k in 'DG':aw[:,SI['farm'+k]]+=aw[:,SI['elle'+k]]+aw[:,SI['spei'+k]];aw[:,SI['elle'+k]]=0;aw[:,SI['spei'+k]]=0
+        grp_=lambda w:np.stack([w[:,:5].sum(1)+w[:,SI['scapD']]+w[:,SI['scapG']]]+[w[:,[SI[g+k] for g in l]].sum(1) for l,k in((('uarm','farm','hand'),'D'),(('uarm','farm','hand'),'G'),(('thigh','shank','foot','zeh','pat'),'D'),(('thigh','shank','foot','zeh','pat'),'G'))],1)
         d,q=cKDTree(av).query(v,k=60);tg=grp_(aw);e_=d+.4*vor(av[q],d)*np.clip(d/.015,0,1)+.25*np.maximum(0,np.abs(tg[q]-G[:,None,:]).max(2)-.30);o=np.argsort(e_,1)[:,:10];e_=np.take_along_axis(e_,o,1);q=np.take_along_axis(q,o,1);g_=1/(e_+.004)**2;g_/=g_.sum(1,keepdims=True)
         W=(aw[q]*g_[:,:,None]).sum(1)
         ab=lambda c:np.minimum(np.linalg.norm(v-J[c+'D'],axis=1),np.linalg.norm(v-J[c+'G'],axis=1))
@@ -409,7 +448,21 @@ v=np.vstack(vs);W=np.zeros((len(v),len(SEG)));W[:,SI['head']]=1;emit({'n':'Augen
 mp=np.concatenate(ID).astype(int)
 for i,b_ in MP:mp[P[i]['v'][0]:P[i]['v'][0]+P[i]['v'][1]]=b_
 V=np.vstack(V);F=np.vstack(F);Fi=np.vstack(Fi);assert max(p['v'][1] for p in P)<65536;print('Ecken',len(V),'Dreiecke',len(F),'Teile',len(P))
+# Kniescheibe: Drehwinkel und Abstand je Kniebeugung, die Kniescheibensehne behält ihre Länge
+fe=[q for k,q in hi.items() if k[0]=='femur' and k[1]=='D'][0];pa=[q for k,q in hi.items() if k[0]=='patella' and k[1]=='D'][0];ti=[q for k,q in hi.items() if k[0]=='tibia' and k[1]=='D'][0];K_=G_.Kn(fe[1],fe[2]);jk=J['shankD']
+def lage(w):
+    p0=G_.rx(pa[1],jk,w);a_=np.radians(w);d_=np.array([0,-np.sin(a_),np.cos(a_)]);lo,hi_=-.03,.03
+    for _ in range(14):
+        m_=(lo+hi_)/2;lo,hi_=(lo,m_) if K_.tief(p0+d_*m_)[0].min()>.0012 else (m_,hi_)
+    return hi_,d_
+top=ti[1][:,1].max();q=ti[1][(ti[1][:,1]<top-.022)&(ti[1][:,1]>top-.060)];tt=q[np.argmax(q[:,2])][None];pu=pa[1][pa[1][:,1]<pa[1][:,1].min()+.006].mean(0)[None];o0=lage(0)[0]
+T_=[];
+for w in range(0,111,5):o,d_=lage(w);T_.append((w,o-o0,G_.rx(pu,jk,w)[0]+d_*(o-o0)))
+l0=np.linalg.norm(T_[0][2]-tt[0]);pt_=[];ws=np.array([t[0] for t in T_],float);fw=np.linspace(0,110,221)
+for th in range(0,161,20):
+    z=G_.rx(tt,jk,th)[0];ln=np.array([np.linalg.norm(t[2]-z) for t in T_]);y=np.interp(fw,ws,ln)-l0;i=np.argmin(np.abs(y)+(0 if not pt_ else ((fw<pt_[-1][0])|(fw>pt_[-1][0]+(26 if len(pt_)==1 else 15)))*1.));pt_.append([round(float(fw[i]),1),round(float(np.interp(fw[i],ws,[t[1] for t in T_])),4)])
+print('Kniescheibe',pt_)
 b=lambda a:base64.b64encode(a.tobytes()).decode();S=2.0/32767;Sf=4.0/32767
-out={'quelle':'BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International','anpassungen':'Auswahl, vereinfachte Geometrie, Bewegungsgewichte; M. latissimus dorsi und M. rectus abdominis nachmodelliert','seg':SEG,'joints':{**{k:np.round(v,4).tolist() for k,v in J.items()},**{g+'U'+k:np.round(J[g+k],4).tolist() for g in('thigh','uarm') for k in 'DG'}},'parts':P,'ps':S,'fs':Sf,
+out={'quelle':'BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International','anpassungen':'Auswahl, vereinfachte Geometrie, Bewegungsgewichte; M. latissimus dorsi und M. rectus abdominis, Bänder, Menisken, Gelenklippen und Knorpelflächen nachmodelliert','seg':SEG,'pat':pt_,'joints':{**{k:np.round(v,4).tolist() for k,v in J.items()},**{g+k:np.round(J['farm'+k],4).tolist() for g in('elle','spei') for k in 'DG'},**{g+'U'+k:np.round(J[g+k],4).tolist() for g in('thigh','uarm') for k in 'DG'}},'parts':P,'ps':S,'fs':Sf,
 'pos':b(np.round(V/S).astype('<i2')),'fib':b(np.clip(np.round(Fi/Sf),-32767,32767).astype('<i2')),'si':b(np.vstack(SK).astype('u1')),'sw':b(np.vstack(SW).astype('u1')),'ten':b(np.round(np.concatenate(TE)*255).astype('u1')),'idx':b(F.astype('<u2')),'mp':b(mp[P[-5]['v'][0]:].astype('<u2'))}
 json.dump(out,open(sys.argv[2],'w'),ensure_ascii=False)

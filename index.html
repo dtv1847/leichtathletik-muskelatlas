@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Leichtathletik Muskelatlas</title>
-<meta name="description" content="Interaktiver 3D-Muskelatlas für die Leichtathletik. Man wählt Disziplin, Technik und Körperseite, spielt die Bewegung Phase für Phase ab und sieht an einem drehbaren Modell mit Skelett und einzelnen Muskeln, was arbeitet und was gegenhält. Dazu Seitenvergleich, Muskelvergleich über alle Disziplinen und Ausgleichsübungen. Anatomie-App, Trainingslehre, Biomechanik.">
+<meta name="description" content="Interaktiver 3D-Muskelatlas für die Leichtathletik. Man wählt Disziplin, Technik und Körperseite, spielt die Bewegung Phase für Phase ab und sieht an einem drehbaren Modell mit Skelett und einzelnen Muskeln, was arbeitet und was gegenhält. Einzelne Gelenke lassen sich mit Bändern, Knorpel und Winkeln aus der Nähe ansehen, das Tempo bis auf 5 Prozent senken. Dazu Seitenvergleich, Muskelvergleich über alle Disziplinen und Ausgleichsübungen. Anatomie-App, Trainingslehre, Biomechanik.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="schriften/schriften.css">
 <style>
@@ -25,7 +25,7 @@ button{font:600 16px/1.2 Barlow,system-ui,sans-serif;min-height:44px;border:0;bo
 .top h1{font-size:clamp(32px,5vw,46px)}
 .sw,.bar{display:flex;flex-wrap:wrap;gap:8px}
 .seg{display:flex;background:var(--st2);border-radius:8px;padding:3px}
-.seg button{padding:8px 12px}@media(max-width:480px){#tech{flex-wrap:wrap}#tech button{flex:1 0 auto}}.seg button[aria-pressed=true]{background:#fff;color:#12305f}
+#tech{flex-wrap:wrap;max-width:100%}.seg button{padding:8px 12px}@media(max-width:480px){#tech{flex-wrap:wrap}#tech button{flex:1 0 auto}}.seg button[aria-pressed=true]{background:#fff;color:#12305f}
 #dz{display:grid;gap:8px 22px;margin:14px 0 10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 #dz div{display:flex;flex-wrap:wrap;gap:4px;align-content:start}#dz b{flex:1 0 100%;font-size:15px;font-weight:600;opacity:.85}
 #dz button{background:var(--st2);font-size:15px;padding:8px 11px}#dz button[aria-pressed=true]{background:var(--ag);color:#0d1f42}
@@ -43,13 +43,25 @@ button{font:600 16px/1.2 Barlow,system-ui,sans-serif;min-height:44px;border:0;bo
 #body{display:none;position:absolute;inset:16px;width:calc(100% - 32px);height:calc(100% - 32px)}.map #body{display:block}.map canvas,.map #load,.map .zm{display:none!important}
 .key{position:absolute;left:14px;top:12px;font-size:15px;display:grid;gap:3px;pointer-events:none;text-shadow:0 1px 3px #0006}
 .zm{position:absolute;right:10px;top:10px;display:grid;gap:6px}button:disabled{opacity:.4;cursor:default}.zm button{width:44px;background:var(--st2);font-size:22px;padding:0}
+.zl{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;margin-top:10px}.zl>button{background:var(--st2);font-size:22px;padding:0}
+.zp{position:relative;height:44px}.zp input{position:absolute;inset:0;width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.zp input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--st2)}.zp input::-moz-range-track{height:6px;border-radius:3px;background:var(--st2)}
+.zp input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;border:5px solid var(--ag)}.zp input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:5px solid var(--ag)}
+#zt{position:absolute;inset:0 12px;pointer-events:none}#zt i{position:absolute;top:14px;width:2px;height:16px;margin-left:-1px;background:#9db9ea}
+#gb{max-width:100%;overflow-x:auto}#gb button{flex:none;padding:8px 11px}
+#ge{margin-top:12px;display:grid;gap:10px}#ge ul{margin:0;padding-left:20px}#ge li{margin:5px 0}#ge p{font-size:15px}
+.dw{display:block;width:100%;text-align:left;background:var(--st2);border-radius:8px;padding:10px 14px;font-weight:400;border:2px solid transparent}.dw[aria-pressed=true]{border-color:#fff}.dw b{font-weight:600;display:block;font-size:15px}.dw .v{font-size:19px;font-weight:600;display:block;min-height:46px}.dw small{font-size:14px;opacity:.9}
+.bk{position:relative;display:block;height:14px;margin:6px 0;border-radius:7px;background:#ffffff1f}.bk i{position:absolute;top:0;bottom:0;border-radius:7px;background:#7fb0f5}.bk u{position:absolute;top:-4px;bottom:-4px;width:6px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #0d1f42}.bk u.o{background:var(--an)}
+#kv{display:block;width:100%;height:auto;cursor:pointer;touch-action:pan-y}.stk{display:flex;flex-wrap:wrap;gap:6px}.stk button{min-height:36px;padding:5px 10px;font-size:15px;background:#dfe6f2;color:#0d1f42}.stk .kn{background:#bfe6f5}.stk [aria-pressed=true]{background:#2fd6c6}
+#gu{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}#gu td,#gu th{padding:2px 6px 2px 0;border-top:1px solid #ffffff2e;text-align:right;font-weight:400}#gu th:first-child,#gu td:first-child{text-align:left}#gu thead th{border:0;font-weight:600}#gu button{padding:4px 0;text-decoration:underline;text-underline-offset:3px;text-align:left}
+#ge .ml button{min-height:34px;padding:4px 9px;font-size:15px;color:#0d1f42;margin-right:6px}#ge .ml .a{background:var(--ag)}#ge .ml .n{background:var(--an)}#ge .ml{list-style:none;padding:0}
 .bar{margin-top:10px}.bar>button{background:var(--st2)}.bar #play{background:var(--ag);color:#0d1f42;flex:1 1 130px}
 #mv{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-content:start;margin-top:12px}
 #rt{margin-top:12px;width:max-content}
 #te{margin-top:12px;display:grid;gap:10px}#te ul,#an ul{margin:0;padding-left:20px}#te li{margin:5px 0}.kr{background:var(--st2);border-radius:8px;padding:12px 14px}.kr h4,#an h3{margin:0 0 6px;font-size:17px;font-weight:600;font-family:inherit}
 .fe{background:#fff;color:#0d1f42;border-radius:8px;padding:12px 14px}.fe b{display:block}
 #wi{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}#wi th,#wi td{padding:4px 6px 4px 0;text-align:right;font-weight:400;border-top:1px solid #ffffff2e}#wi th:first-child,#wi td:first-child{text-align:left}#wi thead th{border:0;font-weight:600}#wi .s{color:#ffe08a}
-.m{background:var(--st2);border-radius:8px;padding:10px 14px}
+.wer{grid-column:1/-1;margin:4px 0 0;font:600 17px Barlow,system-ui,sans-serif}.m{background:var(--st2);border-radius:8px;padding:10px 14px}
 .m b{font-size:17px;font-weight:600}.m small{font-size:14px;opacity:.85;display:block}
 .m div{margin-top:4px}.m div button{min-height:34px;padding:4px 9px;font-size:15px;margin:3px 4px 0 0;color:#0d1f42}
 .m .a{background:var(--ag)}.m .n{background:var(--an)}
@@ -70,15 +82,17 @@ button{font:600 16px/1.2 Barlow,system-ui,sans-serif;min-height:44px;border:0;bo
 <div class="ph" id="ph" role="group" aria-label="Phasen"></div>
 <div class="g">
 <div><div id="box"><div id="load">3D-Modell wird geladen</div><svg id="body" viewBox="-112 -6 446 446"></svg>
-<div class="key"><span><i class="dot ag"></i>Hauptmuskel</span><span><i class="dot an"></i>Gegenspieler</span><span id="bk" hidden>Weiß: Blockachse und Abwurfrichtung</span></div>
+<div class="key"><span><i class="dot ag"></i>Hauptmuskel</span><span><i class="dot an"></i>Gegenspieler</span><span id="gk" hidden><i class="dot" style="background:#9fdcf2"></i>Knorpel</span><span id="bk" hidden>Weiß: Blockachse und Abwurfrichtung</span></div>
 <div class="zm"><button id="z-in" aria-label="Vergrößern">+</button><button id="z-out" aria-label="Verkleinern">−</button></div></div>
-<div class="bar"><button id="prev" aria-label="Vorige Phase">Zurück</button><button id="play">Abspielen</button><button id="next" aria-label="Nächste Phase">Weiter</button><div class="seg" role="group" aria-label="Tempo"><button id="s-1">Normal</button><button id="s-3">Zeitlupe</button></div></div>
+<div class="bar"><button id="prev" aria-label="Vorige Phase">Zurück</button><button id="play">Abspielen</button><button id="next" aria-label="Nächste Phase">Weiter</button><div class="seg" role="group" aria-label="Tempo"><button id="s-1">Normal</button><button id="s-2">50 %</button><button id="s-4">25 %</button><button id="s-10">10 %</button><button id="s-20">5 %</button></div></div>
+<div class="zl"><button id="b-z" aria-label="Kleiner Schritt zurück">‹</button><div class="zp"><div id="zt"></div><input type="range" id="zs" min="0" max="1000" step="1" value="0" aria-label="Stelle in der Bewegung"></div><button id="b-v" aria-label="Kleiner Schritt vor">›</button></div>
+<div class="bar"><div class="seg" id="gb" role="group" aria-label="Gelenk aus der Nähe"></div><div class="seg" id="gs" role="group" aria-label="Seite des Gelenks"><button id="g-r">rechts</button><button id="g-l">links</button></div></div>
 <div class="bar"><div class="seg" role="group" aria-label="Blickrichtung"><button id="v-seite">Seite</button><button id="v-vorn">Vorn</button><button id="v-hinten">Hinten</button><button id="v-oben">Oben</button><button id="v-strecke">Strecke</button></div>
 <div class="seg" role="group" aria-label="Haut"><button id="q-0">Ohne Haut</button><button id="q-1">Durchscheinend</button><button id="q-2">Mit Haut</button></div>
 <div class="seg" role="group" aria-label="Muskeln"><button id="l-0">Beteiligte</button><button id="l-1">Alle Muskeln</button></div>
 <div class="seg" role="group" aria-label="Darstellung"><button id="d-3d">Bewegung</button><button id="d-st">Stehend</button><button id="d-map">Karte</button></div></div>
 <div id="det" aria-live="polite"></div></div>
-<div><h3 id="pn"></h3><p id="pt"></p><div class="seg" id="rt" role="group" aria-label="Ansicht der Phase"><button id="r-te">Technik</button><button id="r-mu">Muskeln</button></div><div id="te"></div><div id="mv"></div></div>
+<div><h3 id="pn"></h3><p id="pt"></p><div class="seg" id="rt" role="group" aria-label="Ansicht der Phase"><button id="r-te">Technik</button><button id="r-mu">Muskeln</button><button id="r-ge">Gelenke</button></div><div id="te"></div><div id="ge" hidden></div><div id="mv"></div></div>
 </div></section>
 
 <style>
@@ -149,14 +163,16 @@ button{font:600 16px/1.2 Barlow,system-ui,sans-serif;min-height:44px;border:0;bo
 <div class="two" style="margin-top:12px"><p>Muskelzuordnung und Phasen beruhen auf allgemeinem Lehrbuchwissen und sind stark vereinfacht. Die Muskelabfolge im Laufzyklus ist grob mit Übersichten zu Muskelmessungen im <a href="https://www.mdpi.com/2076-3417/15/9/4959">Sprint</a> und im <a href="https://eprints.glos.ac.uk/8396/1/8396-Bissas-%282013%29-Analysis-of-lower-limb-internal-kinetics-and.pdf">Gehen</a> abgeglichen. Eine Fachperson hat die Inhalte noch nicht geprüft. Die Haltungen sind von Hand gestellt und an einzelnen veröffentlichten Messwerten ausgerichtet, aber keine Bewegungsmessung. Technikpunkte und Fehlerbilder folgen gängiger Trainingslehre. Tempo, Weiten und Höhen sind Beispiele. Für Frauen und Männer wird dasselbe, im Datensatz männliche Körpermodell gezeigt; bei den Hürden wird die Anlage auf die gewählte Körpergröße umgerechnet.</p>
 <p>Ob bei dir wirklich eine Dysbalance besteht, zeigt nur ein Test, etwa eine Kraftmessung. Bei Schmerzen gehört die Abklärung in ärztliche oder physiotherapeutische Hände.</p>
 <p>3D-Modell: BodyParts3D, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>. <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">Quelle</a>. Geometrie über das Projekt human-atlas (MIT). Angepasst: Auswahl, Vereinfachung, Einfärbung und Bewegung.</p>
-<p>Code und Texte: © 2026 awulf1aw-cmyk, nur nicht kommerzielle Nutzung nach <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0</a>. <a href="https://github.com/dtv1847/leichtathletik-muskelatlas">Projekt auf GitHub</a>.</p>
-<p>Der breite Rückenmuskel und der gerade Bauchmuskel fehlen im Datensatz und sind vereinfacht nachmodelliert. Der innere schräge Bauchmuskel fehlt ganz. Muskeln verformen sich nach einem einfachen Verfahren, ihre Dicke ändert sich nicht wie beim echten Anspannen.</p></div></section>
+<p>Der breite Rückenmuskel und der gerade Bauchmuskel fehlen im Datensatz und sind vereinfacht nachmodelliert. Der innere schräge Bauchmuskel fehlt ganz. Muskeln verformen sich nach einem einfachen Verfahren, ihre Dicke ändert sich nicht wie beim echten Anspannen.</p>
+<p>Die Knochen stammen aus dem Datensatz. Bänder, Menisken, Gelenklippen und die Knorpelflächen sind nach Lehrbuchbeschreibung nachgebildet. Nicht jedes Band ist enthalten, und die Kapsel fehlt. Die Gelenke drehen um feste Punkte, das feine Rollen und Gleiten ist nur bei der Kniescheibe nachgestellt. Gelenkwinkel sind im Modell abgelesen, nicht am Menschen gemessen. Übliche Bereiche sind gerundete Richtwerte, unter anderem nach <a href="https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen">Amboss</a> und <a href="https://www.kenhub.com/de/library/anatomie/das-kniegelenk">Kenhub</a>. Trainierte erreichen in einzelnen Gelenken mehr.</p>
+<p>Code und Texte: © 2026 awulf1aw-cmyk, nur nicht kommerzielle Nutzung nach <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0</a>. <a href="https://github.com/dtv1847/leichtathletik-muskelatlas">Projekt auf GitHub</a>.</p></div></section>
 
 <script src="lib/three.min.js"></script>
 <script src="modell.js"></script>
 <script src="disziplinen/kern.js"></script>
-<script src="disziplinen/kugel.js"></script>
 <script src="disziplinen/sprint.js"></script>
+<script src="disziplinen/staffel.js"></script>
+<script src="disziplinen/kugel.js"></script>
 <script src="disziplinen/speer.js"></script>
 <script src="disziplinen/weit.js"></script>
 <script src="disziplinen/diskus.js"></script>
@@ -169,18 +185,20 @@ button{font:600 16px/1.2 Barlow,system-ui,sans-serif;min-height:44px;border:0;bo
 <script src="disziplinen/stab.js"></script>
 <script src="disziplinen/hammer.js"></script>
 <script src="disziplinen/anleitung.js"></script>
+<script src="disziplinen/gelenke.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),{M,E,D}=ATLAS;
-let st={dz:'kugel',tk:{},h:'r',i:0,f:'ph',ex:[],sel:'quad',v:'seite',l:0,d:'3d',s:1,my:[],q:0,r:'te'};
+let st={dz:'kugel',tk:{},h:'r',i:0,f:'ph',ex:[],sel:'quad',v:'seite',l:0,d:'3d',s:1,my:[],q:0,r:'te',g:'',gs:'r'};
 let neu=1;try{const o=JSON.parse(localStorage.getItem('la-atlas')),a=JSON.parse(localStorage.getItem('kugel-atlas'));if(o){st={...st,...o};neu=0}else if(a)st.ex=a.ex||[]}catch(e){}
-const OR=['Lauf','Sprung','Wurf und Stoß'],LI=['sprint','huerden','lang','hindernis','gehen','weit','drei','hoch','stab','kugel','diskus','speer','hammer'];D.sort((a,b)=>LI.indexOf(a.id)-LI.indexOf(b.id));
+if(![1,2,4,10,20].includes(st.s))st.s=st.s>1?4:1;const GL=ATLAS.GEL,GT=ATLAS.GTEIL;if(st.g&&!GL[st.g])st.g='';
+const OR=['Lauf','Sprung','Wurf und Stoß'],LI=['sprint','staffel','huerden','lang','hindernis','gehen','weit','drei','hoch','stab','kugel','diskus','speer','hammer'];D.sort((a,b)=>LI.indexOf(a.id)-LI.indexOf(b.id));
 let mo=null,parts=[],foc=0,pos=0,loop=0,play=0,raf=0;
 const dz=()=>D.find(d=>d.id==st.dz)||D[0],tc=()=>{const d=dz();return d.tech.find(t=>t.k==st.tk[d.id])||d.tech[0]},seq=()=>tc().key,n0=()=>seq().length;
 // Verborgene Zwischenhaltungen zählen zur Phase davor
 const vis=i=>{const h=tc().hid;while(i>0&&h[i])i--;return i},cur=()=>{const d=dz(),k=seq()[st.i];return d.ph[k]||d.ph[seq()[vis(st.i)]]},keys=t=>t.key.filter((k,i)=>!t.hid[i]);
 const tk=x=>x.replace(/\{(D|G)(e?)\}/g,(_,q,e)=>e?real(q)=='rechts'?'rechte':'linke':real(q)),se=t=>t.seite||dz().seite,real=s=>s=='B'?'beidseitig':(s=='D')==(st.h=='r')?'rechts':'links';
-const roles=p=>{const r={};const put=(l,s,k)=>l.split(' ').filter(Boolean).forEach(x=>{let[m,o]=x.split(':');for(const q of(o||s)=='B'?['D','G']:[o||s])if(r[m+':'+q]!='a')r[m+':'+q]=k});p.m.forEach(v=>put(v[4],v[1],'n'));p.m.forEach(v=>put(v[3],v[1],'a'));return r};
+const roles=(p,L=p.m)=>{const r={};const put=(l,s,k)=>l.split(' ').filter(Boolean).forEach(x=>{let[m,o]=x.split(':');for(const q of(o||s)=='B'?['D','G']:[o||s])if(r[m+':'+q]!='a')r[m+':'+q]=k});L.forEach(v=>put(v[4],v[1],'n'));L.forEach(v=>put(v[3],v[1],'a'));return r};
 const HALF='M0 6C-1 6 12 5 16 20C18 34 12 44 10 48L12 60C20 68 34 70 46 74C62 78 67 92 68 112C74 130 76 150 78 166C86 184 94 206 96 228C102 238 104 252 98 262C92 264 87 252 85 230C78 212 66 190 62 164C56 148 50 130 46 118C45 140 40 165 37 184C40 200 46 214 47 232C50 262 44 296 37 318C42 338 40 360 32 380L26 402C32 410 36 416 30 419L12 419C10 412 12 404 13 398C10 376 8 350 11 324C8 296 3 268 2 240L0 238Z';
 function bodySvg(){
  const fig=(v,x)=>{let o='';for(const sd of['R','L']){const flip=(v=='f')==(sd=='R')?-1:1,k=(sd=='R')==(st.h=='r')?'D':'G';
@@ -189,9 +207,9 @@ function bodySvg(){
  $('body').innerHTML=fig('f',0)+fig('b',222)}
 function paint(){sync();const r=roles(cur());document.querySelectorAll('.mus').forEach(e=>{const x=r[e.dataset.k];e.style.fill=x=='a'?'var(--ag)':x=='n'?'var(--an)':'#9db5da';e.classList.toggle('sel',e.dataset.m==st.sel)})}
 const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-function detail(){const pt=parts.find(p=>p.n==st.sel),k=pt?pt.g:st.sel,m=M[k];if(!m){$('det').innerHTML=`<b>${esc(st.sel)}</b><br>Gehört in dieser Vereinfachung zu keiner Muskelgruppe.<br><button id="fo">${foc?'Ganzer Körper':'Heranholen'}</button>`;return bindFo()}
+function detail(){const pt=parts.find(p=>p.n==st.sel),k=pt?pt.g:st.sel,m=M[k];if(!m){const j=pt?.j,w=j?(pt.a=='K'?'Knorpel':'Band oder Sehnenplatte')+', nachgebildet':ATLAS.GKNORPEL.test(st.sel)?'Knorpel':'Knochen';$('det').innerHTML=GT[st.sel]?`<b>${esc(st.sel)}</b><br><small>${w}</small><br>${GT[st.sel]}`:`<b>${esc(st.sel)}</b><br>Gehört in dieser Vereinfachung zu keiner Muskelgruppe.`;if(!st.g)$('det').innerHTML+=`<br><button id="fo">${foc?'Ganzer Körper':'Heranholen'}</button>`;return bindFo()}
  const own=[...new Set(parts.filter(p=>p.g==k).map(p=>p.n))];
- $('det').innerHTML=`<b>${pt?esc(pt.n):m[0]}</b><br>${pt&&own.length>1?'Teil der Gruppe '+m[0]+'. ':''}${m[2]}${!pt&&own.length>1?'<br>Im Modell: '+own.map(esc).join(', ')+'.':''}${streif(k)}${mo&&st.d!='map'?`<button id="fo">${foc?'Ganzer Körper':'Heranholen'}</button>`:''}`;bindFo()}
+ $('det').innerHTML=`<b>${pt?esc(pt.n):m[0]}</b><br>${pt&&own.length>1?'Teil der Gruppe '+m[0]+'. ':''}${m[2]}${!pt&&own.length>1?'<br>Im Modell: '+own.map(esc).join(', ')+'.':''}${streif(k)}${mo&&!st.g&&st.d!='map'?`<button id="fo">${foc?'Ganzer Körper':'Heranholen'}</button>`:''}`;bindFo()}
 const zahl=(x,n=2)=>x.toFixed(n).replace('.',','),HW=ATLAS.huerdenMasse;
 function huerde(){const t=tc(),an=!!t.w;$('hu').hidden=$('hv').hidden=!an;if(!an)return;const w=t.w,gr=t.hg;
  if(!$('kg')){$('hu').innerHTML='<div><label for="kg">Körpergröße: <output id="kgo"></output></label><input type="range" id="kg" min="155" max="205" step="1"></div><p id="kgt"></p><svg id="spur"></svg>';$('kg').oninput=e=>{const t=tc();t.wieBau(+e.target.value/100);st.kg={...st.kg,[t.k]:t.hg};stop();huerde();sync();pose();save()};
@@ -227,7 +245,7 @@ function marke(){if(mo&&tc().oval&&$('om')){const O=tc().oval,[a,k]=mo.bogen(),R
  const t=tc(),s=$('spur'),m=$('mk');if(!t.w||!m||!mo)return;const x=mo.wo()*t.hg/1.70;m.setAttribute('transform',`translate(${s._.X(x<-t.w.ab-.4?x+t.w.d:x)} ${s._.y})`)}
 addEventListener('resize',()=>{if(tc().w)spur();schritte()});
 const GE=[['k','Knie'],['h','Hüfte'],['e','Ellenbogen'],['f','Fußgelenk']],AL=()=>keys(tc()).map(k=>[k,dz().ph[k],ATLAS.anleitung(dz().id,k)]);
-function technik(){const d=dz(),k=seq()[st.i],vk=seq()[vis(st.i)],a=ATLAS.anleitung(d.id,k)||ATLAS.anleitung(d.id,vk),so={};if(d.id!='huerden'||tc().w.d<20)(ATLAS.soll[d.id]?.[k]||[]).forEach(([g,q,w])=>so[g+q]=w);const zwei=Object.keys(so).length;
+function technik(){const d=dz(),k=seq()[st.i],vk=seq()[vis(st.i)],a=ATLAS.anleitung(d.id,k)||ATLAS.anleitung(d.id,vk),so={};if(d.id!='huerden'||!tc().w||tc().w.d<20)(ATLAS.soll[d.id]?.[k]||[]).forEach(([g,q,w])=>so[g+q]=w);const zwei=Object.keys(so).length;
  $('te').innerHTML=(a?`<div class="kr"><h4>So geht es</h4><ul>${a.p.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="fe"><b>Typischer Fehler: ${a.f}</b>Folge: ${a.w}</div>`:'')+`<div class="kr"><h4>Gelenkwinkel im Modell</h4><table id="wi"><thead><tr><th></th><th>rechts</th><th>links</th></tr></thead><tbody>${GE.map(([g,n])=>`<tr><td>${n}</td>${['rechts','links'].map(s=>{const q=real('D')==s?'D':'G',w=so[g+q];return`<td><span data-w="${g+q}">–</span>${w?`<br><span class="s">gemessen ${w}°</span>`:''}</td>`}).join('')}</tr>`).join('')}<tr><td>Rumpf zur Senkrechten</td><td colspan="2"><span data-w="r">–</span></td></tr></tbody></table><p style="font-size:14px;margin-top:8px">180° bedeutet gestreckt.${zwei?(d.id=='huerden'?' Gelb: WM-Mittelwerte Frauen/Männer.':' Gelb: Messwerte aus der Literatur.'):''}</p></div>`;winkel()}
 function winkel(){if(!mo||st.r!='te')return;const w=mo.winkel();document.querySelectorAll('#wi [data-w]').forEach(e=>{const v=w[e.dataset.w];if(v!=null)e.textContent=v+'°'})}
 function guide(){const d=dz(),t=tc(),Q=ATLAS.quellen,N=ATLAS.messwerte[d.id]||[],V=ATLAS.videos[d.id]||[];$('ah').textContent='Technische Anleitung: '+d.name+(d.tech.length>1?', '+t.n:'');
@@ -239,11 +257,11 @@ function takt(){const v=vi(),c=vis(st.i),R=v.map(i=>roles(dz().ph[seq()[i]])),ms
  $('tn').textContent=dz().name+(dz().tech.length>1?', '+tc().n:'')+': Wann arbeitet welcher Muskel?';
  $('tt').innerHTML=`<thead><tr><th></th>${['rechts','links'].map(s=>v.map((i,x)=>`<th class="${x?'':'sp'}"><button data-i="${i}" ${i==c?'aria-current="step"':''}>${tk(dz().ph[seq()[i]].n)}</button></th>`).join('')).join('')}</tr><tr><th></th>${['rechts','links'].map(s=>`<th class="sp" colspan="${v.length}">Körperseite ${s}</th>`).join('')}</tr></thead><tbody>`+ms.map(m=>`<tr><th>${M[m][0]}</th>${['rechts','links'].map(s=>v.map((i,x)=>{const z=R[x][m+':'+seite(s)]||'';return`<td class="${x?'':'sp '}${i==c?'on':''}"><i class="${z}">${z=='a'?'●':z=='n'?'○':''}</i></td>`}).join('')).join('')}</tr>`).join('')+'</tbody>'}
 const bindFo=()=>{const b=$('fo');if(b)b.onclick=()=>{foc=!foc;mo?.focus(foc?st.sel:'');if(foc&&M[st.sel]&&st.v!='seite'||foc&&M[st.sel]){st.v=M[st.sel][1]=='f'?'vorn':'hinten';mo.view(st.v);mo.focus(st.sel)}ui();detail()}};
-function sync(){mo?.set({stand:st.d=='st',all:!!st.l,haut:st.q,sel:st.sel,roles:roles(cur()),t:tc(),seq:seq(),left:st.h=='l'})}
-function ui(){pose();$('v-strecke').hidden=!tc().weg&&!tc().oval;$('v-strecke').textContent=tc().oval?'Kurve':'Strecke';if(!tc().weg&&!tc().oval&&st.v=='strecke'){st.v='seite';mo?.view('seite')}const on=(id,x)=>$(id).setAttribute('aria-pressed',!!x);for(const v of['seite','vorn','hinten','oben','strecke'])on('v-'+v,st.v==v);on('l-0',!st.l);on('l-1',st.l);for(const q of[0,1,2])on('q-'+q,st.q==q);for(const x of[0,1])$('l-'+x).disabled=st.q==2;on('r-te',st.r=='te');on('r-mu',st.r!='te');$('te').hidden=st.r!='te';$('mv').hidden=st.r=='te';for(const d of['3d','st','map'])on('d-'+d,st.d==d);on('s-1',st.s==1);on('s-3',st.s!=1);$('box').classList.toggle('map',st.d=='map')}
-const pose=()=>{mo?.pos(pos,loop);marke();const b=seq().indexOf(tc().blo);const hl=!!tc().hl||!!tc().weg;$('bk').textContent=tc().weg?'Weiß: Weg der Hüfte'+(dz().id=='weit'?', am Boden die Schrittmarken':''):hl?'Weiß: Hüfthöhe':'Weiß: Blockachse und Abwurfrichtung';$('bk').hidden=st.d!='3d'||!hl&&(b<0||pos<b-.35||pos>b+1.25)};
+function sync(){mo?.set({stand:st.d=='st',all:!!st.l,haut:st.q,sel:st.sel,roles:roles(cur()),roles2:roles(cur(),cur().m2||[]),t:tc(),seq:seq(),left:st.h=='l'});mo?.gelenk(st.g||null,gsD())}
+function ui(){pose();$('v-strecke').hidden=!!st.g||!tc().weg&&!tc().oval;$('v-strecke').textContent=tc().oval?'Kurve':'Strecke';if(!tc().weg&&!tc().oval&&st.v=='strecke'){st.v='seite';mo?.view('seite')}const on=(id,x)=>$(id).setAttribute('aria-pressed',!!x);for(const v of['seite','vorn','hinten','oben','strecke'])on('v-'+v,st.v==v);on('l-0',!st.l);on('l-1',st.l);for(const q of[0,1,2])on('q-'+q,st.q==q);for(const x of[0,1])$('l-'+x).disabled=st.q==2;for(const [k,z]of[['te','te'],['mu','mv'],['ge','ge']]){on('r-'+k,st.r==k);$(z).hidden=st.r!=k}document.querySelectorAll('#gb button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.g||'')==st.g));$('gs').hidden=!st.g||!!GL[st.g].mitte;on('g-r',st.gs=='r');on('g-l',st.gs=='l');$('gk').hidden=!st.g;for(const d of['3d','st','map'])on('d-'+d,st.d==d);for(const x of[1,2,4,10,20])on('s-'+x,st.s==x);$('box').classList.toggle('map',st.d=='map')}
+const pose=()=>{mo?.pos(pos,loop);marke();regler();const b=seq().indexOf(tc().blo);const hl=!!tc().hl||!!tc().weg;$('bk').textContent=tc().weg?'Weiß: Weg der Hüfte'+(dz().id=='weit'?', am Boden die Schrittmarken':''):hl?'Weiß: Hüfthöhe':'Weiß: Blockachse und Abwurfrichtung';$('bk').hidden=st.d!='3d'||!hl&&(b<0||pos<b-.35||pos>b+1.25)};
 function moves(){const chip=(l,s,c)=>l.split(' ').filter(Boolean).map(x=>{const[m,o]=x.split(':');return`<button class="${c}" data-m="${m}">${M[m][0]}${o?' '+real(o):''}</button>`}).join('');
- $('mv').innerHTML=cur().m.map(v=>`<div class="m"><b>${tk(v[0])}</b><small>${real(v[1])}, ${v[2]}</small><div>${chip(v[3],v[1],'a')}${chip(v[4],v[1],'n')}</div><p>${tk(v[5])}</p></div>`).join('')}
+ const kar=L=>L.map(v=>`<div class="m"><b>${tk(v[0])}</b><small>${real(v[1])}, ${v[2]}</small><div>${chip(v[3],v[1],'a')}${chip(v[4],v[1],'n')}</div><p>${tk(v[5])}</p></div>`).join(''),z=cur().m2;$('mv').innerHTML=(z?'<h4 class="wer">Läufer vorn, nimmt an</h4>':'')+kar(cur().m)+(z?'<h4 class="wer">Läufer hinten, übergibt</h4>'+kar(z):'')}
 function sides(){const d=dz();$('sh').textContent=d.name+': Welche Seite arbeitet häufiger?';$('zy').hidden=!d.tech.some(t=>t.cyc);$('side').innerHTML=d.tech.map(t=>{const c={},s=keys(t);s.forEach(k=>Object.entries(roles(d.ph[k])).forEach(([q,x])=>{if(x=='a')c[q]=(c[q]||0)+1}));
  const v=(m,q)=>c[m+':'+q]||0,ms=Object.keys(M).filter(m=>v(m,'D')+v(m,'G')).sort((a,b)=>(v(b,'D')-v(b,'G'))-(v(a,'D')-v(a,'G'))||v(b,'D')-v(a,'D'));
  return`<div><h3>${t.n}</h3><div class="bf hd"><span>${se(t)[1]} ${real('D')}</span><span class="nm"></span><span>${se(t)[2]} ${real('G')}</span></div>`+ms.map(m=>`<div class="bf">${['D','x','G'].map(q=>q=='x'?`<span class="nm">${M[m][0]}</span>`:`<span><i style="width:${v(m,q)/s.length*82}%"></i>${v(m,q)}</span>`).join('')}</div>`).join('')+'</div>'}).join('')}
@@ -258,17 +276,52 @@ function pairs(){const r=roles(cur()),ph=st.f=='ph',on=new Set();cur().m.forEach
  $('pairs').innerHTML=E.map((e,i)=>ph&&!e[2].split(' ').some(m=>on.has(m))?'':`<div class="pr"><div><h3>${e[1]}</h3><p class="why">Gegenspieler zu: ${e[0]}. ${e[3]}</p></div><div>${e[4].map((x,j)=>`<label class="ex"><input type="checkbox" id="ex-${i}-${j}" data-x="${i}-${j}" ${st.ex.includes(i+'-'+j)?'checked':''}><span>${x[0]}<small>${x[1]}</small></span></label>`).join('')}</div></div>`).join('');
  $('f-ph').setAttribute('aria-pressed',ph);$('f-all').setAttribute('aria-pressed',!ph);$('f-ph').textContent='Nur Phase: '+tk(cur().n);$('copy').textContent=`Auswahl kopieren (${st.ex.length})`}
 function save(){try{localStorage.setItem('la-atlas',JSON.stringify(st))}catch(e){}}
-function phase(){detail();if(!play)takt();const c=vis(st.i);document.querySelectorAll('#ph button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==c));$('pn').textContent=tk(cur().n);$('pt').textContent=tk(cur().t);paint();moves();technik();if(!play)pairs();save()}
+function phase(){detail();if(!play)takt();const c=vis(st.i);document.querySelectorAll('#ph button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==c));$('pn').textContent=tk(cur().n);$('pt').textContent=tk(cur().t);paint();moves();technik();gelBau();if(!play)pairs();save()}
 function all(){const d=dz(),t=tc();st.i=Math.min(st.i,n0()-1);pos=st.i;loop=0;$('dz').innerHTML=OR.map(g=>`<div><b>${g}</b>${D.filter(x=>x.gr==g).map(x=>`<button data-d="${x.id}" aria-pressed="${x==d}">${x.name}</button>`).join('')}</div>`).join('');$('info').textContent=d.info;if(t.wieBau&&st.kg?.[t.k]&&t.hg!=st.kg[t.k])t.wieBau(st.kg[t.k]);huerde();schritte();oval();const ab=$('dz').querySelector('[aria-pressed=true]'),zb=$('dz');if(zb.scrollWidth>zb.clientWidth)zb.scrollLeft=ab.offsetLeft-zb.offsetLeft-40;
  $('tech').hidden=d.tech.length<2;$('tech').innerHTML=d.tech.map(x=>`<button data-t="${x.k}" aria-pressed="${x==t}">${x.n}</button>`).join('');$('ph').innerHTML=seq().map((k,i)=>t.hid[i]?'':`<button data-i="${i}">${tk(d.ph[k].n)}</button>`).join('');
- $('h-r').textContent=se(t)[0]+' rechts';for(const k of['r','l'])$('h-'+k).setAttribute('aria-pressed',st.h==k);bodySvg();ui();sides();guide();phase();pose()}
+ $('h-r').textContent=se(t)[0]+' rechts';for(const k of['r','l'])$('h-'+k).setAttribute('aria-pressed',st.h==k);bodySvg();ui();sides();guide();phase();pose();strich()}
 const stop=()=>{if(play){play=0;pairs();takt()}cancelAnimationFrame(raf);$('play').textContent='Abspielen'};
 function go(i){stop();const n=n0();st.i=(i+n)%n;phase();const from=pos,to=st.i,t0=performance.now();if(matchMedia('(prefers-reduced-motion:reduce)').matches||Math.abs(from-to)>2.01){pos=to;return pose()}
  const step=t=>{const q=Math.min(1,Math.max(0,(t-t0)/450));pos=from+(to-from)*q;pose();if(q<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 const mvp=d=>{let i=vis(st.i)+d;const n=n0();i=(i+n)%n;while(tc().hid[i])i=(i+d+n)%n;go(i)};
 function run(){if(play)return go(Math.round(pos)%n0());play=1;$('play').textContent='Anhalten';const c=tc().cyc,n=n0();if(!c&&pos>=n-1.01)pos=0;let last=0,rest=500;
- const step=t=>{if(!play)return;let dt=last?Math.min(60,t-last)/st.s:0;last=t;while(dt>0&&(c||pos<n-1)){const u=mo?.dur(Math.floor(pos))||900,a=(Math.floor(pos)+1-pos)*u;if(dt<a){pos+=dt/u;dt=0}else{pos=Math.floor(pos)+1;dt-=a;if(c&&pos>=n){pos-=n;loop++}}}if(!c&&pos>=n-1)rest-=dt+16/st.s;const i=c?Math.floor(pos+.5)%n:Math.min(n-1,Math.floor(pos+.5));if(i!=st.i){const a=vis(st.i);st.i=i;if(vis(i)!=a||dz().ph[seq()[i]])phase()}pose();if(rest<0)return stop();raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+ const step=t=>{if(!play)return;let dt=last?Math.min(60,t-last)/st.s:0;last=t;while(dt>0&&(c||pos<n-1)){const u=mo?.dur(Math.floor(pos))||900,a=(Math.floor(pos)+1-pos)*u;if(dt<a){pos+=dt/u;dt=0}else{pos=Math.floor(pos)+1;dt-=a;if(c&&pos>=n){pos-=n;loop++}}}if(!c&&pos>=n-1)rest-=16;const i=c?Math.floor(pos+.5)%n:Math.min(n-1,Math.floor(pos+.5));if(i!=st.i){const a=vis(st.i);st.i=i;if(vis(i)!=a||dz().ph[seq()[i]])phase()}pose();if(rest<0)return stop();raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 const wahl=id=>{stop();st.dz=id;const s=tc().key.indexOf(dz().start);st.i=s<0?0:s;if(foc){foc=0;mo?.focus('')}all();mo?.view(st.v)};
+// Zeitachse: jede Haltung bekommt so viel Platz, wie sie beim Abspielen dauert
+let zeit=null,zid='';const achId=()=>dz().id+tc().k+st.h+(tc().hg||''),achse=()=>{if(zeit)return zeit;const n=n0(),N=tc().cyc?n:n-1,z=[0];for(let i=0;i<N;i++)z.push(z[i]+(mo&&zid==achId()&&mo.dur(i)||900));return zid==achId()?zeit=z:z};
+function p2t(p){const z=achse(),i=Math.min(z.length-2,Math.floor(p));return Math.min(1,(z[i]+(p-i)*(z[i+1]-z[i]))/z[z.length-1])}
+function t2p(t){const z=achse(),x=Math.max(0,Math.min(1,t))*z[z.length-1];let i=0;while(i<z.length-2&&z[i+1]<=x)i++;return i+(x-z[i])/(z[i+1]-z[i])}
+function strich(){$('zt').innerHTML=vi().map(i=>`<i style="left:${p2t(i)*100}%"></i>`).join('')}
+function regler(){const e=$('zs'),v=Math.round(p2t(pos)*1000);if(+e.value!=v)e.value=v;e.setAttribute('aria-valuetext',tk(cur().n))}
+function setze(p){stop();if(st.d!='3d'){st.d='3d';ui();sync()}const n=n0(),c=tc().cyc,a=vis(st.i);pos=c?Math.min(p,n-1e-4):Math.max(0,Math.min(n-1,p));st.i=c?Math.floor(pos+.5)%n:Math.min(n-1,Math.floor(pos+.5));if(vis(st.i)!=a)phase();pose()}
+// Gelenkansicht
+let gw=0,gt=0,kurv=null,kid='';
+function gsD(){return st.gs==st.h?'D':'G'}
+function gelenk(k){st.g=k;gw=0;if(foc){foc=0;mo?.focus('')}if(k){st.r='ge';if(st.q==2)st.q=0;if(st.d=='map')st.d='3d'}if(st.v=='strecke')st.v='seite';ui();sync();mo?.view(st.v);detail();gelBau();save()}
+const NULLT={kb:'gestreckt',eb:'gestreckt',zb:'gerade',sh:'hängt'},wtext=(w,v,f,s)=>{if(v==null)return'nicht bestimmbar';const[k,,p,m]=w,a=Math.round(v);if(Math.abs(a)<3)return NULLT[k]||'Mittelstellung';if(k=='rs'||k=='rd')return`${Math.abs(a)}° nach ${real(a>0?'D':'G')} ${p.replace('zur Seite ','')}`;let r='';if(k=='sh'&&a>20&&a<150){const q=f['sv'+s];r=Math.abs(q)<35?' zur Seite':q>=35&&q<=145?(q<65?' schräg nach vorn':' nach vorn'):' nach hinten'}return`${Math.abs(a)}° ${a>0||!m?p:m}${r}`};
+const vk=(k,s)=>GL[st.g].mitte?k:k+s;
+function gelBau(){const el=$('ge');if(st.r!='ge')return;if(!st.g){el.innerHTML=`<p>Gelenk antippen, um es aus der Nähe zu sehen. Die Werte zeigen die Stellung gegenüber dem ruhigen Stand.</p><div class="kr"><table id="gu"><thead><tr><th>Gelenk</th><th>rechts</th><th>links</th></tr></thead><tbody>${Object.entries(GL).map(([k,g])=>`<tr><td><button data-g="${k}">${g.k}</button></td>${g.mitte?`<td colspan="2" data-z="${g.w[0][0]}"></td>`:['r','l'].map(s=>`<td data-z="${g.w[0][0]}" data-s="${s==st.h?'D':'G'}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;return gel(1)}
+ const g=GL[st.g],s=gsD();gw=Math.min(gw,g.w.length-1);
+ const mm=[];cur().m.forEach(v=>[[3,'a'],[4,'n']].forEach(([i,c])=>v[i].split(' ').filter(Boolean).forEach(x=>{const[m,o]=x.split(':'),q=o||v[1];if(g.m.split(' ').includes(m)&&(g.mitte||q=='B'||q==s)&&!mm.some(y=>y[0]==m&&y[1]=='a'))mm.push([m,c,v])})));mm.sort((a,b)=>a[1]<b[1]?-1:a[1]>b[1]?1:0);for(let i=mm.length;i--;)if(mm.findIndex(y=>y[0]==mm[i][0])<i)mm.splice(i,1);
+ el.innerHTML=`<div><h4 style="margin:0;font-size:19px;font-weight:600;font-family:inherit">${g.n}${g.mitte?'':', '+real(s)}</h4><p>${g.ein}</p></div>`+
+ g.w.map((w,i)=>{const[k,n,,,,,a,b]=w,r=(b-a)*.25,L=a-r,H=b+r,X=x=>Math.max(0,Math.min(100,(x-L)/(H-L)*100));return`<button class="dw" data-w="${i}" aria-pressed="${i==gw}" data-l="${L}" data-h="${H}"><b>${n}</b><span class="v"></span><span class="bk"><i style="left:${X(a)}%;width:${X(b)-X(a)}%"></i><u></u></span><small>Blauer Balken: üblich ${(a+"").replace("-","−")}° bis ${b}°</small></button>`}).join('')+
+ `<div class="kr"><h4>Verlauf: ${g.w[gw][1]}</h4><div id="kvb"></div></div><div class="kr"><h4>Was im Gelenk passiert</h4><ul id="gh"></ul></div>`+
+ (mm.length?`<div class="kr"><h4>Muskeln an diesem Gelenk in dieser Phase</h4><ul class="ml">${mm.map(([m,c,v])=>`<li><button class="${c}" data-m="${m}">${M[m][0]}</button><small>${c=='a'?tk(v[0])+', '+v[2]:'Gegenspieler'}</small></li>`).join('')}</ul></div>`:'')+
+ `<div class="kr"><h4>Bestandteile, antippen zum Hervorheben</h4><div class="stk">${g.t.map(t=>`<button data-n="${t}" class="${ATLAS.GKNORPEL.test(t)?'kn':''}" aria-pressed="${st.sel==t}">${t.replace(/ \(.*\)/,'')}</button>`).join('')}</div></div>`;kurve();gel(1)}
+function kurve(){const el=$('kvb');if(!el||!mo)return;const id=achId();if(kid!=id||!kurv){if(st.d=='st'||!mo.da()){el.innerHTML='<p>Sichtbar, sobald die Bewegung gezeigt wird.</p>';return}kurv=mo.verlauf(6);kid=id;if(!kurv)return}
+ const g=GL[st.g],[k,,,,,,a,b]=g.w[gw],s=gsD(),W=Math.max(270,el.clientWidth||340),H=150,l=40,r=8,y0=8,y1=H-10,S=g.mitte?['']:[s,s=='D'?'G':'D'],al=S.flatMap(q=>kurv.map(z=>z[1][k+q])).filter(x=>x!=null);let lo=Math.min(...al,0),hi=Math.max(...al,k=='zb'?20:0);const sp=Math.max(hi-lo,20);lo-=sp*.06;hi+=sp*.06;const X=p=>l+p2t(p)*(W-l-r),Y=v=>y1-(v-lo)/(hi-lo)*(y1-y0),st_=sp>140?60:sp>70?30:sp>35?15:10;let o='';
+ const ba=Math.max(lo,a),bb=Math.min(hi,b);if(bb>ba)o+=`<rect x="${l}" y="${Y(bb)}" width="${W-l-r}" height="${Y(ba)-Y(bb)}" fill="#7fb0f5" opacity=".16"/>`;
+ for(let v=Math.ceil(lo/st_)*st_;v<=hi;v+=st_)o+=`<path d="M${l} ${Y(v)}H${W-r}" stroke="#fff" opacity="${v?'.16':'.5'}"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="13" fill="#cfe0fb">${(v+"").replace("-","−")}°</text>`;
+ vi().forEach(i=>o+=`<path d="M${X(i)} ${y0}V${y1}" stroke="#fff" opacity=".22" stroke-dasharray="2 4"/>`);
+ [...S].reverse().forEach(q=>{const m=q==S[0];let d='',v=null;kurv.forEach(([p,z])=>{const x=z[k+q];if(x==null){v=null;return}d+=(v==null||Math.abs(x-v)>90?'M':'L')+X(p).toFixed(1)+' '+Y(x).toFixed(1);v=x});o+=`<path d="${d}" fill="none" stroke="${m?'#fff':'#ffd12e'}" stroke-width="${m?3:1.8}" ${m?'':'stroke-dasharray="6 4"'} stroke-linejoin="round"/>`});
+ const e=kurv.map(z=>z[1][vk(k,s)]).filter(x=>x!=null);el.innerHTML=`<svg id="kv" viewBox="0 0 ${W} ${H}" role="img" aria-label="Winkel im Verlauf der Bewegung">${o}<path id="km" d="M0 ${y0}V${y1}" stroke="#ff6a3a" stroke-width="2.5"/></svg><p>${g.mitte?'':`Weiß: ${real(s)}, gelb gestrichelt: ${real(s=='D'?'G':'D')}. `}${e.length?`Spanne${g.mitte?'':' '+real(s)}: ${(Math.round(Math.min(...e))+"").replace("-","−")}° bis ${Math.round(Math.max(...e))}°. `:''}In die Kurve tippen springt an diese Stelle.</p>`;$('kv')._={W,l,r,X};
+ }
+function gel(sofort){if(!mo||st.r!='ge')return;const t=performance.now();if(!sofort&&play&&t-gt<70)return;const F=mo.fein(pos);if(!F)return;gt=t;const[f,d]=F;
+ if(!st.g){$('gu').querySelectorAll('[data-z]').forEach(e=>{const z=e.dataset.z,g=Object.values(GL).find(g=>g.w[0][0]==z);e.textContent=wtext(g.w[0],f[z+(e.dataset.s||'')],f,e.dataset.s)});return}
+ const g=GL[st.g],s=gsD(),el=$('ge');if((!$('kv')||kid!=achId())&&st.d!='st'&&mo.da())kurve();
+ el.querySelectorAll('.dw').forEach((b,i)=>{const w=g.w[i],k=vk(w[0],s),v=f[k],x=d[k]||0,z=st.d=='st'||v==null?'':Math.abs(x)<12?', hält':', '+(x>0?w[4]:w[5]),aus=v!=null&&(v>w[7]+2||v<w[6]-2);b.querySelector('.v').textContent=wtext(w,v,f,s)+z+(aus?', außerhalb des üblichen Bereichs':'');const u=b.querySelector('u'),L=+b.dataset.l,H=+b.dataset.h;u.hidden=v==null;u.className=aus?'o':'';if(v!=null)u.style.left=Math.max(0,Math.min(100,(v-L)/(H-L)*100))+'%'});
+ const o={};for(const w of g.w)o[w[0]]=f[vk(w[0],s)]??0;const h=g.h(o).filter(Boolean).map(x=>`<li>${x}</li>`).join('');if($('gh')._!=h){$('gh')._=h;$('gh').innerHTML=h}
+ if($('km')&&$('kv'))$('km').setAttribute('transform',`translate(${$('kv')._.X(pos)} 0)`)}
 $('dz').onclick=e=>{const b=e.target.closest('button');if(b){wahl(b.dataset.d);try{history.replaceState(null,'','#'+b.dataset.d)}catch(e){}}};
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(D.some(d=>d.id==h)&&h!=st.dz)wahl(h)});
 $('tech').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();const id=seq()[vis(st.i)];st.tk={...st.tk,[st.dz]:b.dataset.t};const j=seq().indexOf(id);st.i=j<0?Math.max(0,seq().indexOf(dz().start)):j;const ov=!!tc().oval;if(ov)st.v='strecke';all();if(ov)mo?.view(st.v)};
@@ -287,14 +340,21 @@ $('copy').onclick=async()=>{const b=$('copy');if(!st.ex.length){b.textContent='E
 $('z-in').onclick=()=>mo?.zoom(.8);$('z-out').onclick=()=>mo?.zoom(1.25);
 for(const v of['seite','vorn','hinten','oben','strecke'])$('v-'+v).onclick=()=>{st.v=v;if(st.d=='map')st.d='3d';mo?.view(v);ui();sync();save()};
 for(const q of[0,1,2])$('q-'+q).onclick=()=>{st.q=q;if(st.d=='map')st.d='3d';ui();sync();save()};
-for(const x of['te','mu'])$('r-'+x).onclick=()=>{st.r=x;ui();winkel();save()};
+for(const x of['te','mu','ge'])$('r-'+x).onclick=()=>{st.r=x;ui();winkel();if(x=='ge')gelBau();save()};
 $('al').onclick=e=>{const b=e.target.closest('[data-i]');if(b){go(+b.dataset.i);$('box').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}};
 $('ak').onclick=async()=>{const b=$('ak');try{await navigator.clipboard.writeText($('ah').textContent+'\n\n'+AL().map(([k,p,a],i)=>`${i+1}. ${tk(p.n)}\n${tk(p.t)}\n${a?a.p.map(x=>'- '+x).join('\n')+`\nTypischer Fehler: ${a.f}. Folge: ${a.w}.`:''}`).join('\n\n'));b.textContent='Kopiert'}catch(e){b.textContent='Kopieren nicht möglich'}setTimeout(()=>b.textContent='Anleitung kopieren',2000)};
 for(const l of[0,1])$('l-'+l).onclick=()=>{st.l=l;ui();sync();save()};
 for(const d of['3d','st','map'])$('d-'+d).onclick=()=>{if(d!='3d')stop();st.d=d;if(d=='st'&&st.v!='hinten'){st.v='vorn';mo?.view('vorn')}ui();sync();detail();save()};
-for(const x of[1,3])$('s-'+x).onclick=()=>{st.s=x==1?1:3.5;ui();save()};
+for(const x of[1,2,4,10,20])$('s-'+x).onclick=()=>{st.s=x;ui();save()};
+$('gb').innerHTML='<button data-g="">Ganzer Körper</button>'+Object.entries(GL).map(([k,g])=>`<button data-g="${k}">${g.k}</button>`).join('');
+$('gb').onclick=e=>{const b=e.target.closest('button');if(b)gelenk(b.dataset.g)};
+for(const k of['r','l'])$('g-'+k).onclick=()=>{st.gs=k;ui();sync();gelBau();save()};
+$('ge').onclick=e=>{const b=e.target.closest('button'),v=e.target.closest('#kv');if(v){const q=v.getBoundingClientRect(),k=v._;if(k)setze(t2p(((e.clientX-q.left)/q.width*k.W-k.l)/(k.W-k.l-k.r)));return}if(!b)return;const d=b.dataset;if(d.g!=null)gelenk(d.g);else if(d.w){gw=+d.w;gelBau()}else if(d.n){pick(d.n);gelBau()}else if(d.m)pick(d.m)};
+$('zs').oninput=e=>setze(t2p(+e.target.value/1000));
+// Kleiner Schritt: 25 Millisekunden bei normalem Tempo
+for(const[k,d]of[['b-z',-1],['b-v',1]]){const b=$(k);let h=0;const los=()=>{clearInterval(h);h=0},tu=()=>{const z=achse(),c=tc().cyc;let t=p2t(pos)+d*25/z[z.length-1];setze(t2p(c?(t%1+1)%1:t))};b.onpointerdown=()=>{tu();los();h=setTimeout(()=>h=setInterval(tu,90),400)};for(const w of['pointerup','pointerleave','pointercancel'])b.addEventListener(w,()=>{clearTimeout(h);los()});b.onclick=e=>{if(!e.detail)tu()}}
 const load=()=>{const no=()=>{$('load').textContent='Das 3D-Modell konnte hier nicht geladen werden. Die Karte zeigt dieselben Muskeln.';st.d='map';ui();detail()};
- if(!window.THREE||!window.Modell)return no();Modell($('box'),{progress:b=>{$('load').textContent='3D-Modell wird geladen, '+(b/1e6).toFixed(1).replace('.',',')+' MB'},nach:()=>{winkel();marke()},pick:p=>{if(p)pick(p.n)}}).then(m=>{mo=m;parts=m.parts;$('load').remove();sync();m.view(st.v);m.pos(pos);detail()}).catch(no)};
+ if(!window.THREE||!window.Modell)return no();Modell($('box'),{progress:b=>{$('load').textContent='3D-Modell wird geladen, '+(b/1e6).toFixed(1).replace('.',',')+' MB'},nach:()=>{if(mo&&zid!=achId()&&mo.da()){zid=achId();zeit=null;strich()}winkel();marke();gel()},pick:p=>{if(p)pick(p.n)}}).then(m=>{mo=m;parts=m.parts;$('load').remove();sync();m.view(st.v);m.pos(pos);detail()}).catch(no)};
 const boot=d=>{const h=location.hash.slice(1);if(d?.st)st={...st,...d.st};else if(D.some(x=>x.id==h)&&h!=st.dz){st.dz=h;st.i=Math.max(0,tc().key.indexOf(dz().start))}else if(neu)st.i=Math.max(0,tc().key.indexOf(dz().start));all();grid();load()};boot();
 }
 </script></body></html>

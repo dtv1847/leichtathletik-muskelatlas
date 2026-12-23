@@ -11,7 +11,7 @@ ATLAS.lauf=g=>{const s=g.step,a=g.arm,k1={b:[0,0,0,-g.yaw,g.lean],r:[g.yaw*1.6,g
 const sp=ATLAS.lauf({lean:6,yaw:6,step:1.9,hh:.88,bal:[.07,-.11,-.29],fer:[10,22,59],arm:[56,62,88],td:[33,-4,0,16,2],sw1:[20,0,0,120,8],ms:[14,-4,0,36,-20],sw2:[50,0,0,122,0],to:[-13,-4,0,13,34],up:[90,0,0,98,-8],fo:[-14,0,0,48,32],re:[54,0,0,50,-2],fx:1.06,fh:.88});
 const kur=p=>Object.fromEntries(Object.entries(p).map(([k,v])=>[k,{...v,kurve:-13}]));
 const hand=(x,z,y=.1)=>({W:[x,y,z],po:[-.3,.1,Math.sign(z)*1],fi:[.25,-1,0],pa:[.75,.1,0],f:.04});
-const BD=[-.72,.1,0,.05,40],BG=[-1.10,-.1,0,.06,52];
+const BD=[-.72,.1,0,.05,47],BG=[-1.10,-.1,0,.06,60];
 const S={
 s1:{b:[-.54,0,.475,0,74],r:[0,14,0,-30],fd:BD,fg:[...BG,[.25,-1,0]],ad:hand(-.075,.25),ag:hand(-.075,-.25)},
 s2:{b:[-.59,0,.775,0,103],r:[0,3,0,-40],fd:BD,fg:BG,ad:hand(-.075,.25),ag:hand(-.075,-.25)},
@@ -20,10 +20,17 @@ s3:{b:[0,0,0,6,46],r:[-10,4,0],ld:[2,-2,0,10,30],lg:[104,0,0,102,-10],st:['D',-.
 t1:{b:[-.66,0,.66,0,84],r:[0,10,0,-34],fd:[-.62,.09,0,0,14],fg:[-1.04,-.09,0,0,46],ad:arm(-18,60),ag:hand(-.085,-.17)},
 t2:{b:[-.52,0,.745,0,98],r:[-6,3,0,-40],fd:[-.62,.09,0,0,26],fg:[-1.04,-.09,0,0,54],ad:arm(-42,88),ag:hand(-.085,-.17)},
 t3:{b:[0,0,0,6,46],r:[-10,4,0],ld:[2,-2,0,10,30],lg:[104,0,0,102,-10],st:['D',-.50,.09],ad:arm(105,75),ag:arm(-68,60)},
-s4:{b:[0,0,0,4,40],r:[8,4,0],lg:[58,-3,0,74,-14],ld:[12,0,0,88,15],st:['G',.42,-.06],ad:arm(-20,85),ag:arm(30,90)},
+s4:{b:[0,0,0,4,40],r:[8,4,0],lg:[58,-3,0,74,-14],ld:[12,4,0,88,15],st:['G',.42,-.06],ad:arm(-20,85),ag:arm(30,90)},
 s5:{b:[0,0,0,-6,36],r:[10,4,0],lg:[4,-3,0,10,33],ld:[100,0,0,98,-10],st:['G',.42,-.06],ad:arm(-66,75),ag:arm(80,80)},
-s6:{b:[0,0,0,-4,27],r:[8,2,0],ld:[46,-3,0,50,-10],lg:[8,0,0,95,12],st:['D',1.75,.05],ad:arm(-30,88),ag:arm(38,90)},
+s6:{b:[0,0,0,-4,27],r:[8,2,0],ld:[46,-3,0,50,-10],lg:[8,5,0,95,12],st:['D',1.75,.05],ad:arm(-30,88),ag:arm(38,90)},
 s7:{b:[0,0,0,6,24],r:[-11,2,0],ld:[0,-3,0,11,34],lg:[96,0,0,98,-8],st:['D',1.75,.05],ad:arm(68,80),ag:arm(-66,85)}};
+Object.assign(S,{
+// Hochstart: Schrittstellung, der Arm der Gegenseite ist vorn
+h1:{b:[-.33,0,.835,0,18],r:[0,6,0,-8],fd:[-.22,.09,0,0,4],fg:[-.58,-.09,0,0,34],ad:arm(-28,80),ag:arm(30,88)},
+h2:{b:[-.24,0,.765,0,38],r:[0,6,0,-22],fd:[-.22,.09,0,0,12],fg:[-.58,-.09,0,0,48],ad:arm(-46,86),ag:arm(38,92)},
+h3:{b:[0,0,0,6,38],r:[-10,4,0],ld:[2,-2,0,10,30],lg:[100,0,0,102,-10],st:['D',-.10,.09],ad:arm(98,75),ag:arm(-66,62)}});
+ATLAS.startHaltung=S;ATLAS.block={D:BD,G:BG};
+const vor=(p,dx,l=0)=>{const q=ATLAS.ort(p,dx);q.b[4]-=l;return q},HS={s4:vor(S.s4,.40,6),s5:vor(S.s5,.40,6),s6:vor(S.s6,.40,5),s7:vor(S.s7,.40,5)};
 const K={...sp,...S};
 const Z=['k1','k2','k3','k3b','k4','k5','k6','k7'],P={
 s1:['Auf die Plätze','Fünf Stützpunkte: beide Hände, beide Füße an den Fußplatten und das hintere Knie am Boden. Die Schultern stehen etwa über den Händen.',['Schultergürtel stützen|B|i|serr tri|trap bic|Die Arme sind gestreckt, der Sägemuskel hält das Schulterblatt am Brustkorb.','Rumpf halten|B|i|rect obl|ere|Der Rücken bleibt lang und ruhig.']],
@@ -32,6 +39,9 @@ s3:['Abdruck aus dem Block','Das vordere Bein streckt sich vollständig, der Kö
 t1:['Aufstellung','Beide Füße stehen auf dem Boden, dazu nur eine Hand: die gegenüber dem vorderen Bein. Der andere Arm hängt locker neben der Hüfte. So starten oft Staffelläufer 2 bis 4 und Sprinter im Training. Im Einzelsprint bis 400 m ist im Wettkampf der Tiefstart aus dem Block Pflicht.',['Stützarm stabilisieren|G|i|serr tri|trap bic|Der Arm ist gestreckt, trägt aber wenig Gewicht.','Rumpf halten|B|i|rect obl ere||Das Becken bleibt gerade, obwohl eine Hand fehlt.','Beine beugen|B|e|quad gmax|ham|Die Knie geben ruhig nach.']],
 t2:['Fertig','Das Becken steigt bis etwa Schulterhöhe oder leicht darüber, das Gewicht wandert auf das vordere Bein und die Hand. Der freie Arm ist hinten schon zum Schwung bereit.',['Vorderes Bein vorspannen|D|i|quad gmax ham|ilio|Es trägt den größten Teil des Gewichts.','Hinteres Bein vorspannen|G|i|calf quad|tib|Der Ballen drückt in die Bahn, weil es keine Fußplatte gibt.','Verdrehung verhindern|B|i|obl rect ere||Mit nur einer Hand muss der Rumpf stärker gegen das Verdrehen arbeiten als im Block.','Stützarm halten|G|i|serr tri|trap bic|Die Schulter steht etwa über der Hand.','Freien Arm hinten halten|D|i|deltp lat|delta|Der Ellenbogen ist hoch, die Hand an der Hüfte.']],
 t3:['Abdruck ohne Block','Das vordere Bein streckt sich ganz, das hintere Knie schießt nach vorn. Der freie Arm reißt nach vorn, der Stützarm nach hinten.',['Hüftstreckung|D|k|gmax ham|ilio|Der größte Schub kommt aus dem vorderen Bein.','Kniestreckung|D|k|quad|ham|Knie und Hüfte strecken sich gemeinsam.','Fußstreckung|D|k|calf|tib|Der Fuß braucht festen Halt auf der Bahn, am besten mit Spikes.','Knievorschub|G|k|ilio quad|gmax ham|Flach und schnell nach vorn.','Freier Arm nach vorn|D|k|delta|deltp lat|Gibt den ersten Takt vor.','Stützarm nach hinten|G|k|deltp lat|delta|Die Hand löst sich zuerst vom Boden.']],
+h1:['Aufstellung im Hochstart','Schrittstellung hinter der Linie, das stärkere Bein steht vorn. Der Arm gegenüber dem vorderen Bein ist vorn. Im Wettkampf startet man so ab 800 m, dazu bei Kindern, in der Staffel und oft im Training.',['Vorderes Bein belasten|D|i|quad gmax|ham|Es trägt den größten Teil des Gewichts.','Hinteren Fuß aufstellen|G|i|calf|tib|Der Ballen drückt leicht in die Bahn.','Rumpf halten|B|i|ere rect||Lang und ruhig, Schultern locker.']],
+h2:['Bereit zum Ablaufen','Der Körper senkt sich und neigt sich nach vorn, bis das Gewicht über dem vorderen Ballen steht.',['Vorderes Bein vorspannen|D|e|quad gmax ham|ilio|Das Knie beugt sich, die Ferse löst sich leicht.','Hinteres Bein vorspannen|G|i|calf quad|tib|Drückt beim Start zuerst ab.','Rumpf halten|B|i|ere rect obl||Rücken und Kopf bilden eine Linie.','Arme bereithalten|B|i|deltp delta|lat|Gebeugt und gegengleich zu den Beinen.']],
+h3:['Abdruck aus dem Stand','Das vordere Bein streckt sich ganz, das hintere Knie schießt nach vorn. Die Arme wechseln kräftig.',['Hüftstreckung|D|k|gmax ham|ilio|Schiebt den Körper nach vorn.','Kniestreckung|D|k|quad|ham|Knie und Hüfte strecken sich gemeinsam.','Fußstreckung|D|k|calf|tib|Der Fuß drückt über den Großzehenballen ab.','Knievorschub|G|k|ilio quad|gmax ham|Flach nach vorn.','Armschwung|B|k|delta deltp|lat pec|Weit und gegengleich.']],
 s4:['Erster Kontakt {G}','Der {Ge} Fuß setzt leicht hinter der Hüfte auf. Der Körper bleibt in Vorlage, das {De} Bein zieht flach nach vorn.',['Knie vorziehen|D|k|ilio|gmax ham|Der Fuß bleibt nah am Boden.','Hüftstreckung|G|k|gmax ham|ilio|Beginnt sofort mit dem Kontakt.','Knie stabilisieren|G|i|quad|ham|Das Knie gibt möglichst wenig nach.','Fuß versteifen|G|e|calf|tib|Aufsatz auf dem Ballen, die Ferse bleibt oben.','Becken stabilisieren|G|i|gmed|add|Verhindert, dass die freie Seite absinkt.','Rumpf halten|B|i|ere rect obl||Der Oberkörper knickt nicht in der Hüfte ab.']],
 s5:['Abdruck {G}','Lange Abdrücke mit Druck nach hinten unten. Mit jedem Schritt richtet sich der Körper etwas auf.',['Hüftstreckung|G|k|gmax ham|ilio|Treibt den Körper nach vorn.','Kniestreckung|G|k|quad|ham|In der Beschleunigung arbeitet der Quadrizeps mehr als im fliegenden Sprint.','Fußstreckung|G|k|calf|tib|Drückt über den Großzehenballen ab.','Kniehub|D|k|ilio quad|gmax ham|Bereitet den nächsten kräftigen Abdruck vor.']],
 s6:['Zweiter Kontakt {D}','Der {De} Fuß setzt fast unter der Hüfte auf, das {Ge} Bein zieht nach vorn. Die Hüfte steigt gleichmäßig weiter.',['Hüftstreckung|D|k|gmax ham|ilio|Zieht den Körper über den Fuß.','Knie stabilisieren|D|e|quad|ham|Das Knie gibt wenig nach.','Fuß versteifen|D|e|calf|tib|Die Ferse bleibt oben.','Becken stabilisieren|D|i|gmed|add|Hält das Becken waagerecht.','Knie vorziehen|G|k|ilio|gmax ham|Etwas höher als im ersten Schritt.']],
@@ -52,7 +62,7 @@ const kurv=ATLAS.takt(kh,{c1:'c4',c2:'c5'});
 const kp=kur(sp);kp.c1=kp.k1;kp.c2=kp.k2;kp.c4=kp.k4;kp.c5=kp.k5;
 ATLAS.add({id:'sprint',name:'Sprint',gr:'Lauf',seite:['Erster Schritt','Körperseite','Körperseite'],
 info:'Im Start zählt die Kraft von Gesäß und Quadrizeps, bei Höchsttempo vor allem die Oberschenkelrückseite. Ihr Gegenspieler, der Hüftbeuger, muss genauso schnell sein.',ps:K,
-dur:{s1:900,s2:900,s3:520,t1:900,t2:900,t3:500,s4:420,s5:360,s6:360,s7:360},start:'k3',
-tech:[{k:'st',n:'Blockstart',seite:['Vorderes Bein','Vorderes Bein','Hinteres Bein'],seq:['s1','s2','s3','s4','s5','s6','s7'],ty:.55,an:['start',{D:BD,G:BG}],fol:1},{k:'dp',n:'Dreipunktstart',seite:['Vorderes Bein','Vorderes Bein','Hinteres Bein'],seq:['t1','t2','t3','s4','s5','s6','s7'],ty:.6,an:['start'],fol:1},{k:'fl',n:'Fliegend',seq:Z,an:['bahn'],hl:.88,cyc:3.8,tempo:3.4,fol:1},{k:'ku',n:'Kurve',seq:['c1','c2','k3','k3b','c4','c5','k6','k7'],an:['oval',OV],oval:OV,ps:kp,hl:.88*Math.cos(13*Math.PI/180),cyc:3.8,tempo:3.4,fol:1}],
+dur:{s1:900,s2:900,s3:520,t1:900,t2:900,t3:500,h1:800,h2:800,h3:460,s4:420,s5:360,s6:360,s7:360},start:'k3',
+tech:[{k:'st',n:'Blockstart',seite:['Vorderes Bein','Vorderes Bein','Hinteres Bein'],seq:['s1','s2','s3','s4','s5','s6','s7'],ty:.55,an:['start',{D:BD,G:BG}],fol:1},{k:'dp',n:'Dreipunktstart',seite:['Vorderes Bein','Vorderes Bein','Hinteres Bein'],seq:['t1','t2','t3','s4','s5','s6','s7'],ty:.6,an:['start'],fol:1},{k:'ho',n:'Hochstart',seite:['Vorderes Bein','Vorderes Bein','Hinteres Bein'],seq:['h1','h2','h3','s4','s5','s6','s7'],ps:HS,ty:.7,an:['start'],fol:1},{k:'fl',n:'Fliegend',seq:Z,an:['bahn'],hl:.88,cyc:3.8,tempo:3.4,fol:1},{k:'ku',n:'Kurve',seq:['c1','c2','k3','k3b','c4','c5','k6','k7'],an:['oval',OV],oval:OV,ps:kp,hl:.88*Math.cos(13*Math.PI/180),cyc:3.8,tempo:3.4,fol:1}],
 ph:{...P,...ganz,...kurv}});
 }
