@@ -1,36 +1,40 @@
 {
-// Blockarm: Ellenbogen an den Rippen, lockere Faust vor der Brust
-const BA=ATLAS.beuge([-.075,-.14,.175],[.12,-.8,-.55],[-.8,-.1,-.5]);
+// Blockarm: Der Ellenbogen zieht nach hinten unten an die Rippen, die Hand kommt auf kurzem Weg vor die untere Brust und steigt nie über die Schulter
+const BA=ATLAS.beuge([-.035,-.235,.185],[.22,-.55,-.8],[-.9,-.25,-.1]);
 const{A}=ATLAS,
+// Fuß nach Ballenort und wirklicher Richtung (Umkehr von compile, der Fuß zeigt von Natur aus 4° nach außen)
+fu=(s,X,Z,ri,h=0,p=0)=>{const o=s=='D'?1:-1,t=ri-4*o,c=Math.cos(t*Math.PI/180),n=Math.sin(t*Math.PI/180);return[X-.11*c+.025*o*n,Z-.11*n-.025*o*c,t,h,p]},
+// Ballenorte: Druckbein in der Ringmitte, Stemmbein am Balken, Beginn des Drehstoßes
+M=[-.08,.13],V=[.80,-.13],L0=[-.76,.31],
 // Kugel am Hals unter dem Kiefer: Handfläche drückt sie an den Hals, Finger zeigen zum Hals, Daumen zum Schlüsselbein, Ellenbogen zur Seite
 H=[.039,.074,.107, .82,-.35,.42, -.4,.32,-.86, -.91,-.07,.4],HD=[.036,.046,.108, .85,-.12,.35, -.4,.42,-.8, -.85,.05,.5],
 K={
-auf:{b:[-.60,.02,.62,180,38],r:[0,38,0],fd:[-.76,-.03,180,0,0],fg:[-.36,.14,180,.17,55],ad:H,ag:A(.49,.08,-.93,.33)},
-gle:{b:[-.30,0,.73,180,46],r:[0,26,0],fd:[-.72,0,180,0,0],fg:[.36,-.12,165,.2,35],ad:H,ag:A(.49,.1,-.85,.5)},
-aus:{b:[.19,.0,.66,132,22],r:[38,22,0],fd:[-.08,.09,135,0,12],fg:[.71,-.17,75,0,0],ad:H,ag:A(.47,.3,-.5,.8)},
-stre:{b:[.38,-.02,.76,46,0],r:[36,0,-25],fd:[-.02,.09,60,0,38],fg:[.74,-.17,52,0,0],ad:HD,ag:A(.48,.9,.22,.38,.3,-.8,-.5,[0,-.9,.3])},
-blo:{b:[.515,-.055,.852,9,-4],r:[24,-4,-14],fd:[.06,.1,25,0,50],fg:[.74,-.17,40,0,0],ad:[-.01,.075,.205,1,.0,-.35,-.2,.9,-.35,-.12,.35,.93],ag:BA,fa:[.1,.95]},
-sto:{b:[.535,-.06,.872,4,-2],r:[-20,-2,8],fd:[.14,.1,12,0,60],fg:[.74,-.17,40,0,4],ad:[.06,.33,.395,.95,-.3,-.2,-.3,.86,.42,.02,-.42,.9],ag:BA,fa:[.1,.95]},
-abf:{b:[.62,-.02,.72,-46,20],r:[-22,22,10],fd:[.72,.04,-34,0,0],fg:[-.06,-.16,-25,.32,84,[.6,-.45,-.45]],ad:A(.48,-.1,-.12,.95,.9,.1,-.2,[.45,-.85,-.1]),ag:A(.44,.8,-.35,-.42,.2,-.7,-.7)},
-ans:{b:[-.70,-.03,.74,184,14],r:[36,10,0],fd:[-.77,-.27,190,0,18],fg:[-.77,.27,172,0,0],ad:H,ag:A(.43,0,-.25,.95,.8,-.5,0,[-.3,-.9,-.2])},
-an2:{b:[-.71,.12,.735,108,12],r:[24,8,-6],fd:[-1.10,.16,112,.14,12],fg:[-.77,.25,96,0,22],ad:H,ag:A(.46,.4,-.12,.85,.6,-.7,-.2,[-.2,-.95,-.1])},
-ein:{b:[-.67,.2,.74,32,10],r:[14,6,-10],fd:[-.42,.74,18,.3,20],fg:[-.77,.24,30,0,28],ad:H,ag:A(.48,.75,-.02,.65,.4,-.8,-.3,[-.1,-.95,.1])},
+auf:{b:[-.62,.02,.665,180,41],r:[0,38,0],fd:[-.76,-.03,180,0,0],fg:[-.36,.14,180,.17,55],ad:H,ag:A(.50,.06,-.40,.92)},
+gle:{b:[-.30,0,.73,180,46],r:[0,26,0],fd:[-.72,0,180,0,0],fg:[.36,-.12,165,.2,35],ad:H,ag:A(.49,.1,-.52,.85)},
+aus:{b:[.18,.0,.725,112,30],r:[50,25,0],fd:fu('D',...M,132,0,12),fg:fu('G',...V,64),ad:H,ag:A(.47,.3,-.5,.8)},
+stre:{b:[.30,-.02,.762,46,-2],r:[36,-4,-25],fd:fu('D',...M,56,0,38),fg:fu('G',...V,48),ad:HD,ag:A(.495,.86,-.10,.50,.25,-.45,-.85,[-.1,-.97,.1])},
+blo:{zieh:'D',b:[.425,-.05,.825,9,-5],r:[24,-5,-14],fd:fu('D',.08,.13,22,0,52),fg:fu('G',...V,38),ad:[-.01,.075,.205,1,.0,-.35,-.2,.9,-.35,-.12,.35,.93],ag:BA,fa:[.1,.95]},
+sto:{zieh:'D',b:[.495,-.055,.868,4,-3],r:[-20,-3,8],fd:fu('D',.175,.12,8,0,62),fg:fu('G',...V,33,0,4),ad:[.06,.332,.397,.95,-.3,-.2,-.3,.86,.42,.02,-.42,.9],ag:BA,fa:[.1,.95]},
+abf:{b:[.62,-.02,.72,-46,20],r:[-22,22,10],fd:[.72,.04,-34,0,0],fg:[-.06,-.16,-25,.32,84,[.6,-.45,-.45]],ad:A(.48,-.1,-.12,.95,.9,.1,-.2,[.45,-.85,-.1]),ag:A(.45,.62,-.66,-.30,.3,-.5,-.8)},
+ans:{b:[-.70,-.03,.74,184,14],r:[36,10,0],fd:[-.77,-.27,190,0,18],fg:fu('G',...L0,174),ad:H,ag:A(.43,0,-.25,.95,.8,-.5,0,[-.3,-.9,-.2])},
+an2:{b:[-.71,.12,.735,108,12],r:[24,8,-6],fd:[-1.10,.16,112,.14,12],fg:fu('G',...L0,98,0,22),ad:H,ag:A(.46,.4,-.12,.85,.6,-.7,-.2,[-.2,-.95,-.1])},
+ein:{b:[-.67,.2,.74,32,10],r:[14,6,-10],fd:[-.42,.74,18,.3,20],fg:fu('G',...L0,32,0,28),ad:H,ag:A(.48,.75,-.02,.65,.4,-.8,-.3,[-.1,-.95,.1])},
 flu:{b:[-.33,.08,.85,-62,8],r:[24,8,0],fd:[-.06,.03,-85,.16,10],fg:[-.62,.22,-30,.07,55],ad:H,ag:A(.42,.4,-.3,.85,.7,-.6,-.2,[-.4,-.85,-.1])},
 flb:{b:[-.12,.08,.80,-118,12],r:[33,11,0],fd:[-.03,.04,-124,.05,16],fg:[-.36,.42,-96,.20,34],ad:H,ag:A(.41,.2,-.35,.9,.75,-.55,-.15,[-.45,-.8,-.15])},
-mit:{b:[.06,.07,.72,-172,15],r:[40,14,0],fd:[-.01,.05,-165,0,24],fg:[.14,.42,-176,.20,28],ad:H,ag:A(.40,.05,-.4,.9,.8,-.5,-.1,[-.5,-.8,-.2])},
-mi2:{b:[.20,.05,.725,-240,9],r:[41,8,-12],fd:[.02,.07,-232,0,30],fg:[.55,.17,-250,.10,14],ad:H,ag:A(.44,.5,-.1,.7,.6,-.7,-.3,[-.3,-.85,.05])},
-st2:{b:[.36,-.02,.77,-314,0],r:[38,0,-25],fd:[.05,.08,-300,0,38],fg:[.74,-.17,-308,0,0],ad:HD,ag:A(.48,.9,.22,.38,.3,-.8,-.5,[0,-.9,.3])}};
+mit:{b:[.06,.07,.72,-172,15],r:[40,14,0],fd:fu('D',...M,-165,0,24),fg:[.14,.42,-176,.20,28],ad:H,ag:A(.40,.05,-.4,.9,.8,-.5,-.1,[-.5,-.8,-.2])},
+mi2:{b:[.20,.05,.725,-240,9],r:[41,8,-12],fd:fu('D',...M,-234,0,30),fg:[.55,.17,-250,.10,14],ad:H,ag:A(.44,.5,-.1,.7,.6,-.7,-.3,[-.3,-.85,.05])},
+st2:{b:[.29,-.02,.765,-314,-2],r:[38,-4,-25],fd:fu('D',...M,-304,0,38),fg:fu('G',...V,-312),ad:HD,ag:A(.495,.86,-.10,.50,.25,-.45,-.85,[-.1,-.97,.1])}};
 // Beidhändig vor dem Körper: Ort der Handgelenke (oben, vorn von der Schulter aus), Handflächen seitlich an der Kugel
 const ZH=(y,z,pa=[-1,-.15,.05])=>{const k=.498/Math.hypot(y,z);return ATLAS.beuge([-.112,y*k,z*k],[.8,-.1,-.5],pa)},zh=(y,z)=>{const a=ZH(y,z);return{ad:a,ag:a}},fz=(x,w,g=0,h=0,p=0)=>({fd:[x,w,14,h,p],fg:[x-g,-w,-14,h,p]}),rz=(x,w,g=0,h=0,p=0)=>({fd:[x,-w,194,h,p],fg:[x+g,w,166,h,p]});
 Object.assign(K,{
 // Standstoß aus der Stoßauslage
-sta:{b:[.27,0,.80,112,6],r:[22,8,0],fd:[-.08,.09,118,0,0],fg:[.74,-.17,62,0,0],ad:H,ag:A(.47,.45,-.25,.85)},
-stt:{b:[.15,0,.645,134,24],r:[40,20,0],fd:[-.08,.09,126,0,8],fg:[.74,-.17,62,0,10],ad:H,ag:A(.47,.3,-.5,.8)},
-sts:{b:[.56,-.05,.845,-10,7],r:[-26,6,10],fd:[.24,.10,-4,0,64],fg:[.74,-.17,32,0,0],ad:A(.47,.05,.1,1,.9,.1,-.2,[.3,-.9,-.1]),ag:A(.42,.55,-.75,-.1,.2,-.7,-.7)},
+sta:{b:[.27,0,.80,112,6],r:[22,8,0],fd:fu('D',...M,118),fg:fu('G',...V,66),ad:H,ag:A(.47,.45,-.25,.85)},
+stt:{b:[.14,0,.71,116,29],r:[50,22,0],fd:fu('D',...M,126,0,8),fg:fu('G',...V,68,0,8),ad:H,ag:A(.47,.3,-.5,.8)},
+sts:{zieh:'D',b:[.54,-.05,.85,-10,5],r:[-26,6,10],fd:fu('D',.26,.12,-4,0,62),fg:fu('G',...V,24),ad:A(.47,.05,.1,1,.9,.1,-.2,[.3,-.9,-.1]),ag:A(.42,.55,-.75,-.1,.2,-.7,-.7)},
 // Nachstellschritt
-ws1:{b:[-.74,0,.83,108,7],r:[14,8,0],fd:[-.86,.07,112,0,0],fg:[-.42,-.10,88,0,26],ad:H,ag:A(.47,.4,-.2,.88)},
-ws2:{b:[-.36,0,.79,116,11],r:[20,12,0],fd:[-.86,.07,112,0,52],fg:[-.18,-.10,96,0,0],ad:H,ag:A(.47,.35,-.35,.85)},
-ws3:{b:[-.06,0,.76,126,17],r:[30,17,6],fd:[-.24,.12,134,.08,14],fg:[-.18,-.10,92,0,54],ad:H,ag:A(.47,.3,-.45,.82)},
+ws1:{b:[-.74,0,.83,108,7],r:[14,8,0],fd:fu('D',-.88,.14,112),fg:[-.42,-.10,88,0,26],ad:H,ag:A(.47,.4,-.2,.88)},
+ws2:{b:[-.36,0,.79,116,11],r:[20,12,0],fd:fu('D',-.88,.14,110,0,52),fg:fu('G',-.14,-.05,98),ad:H,ag:A(.47,.35,-.35,.85)},
+ws3:{b:[-.06,0,.76,126,17],r:[30,17,6],fd:[-.25,.16,134,.08,14],fg:fu('G',-.14,-.05,98,0,54),ad:H,ag:A(.47,.3,-.45,.82)},
 // Schocken vorwärts
 sv1:{b:[.02,0,.885,0,6],r:[0,2,0,6],...fz(-.02,.17),...zh(-.45,.17)},
 sv2:{b:[-.27,0,.57,0,44],r:[0,12,0,-22],...fz(-.02,.21),...zh(-.42,.22)},
@@ -52,14 +56,14 @@ const um=p=>({...p,b:p.b.map((v,i)=>i==3?v-360:v),fd:p.fd.map((v,i)=>i==2?v-360:
 for(const k in K)K[k].fa??=k=='abf'?[.25,.25]:[.1,.3];ATLAS.kugelHaltung={...K};ATLAS.um=um;
 // Solange die Kugel am Hals liegt, ist das Kinn etwas angehoben, damit sie unter dem Kiefer Platz hat
 for(const k in K){const p=K[k];if(p.ad==H||p.ad==HD)K[k]={...p,r:[p.r[0],p.r[1],(p.r[2]||0)-7,-(p.b[4]+p.r[1])*.62-13]}}
-const g={an:['stoss'],ger:'kugel',rel:'sto',blo:'blo',wi:38};
+const g={an:['stoss'],ger:'kugel',rel:'sto',blo:'blo',wi:38,v:[10.2,8]};
 ATLAS.add({id:'kugel',name:'Kugelstoßen',gr:'Wurf und Stoß',seite:['Stoßarm','Stoßseite','Gegenseite'],
 info:'Die Kraft kommt aus den Beinen, der Block der Gegenseite lenkt sie in die Kugel. Fast alles läuft über eine Körperseite.',ps:K,
-dur:{stt:700,sts:420,ws2:520,ws3:330,sv2:900,sv3:420,sv3b:210,sv4:180,sv4b:230,sv5:380,sr2:900,sr3:420,sr3b:210,sr4:210,sr4b:230,sr5:380,stre:900,an2:430,ein:430,flb:330,mit:330,mi2:330,st2:380,blo:480,sto:380},start:'blo',
+dur:{ws2:380,ws3:200,sv2:700,sv3:240,sv3b:85,sv4:50,sv4b:110,sv5:300,sr2:700,sr3:240,sr3b:95,sr4:60,sr4b:120,sr5:300,gle:450,aus:270,stre:125,an2:250,ein:250,flu:420,flb:50,mit:45,mi2:100,st2:95,blo:100,sto:85,abf:300},start:'blo',
 tech:[{k:'gl',n:'Angleiten',seq:['auf','gle','aus','stre','blo','sto','abf'],...g},{k:'dr',n:'Drehstoß',seq:['ans','_an2','ein','flu','_flb','mit','_mi2','st2','blo','sto','abf'],ps:{blo:um(K.blo),sto:um(K.sto),abf:um(K.abf)},...g},
-{k:'so',n:'Standstoß',seq:['sta','stt','stre','blo','sto','sts'],...g},{k:'ns',n:'Nachstellschritt',seq:['ws1','ws2','_ws3','aus','stre','blo','sto','abf'],...g},
-{k:'sv',n:'Schocken vorwärts',seq:['sv1','sv2','sv3','_sv3b','sv4','_sv4b','sv5'],seite:['Körperseite','Körperseite','Körperseite'],an:['wurf'],ger:'kugel',zwei:1,rel:'sv4',v:[3.2,4.2]},
-{k:'sr',n:'Schocken rückwärts',seq:['sr1','sr2','sr3','_sr3b','sr4','_sr4b','sr5'],seite:['Körperseite','Körperseite','Körperseite'],an:['wurf'],ger:'kugel',zwei:1,rel:'sr4',v:[2.6,4.6]}],
+{k:'so',n:'Standstoß',seq:['sta','stt','stre','blo','sto','sts'],...g,dur:{stt:900,stre:380,blo:120,sto:95,sts:380}},{k:'ns',n:'Nachstellschritt',seq:['ws1','ws2','_ws3','aus','stre','blo','sto','abf'],...g},
+{k:'sv',n:'Schocken vorwärts',seq:['sv1','sv2','sv3','_sv3b','sv4','_sv4b','sv5'],seite:['Körperseite','Körperseite','Körperseite'],an:['wurf'],ger:'kugel',zwei:1,rel:'sv4',flug:[['sv4','sv5']],v:[7.4,8.2]},
+{k:'sr',n:'Schocken rückwärts',seq:['sr1','sr2','sr3','_sr3b','sr4','_sr4b','sr5'],seite:['Körperseite','Körperseite','Körperseite'],an:['wurf'],ger:'kugel',zwei:1,rel:'sr4',flug:[['sr4','sr5']],v:[7.0,8.6]}],
 ph:{auf:['Auftakt','Auf dem Druckbein beugen, der Rücken zeigt in Stoßrichtung.',[
  'Kniestreckung|D|e|quad|ham|Der Quadrizeps bremst das Absenken und spannt sich vor.',
  'Hüftstreckung|D|e|gmax ham|ilio|Das Gesäß kontrolliert die Beugung der Hüfte.',

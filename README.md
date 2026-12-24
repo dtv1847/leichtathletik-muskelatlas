@@ -10,11 +10,12 @@ Interaktiver 3D-Atlas: Welche Muskeln arbeiten in welcher Phase einer Leichtathl
 
 ## Was der Atlas kann
 
-- **Bewegung in Phasen:** 14 Disziplinen, 46 Techniken und 264 Phasen, abspielbar in fünf Tempi bis hinunter auf 5 Prozent, mit Zeitleiste und Einzelschritten
+- **Bewegung in Phasen:** 14 Disziplinen, 46 Techniken und 273 Phasen, abspielbar in Echtzeit wie im Wettkampf oder verlangsamt bis auf 5 Prozent, mit Zeitleiste, Sekundenanzeige und Einzelschritten
 - **Muskeln und Gegenspieler:** Hauptmuskeln orange, Gegenspieler gelb, mit Arbeitsweise und Hinweis
 - **Trainings- und Einsteigerformen:** Standstoß, Standwürfe, Kugelschocken vorwärts und rückwärts, Schersprung, Hochstart
 - **Staffel mit zwei Läufern:** Schub-, Druck- und Schwungtechnik sowie Sichtwechsel, beide Läufer mit eigenen Muskeln
 - **Gelenke aus der Nähe:** Fuß, Knie, Hüfte, Rumpf, Schulter, Ellenbogen und Hand mit Bändern, Menisken und Knorpel, dazu laufende Winkel, üblicher Bereich und Winkelkurve
+- **Bodenkontaktzeit einstellen:** Im fliegenden Sprint von 86 ms (Usain Bolt) bis zum Zehnfachen, mit Tempo, Schrittlänge, Schrittfrequenz, Kraft und Einsinken der Hüfte
 - **Drei Ansichten:** ohne Haut, durchscheinend, mit Haut und Sportkleidung
 - **Technische Anleitung:** Technikpunkte, typischer Fehler und dessen Folge zu jeder Phase, dazu Gelenkwinkel im Modell
 - **Muskelbalance:** Seitenvergleich und Ausgleichsübungen für die Gegenspieler

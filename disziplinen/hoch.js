@@ -1,9 +1,9 @@
 {
-const{arm}=ATLAS,K0dur={e2:480,e2b:240,e3:250,e4:200,e4b:200,e5:230,f2:650,f2b:230,f3:240,f4a:205,f4:220,f4b:220,f5:205,f5b:195,f5c:180,f6:180,f6b:250,f7:275,t2:550,t3a:250,t3:220,t3b:220,t4:235,t4a:235,t4b:275,t5:660},up=(f=150,a=18,el=35)=>({sh:[f,a,0],el}),K={
+const{arm}=ATLAS,K0dur={e2:190,e2b:98,e3:92,e4:118,e4b:108,e5:80,f2:240,f2b:85,f3:89,f4a:76,f4:81,f4b:81,f5:76,f5b:72,f5c:67,f6:67,f6b:92,f7:102,t2:204,t3a:92,t3:81,t3b:81,t4:87,t4a:87,t4b:102,t5:244},up=(f=150,a=18,el=35)=>({sh:[f,a,0],el}),K={
 f1:{b:[0,0,0,18,3,20],r:[0,2,0,0,-6],ld:[16,0,0,34,-18],lg:[44,0,0,112,0],st:['D',-2.75,-1.75],ad:arm(0,88),ag:arm(6,88)},
-f2:{b:[0,0,0,46,-13,13],r:[8,-2,0,4],ld:[46,-2,0,19,-2],lg:[12,0,0,80,15],st:['D',-1.0,-.62],ad:arm(-45,70,12),ag:arm(-38,70,12)},
+f2:{b:[0,0,0,46,-13,13],r:[8,-2,0,4],ld:[31,-2,0,13,0],lg:[8,0,0,92,10],st:['D',-1.0,-.62],ad:arm(-45,70,12),ag:arm(-38,70,12)},
 f2b:{b:[0,0,0,62,-9,7],r:[4,-3,-6,0],ld:[21,-3,0,26,12],lg:[56,9,0,116,2],st:['D',-1.0,-.62],ad:arm(38,80,16),ag:arm(34,80,16)},
-f3:{b:[0,0,0,82,-3,2],r:[0,-4,-20,-4],ld:[-5,-2,0,11,37],lg:[92,-4,0,106,-5],st:['D',-1.0,-.62],ad:up(150,14,40),ag:up(120,14,60)},
+f3:{b:[0,0,0,82,-3,2],r:[0,-4,-20,-4],ld:[-6,-2,0,4,38],lg:[86,-4,0,106,-5],st:['D',-1.0,-.62],ad:up(150,14,40),ag:up(120,14,60)},
 f4a:{b:[-.782,-.359,1.203,116,-21.4],r:[0,-10.6,-26,-6],ld:[-10,0,0,16,34],lg:[80,0,0,100,4],ad:{sh:[158,12,0],el:30},ag:{sh:[80,30,0],el:50}},
 f4:{b:[-.601,-.238,1.418,150,-36.1],r:[0,-11.3,-30,-8],ld:[-7.9,3,0,30.9,30],lg:[40.4,4,0,91.2,12],ad:{sh:[165,12,0],el:20},ag:{sh:[40,20,18],el:60}},
 f4b:{b:[-.421,-.151,1.615,174,-56],r:[0,-24.3,-12,-16],ld:[-9.1,8,0,52.8,26],lg:[-2.1,9,0,91.8,18],ad:{sh:[120,20,0],el:16},ag:{sh:[15,24,18],el:40}},
@@ -13,7 +13,7 @@ f5c:{b:[.279,.172,1.547,180,-103.4],r:[0,2.4,0,18],ld:[35.2,9,0,52.8,8],lg:[39.2
 f6:{b:[.43,.274,1.373,181,-105.7],r:[0,14.4,0,34],ld:[58.1,8,0,13.2,4],lg:[71.3,8,0,26,4],ad:{sh:[5,45,0],el:15},ag:{sh:[5,45,0],el:15}},
 f6b:{b:[.632,.41,1.171,182,-117.3],r:[0,34,0,42],ld:[98,9,0,14,4],lg:[98,9,0,14,4],ad:{sh:[0,62,0],el:12},ag:{sh:[0,62,0],el:12}},
 f7:{b:[.925,.57,.913,182,-135.8],r:[0,46,0,46],ld:[104,10,0,14,4],lg:[104,10,0,14,4],ad:{sh:[-5,78,0],el:10},ag:{sh:[-5,78,0],el:10}},
-t1:{b:[0,0,0,-52,-18],r:[-6,-2,0,8],ld:[44,0,0,6,-6],lg:[-14,0,0,66,18],st:['D',-.8,.75],ad:arm(-55,45,14),ag:arm(-55,45,14)},
+t1:{b:[0,0,0,-52,-18],r:[-6,-2,0,8],ld:[27,0,0,6,-2],lg:[-10,0,0,72,14],st:['D',-.8,.75],ad:arm(-55,45,14),ag:arm(-55,45,14)},
 t2:{b:[0,0,0,-52,-8],r:[4,-4,0,4],ld:[-3,-2,0,5,37],lg:[120,0,0,8,-12],st:['D',-.8,.75],ad:up(140,14,40),ag:up(150,14,30)},
 t3a:{b:[-.747,.508,1.293,-40.9,-6.7,26.9,6],r:[2,-3.9,0,8,8.6],ld:[-3.1,5.7,0,23.3,34],lg:[110,4.5,0,6,-6],ad:{sh:[90.4,20.2,0],el:61},ag:{sh:[151.2,17.8,0],el:30.4}},
 t3:{b:[-.578,.297,1.529,-25.9,-9.1,49.4,-8.3],r:[0,15.6,0,12,2],ld:[6.6,13.9,0,60.1,24],lg:[109.4,6.6,0,6,0],ad:{sh:[19.3,20.6,18],el:77.5},ag:{sh:[139.4,20.4,0],el:29.8}},
@@ -24,26 +24,28 @@ t4b:{b:[.565,-.402,1.677,4,0,92,-130.6],r:[0,26,0,4,-2.4],ld:[38,53.8,0,84.6,-2]
 t5:{b:[1.231,-.89,.932,0,0,92,-158],r:[0,18,0,24],ld:[48,34,0,72,0],lg:[42,18,0,30,0],ad:{sh:[35,45,18],el:60},ag:{sh:[60,40,18],el:40}}};
 // Schersprung: schräger, gerader Anlauf, Absprung mit dem lattenfernen Bein, Landung auf den Füßen
 const ZW=40;Object.assign(K,{
-e1:{b:[0,0,0,ZW,-11],r:[6,-2,0,6],ld:[42,-2,0,13,-2],lg:[6,0,0,88,12],st:['D',-.90,-.65],ad:arm(-40,72,12),ag:arm(-34,72,12)},
+e1:{b:[0,0,0,ZW,-11],r:[6,-2,0,6],ld:[30,-2,0,11,0],lg:[6,0,0,92,10],st:['D',-.90,-.65],ad:arm(-40,72,12),ag:arm(-34,72,12)},
 e2:{b:[0,0,0,ZW,-3],r:[0,-2,0,2],ld:[-5,-2,0,6,37],lg:[94,2,0,10,-6],st:['D',-.90,-.65],ad:up(118,14,60),ag:up(128,14,50)},
-e2b:{b:[-.47,-.29,1.235,48,0],r:[0,6,0,2],ld:[6,8,0,40,24],lg:[108,8,0,4,0],ad:up(112,20,50),ag:up(118,20,45)},
+e2b:{b:[-.47,-.29,1.235,48,0],r:[0,6,0,2],ld:[40,18,0,66,0],lg:[108,8,0,4,0],ad:up(112,20,50),ag:up(118,20,45)},
 e3:{b:[-.15,-.01,1.42,64,6],r:[0,12,0,2],ld:[90,27,0,20,-14],lg:[88,16,0,4,6],ad:arm(80,30,34),ag:arm(84,30,34)},
 e4:{b:[.18,.27,1.47,62,10],r:[0,12,0,0],ld:[100,10,0,10,0],lg:[34,8,0,6,14],ad:arm(62,34,38),ag:arm(66,34,38)},
 e4b:{b:[.51,.54,1.43,54,9],r:[0,8,0,0],ld:[84,6,0,18,2],lg:[14,2,0,10,20],ad:arm(50,40,40),ag:arm(54,40,40)},
 e5:{b:[.83,.81,1.385,48,8],r:[0,6,0,0],ld:[54,4,0,54,6],lg:[30,0,0,38,-4],ad:arm(38,50,34),ag:arm(30,50,34)}});
-const g={an:['hoch',{h:1.6}],fol:.85,weit:.7},S1={an:['hoch',{h:1.12}],fol:.85,weit:.7};
+const g={an:['hoch',{h:1.6}],fol:.85,weit:.7,frei:'ae',flug:[['f3','f7'],['t2','t5']]},S1={an:['hoch',{h:1.05}],fol:.85,weit:.7,frei:'ae',flug:[['e2','e5']]};
 // Ganzer Flop-Anlauf: 8 Schritte, vier gerade und vier im Bogen. Rückwärts vom Absprungfuß aus gerechnet
-const FA=(()=>{const L=[1.62,1.86,1.80,1.74,1.62,1.52,1.38,1.22],Rk=9.6,C=[],G=Math.PI/180;let x=-1.0,z=-.62,h=42,s=0;C.unshift({x,z,h,s:'D',ro:14,u:1});L.slice(0,-1).forEach((l,i)=>{for(let j=0;j<20;j++){const m=h-l/20/Rk/G/2,a=Math.max(0,m);x-=l/20*Math.cos(a*G);z-=l/20*Math.sin(a*G);h=Math.max(0,h-l/20/Rk/G)}C.unshift({x,z,h,s:i%2?'D':'G',ro:[19,20,17,8,0,0,0][i],u:i>4?.72:.92})});
- const V=[1.7,2.1,2.4,2.6,2.8,2.95,3.0,3.0],A=ATLAS.anlauf({C,name:'n',v:i=>V[i],x0:[C[0].x-1.15,C[0].z],bis:'a',um:(p,i,t)=>{if(i==6){p.b[2]-=t=='b'?.05:.03}return p}}),x0=C[0].x-1.12,z0=C[0].z,H={...A.H,n0:{b:[x0-.12,z0,.862,0,2],r:[0,1,0],fd:[x0-.13,z0+.08,4,0,0],fg:[x0-.42,z0-.08,-2,0,24],ad:arm(-14,70),ag:arm(18,76)}},seq=['n0',...A.seq.slice(0,-1)],dur={...K0dur,...A.dur},zeig=(k,neu)=>{seq[seq.indexOf('_'+k)]=neu;H[neu]=H[k];dur[neu]=dur[k];delete H[k]};
- const l=A.dur[A.seq[A.seq.length-1].slice(1)];zeig('n1c','an1');zeig('n4b','an2');zeig('n5b','f1');zeig('n6b','pen');seq.push('f2','_f2b','f3','_f4a','f4','_f4b','f5','_f5b','_f5c','f6','_f6b','f7');return{k:'fa',n:'Flop mit Anlauf',seq,ps:H,dur:{...dur,f2:l+40},an:['hoch',{h:1.6,l:C[0].x-3,m:C.map(c=>[c.x,c.z,c.h,c.s])}],fol:.95,folz:.9,weit:.9}})();
+const FA=(()=>{const L=[1.62,1.86,1.80,1.74,1.62,1.52,1.38,1.22],Rk=9.6,C=[],G=Math.PI/180;let x=-1.0,z=-.62,h=42,s=0;C.unshift({x,z,h,s:'D',ro:14,u:1});L.slice(0,-1).forEach((l,i)=>{for(let j=0;j<20;j++){const m=h-l/20/Rk/G/2,a=Math.max(0,m);x-=l/20*Math.cos(a*G);z-=l/20*Math.sin(a*G);h=Math.max(0,h-l/20/Rk/G)}C.unshift({x,z,h,s:i%2?'D':'G',ro:[19,20,17,8,0,0,0][i],u:i>4?.78:.95})});
+ // Hoher, aktiver Kniehub im geraden Teil, im Bogen etwas kleiner. Das Sprungbein kommt im letzten Schritt flach und schnell
+ [[105,104],[104,103],[102,102],[101,101],[96,98],[90,96],[74,88]].forEach(([k,b],i)=>{C[i].g={up:[k,0,0,b,-10],re:[i<6?k-24:57,0,0,i<6?50:47,-4],sw2:[56,4,0,120,-4],arm:[62,68,88]}});
+ const V=[3.4,4.4,5.1,5.6,5.9,6.2,6.3,6.2],A=ATLAS.anlauf({C,name:'n',v:i=>V[i],x0:[C[0].x-1.15,C[0].z],bis:'a',um:(p,i,t)=>{if(i==6){p.b[2]-=t=='b'?.05:.03}return p}}),x0=C[0].x-1.12,z0=C[0].z,H={...A.H,n0:{b:[x0-.12,z0,.862,0,2],r:[0,1,0],fd:[x0-.13,z0+.08,4,0,0],fg:[x0-.42,z0-.08,-2,0,24],ad:arm(-14,70),ag:arm(18,76)}},seq=['n0',...A.seq.slice(0,-1)],dur={...K0dur,...A.dur},zeig=(k,neu)=>{seq[seq.indexOf('_'+k)]=neu;H[neu]=H[k];dur[neu]=dur[k];delete H[k]};
+ const l=A.dur[A.seq[A.seq.length-1].slice(1)];zeig('n1c','an1');zeig('n4b','an2');zeig('n5b','f1');zeig('n6b','pen');seq.push('f2','_f2b','f3','_f4a','f4','_f4b','f5','_f5b','_f5c','f6','_f6b','f7');return{k:'fa',n:'Flop mit Anlauf',frei:'e',flug:[['f3','f7']],seq,ps:H,dur:{...dur,f2:l+12},an:['hoch',{h:1.6,l:C[0].x-3,m:C.map(c=>[c.x,c.z,c.h,c.s])}],fol:.95,folz:.9,weit:.9}})();
 ATLAS.add({id:'hoch',name:'Hochsprung',gr:'Sprung',seite:['Sprungbein','Sprungbeinseite','Schwungbeinseite'],
 info:'Ein einziger Abdruck mit einem Bein wandelt Anlauftempo in Höhe um. Beim Flop kommt die Kurve dazu: Sie zwingt die Hüfte, seitlich gegen die Fliehkraft zu halten.',ps:K,
 dur:K0dur,start:'f5',
 tech:[{k:'f',n:'Flop',seq:['f1','f2','_f2b','f3','_f4a','f4','_f4b','f5','_f5b','_f5c','f6','_f6b','f7'],...g},{k:'s',n:'Straddle',seq:['t1','t2','_t3a','t3','_t3b','t4','_t4a','_t4b','t5'],...g},FA,{k:'e',n:'Schersprung',seq:['e1','e2','_e2b','e3','e4','_e4b','e5'],...S1}],
 ph:{
 n0:['Ausgangsstellung','Schrittstellung an der Anlaufmarke. Bei einer geraden Schrittzahl steht das Sprungbein vorn. Hier sind es acht Schritte: vier gerade, vier im Bogen.',['Vorderes Bein belasten|D|i|quad gmax|ham|Gewicht auf dem Ballen.','Aufrecht stehen|B|i|ere gmax|rect ilio|Hüfte hoch, Blick zur Latte.','Rumpf halten|B|i|rect obl||Ruhig, ohne Auftakthüpfen.']],
-an1:['Gerader Anlauf','Lockere, federnde Schritte mit steigendem Tempo, senkrecht auf die Latte zu.',['Abdruck|D|k|gmax ham calf|ilio tib|Auf dem Ballen, die Schritte sind raumgreifend.','Kniehub|G|k|ilio quad|gmax ham|Höher als im Sprint.','Rumpf halten|B|i|ere rect obl||Aufrechter als im Sprint.']],
-an2:['Eintritt in den Bogen','Mit dem fünften Schritt beginnt der Bogen. Der Fuß setzt etwas nach innen, der Körper neigt sich zur Kurvenmitte.',['Innenlage einleiten|G|i|add gmed|gmax|Das äußere Bein drückt den Körper in die Kurve.','Fuß stabilisieren|G|e|calf|tib|Druck über die Innenkante des Fußes.','Kniehub|D|k|ilio quad|gmax ham|Frequenz steigt, das Tempo bleibt.','Rumpf mitneigen|B|i|obl ere||Kopf, Rumpf und Bein bilden eine Linie.']],
+an1:['Gerader Anlauf','Lockere, federnde Schritte mit steigendem Tempo, senkrecht auf die Latte zu.',['Abdruck|D|k|gmax ham calf|ilio tib|Auf dem Ballen, die Schritte sind raumgreifend.','Kniehub|G|k|ilio quad|gmax ham|Höher als im Sprint, der Oberschenkel kommt fast bis zur Waagerechten.','Rumpf halten|B|i|ere rect obl||Aufrechter als im Sprint.']],
+an2:['Eintritt in den Bogen','Mit dem fünften Schritt beginnt der Bogen. Der Fuß setzt etwas nach innen, der Körper neigt sich zur Kurvenmitte.',['Innenlage einleiten|G|i|add gmed|gmax|Das äußere Bein drückt den Körper in die Kurve.','Fuß stabilisieren|G|e|calf|tib|Druck über die Innenkante des Fußes.','Kniehub|D|k|ilio quad|gmax ham|Die Schritte werden kürzer, das Tempo steigt noch leicht.','Rumpf mitneigen|B|i|obl ere||Kopf, Rumpf und Bein bilden eine Linie.']],
 pen:['Vorletzter Schritt','Der längste Schritt. Die Hüfte sinkt leicht, der Oberkörper richtet sich auf, die Arme gehen zurück.',['Hüfte tief halten|G|e|quad gmax|ham|Aktiv über den Fuß ziehen, nicht einsacken.','Becken stabilisieren|G|i|gmed add||Hält die Innenlage.','Arme zurücknehmen|B|k|deltp lat|delta|Bereitet den Doppelarmschwung vor.','Sprungbein schnell vorbringen|D|k|ilio quad|gmax ham|Der letzte Schritt ist kurz und schnell.']],
 e1:['Aufsetzen zum Schersprung','Schräger, gerader Anlauf. Der lattenferne Fuß stemmt vor dem Körper, der Oberkörper bleibt aufrecht.',['Stemmbelastung halten|D|e|quad|ham|Das Knie gibt nur wenig nach.','Hüfte strecken|D|k|gmax ham|ilio|Zieht den Körper über den Fuß.','Fuß versteifen|D|e|calf|tib|Über die Ferse auf den ganzen Fuß.','Schwungbein vorziehen|G|k|ilio quad|gmax ham|Das lattennahe Bein beginnt zu steigen.']],
 e2:['Absprung mit Schwungbein','Das Sprungbein streckt sich ganz. Das lattennahe Bein schwingt fast gestreckt nach oben, beide Arme ziehen mit.',['Hüft- und Kniestreckung|D|k|gmax quad|ilio ham|Senkrecht nach oben.','Fußstreckung|D|k|calf|tib|Letzter Impuls bis in die Zehen.','Schwungbein hochschwingen|G|k|ilio quad|gmax ham|Braucht eine bewegliche Oberschenkelrückseite.','Arme hochziehen|B|k|delta trap|lat|Beide gleichzeitig.']],

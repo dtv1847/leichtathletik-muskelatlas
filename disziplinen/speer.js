@@ -1,49 +1,52 @@
 {
 // Bodenkontakte in Metern vor dem Stemmfuß: XL letzter linker Abdruck (Impulsschritt), XD Druckbein
-const{arm,A}=ATLAS,XL=-2.80,XD=-1.08,R=[.50*.98,.06,-.06,.2,-.6,-.7, 1,.12,-.1, 0,1,.1],K={
-kre:{b:[XL+.31,.0,.868,34,-7,9],r:[44,-2,-68],fg:[XL-.13,-.055,10,0,54],ld:[62,-8,0,60,0],ad:R,ag:A(.44,-.5,.12,.85,.5,-.8,0,[-.4,-.8,-.2]),im:[.94,.34,0]},
-krf:{b:[-1.82,.02,.835,42,-9,13],r:[40,-2,-72],ld:[34,-6,0,38,2],lg:[0,4,0,52,20],ad:R,ag:A(.45,-.3,.14,.88,.5,-.8,0,[-.4,-.8,-.2]),im:[.93,.36,0]},
-lan:{b:[-1.13,.04,.765,48,-10,16],r:[34,-2,-74],fd:[-1.17,.08,48,0,0],fg:[-.30,-.12,20,.2,-8],ad:R,ag:A(.46,-.1,.16,.9,.5,-.8,0,[-.4,-.8,-.2]),im:[.92,.38,0]},
-blo:{b:[-.52,-.0,.725,24,-6,8],r:[42,-6,-58],fd:[-1.12,.09,36,0,44],fg:[0,-.12,10,0,-6],ad:R,ag:A(.40,.75,.1,.5,.4,-.8,-.4,[-.2,-.9,0]),fa:[.85,.45],im:[.90,.43,0]},
-bog:{b:[-.42,-.02,.775,0,-13,0],r:[16,-18,-8,14],fd:[-1.0,.1,14,0,66],fg:[0,-.12,8,0,0],ad:[.34,.17,-.27,.7,-.2,.6,.35,.1,-.93,-.1,.95,.2],ag:ATLAS.beuge([-.10,-.20,.26],[.05,-.9,-.25],[-.8,-.1,-.5]),fa:[.85,.95],im:[.85,.5,0]},
-abw:{b:[-.27,-.05,.84,-6,2,-7],r:[-14,-2,14],fd:[-.82,.1,0,.02,78],fg:[0,-.12,6,0,2],ad:[.12,.42,.18,.9,.2,.3,-.05,.75,.65,-.1,-.55,.8],ag:ATLAS.beuge([-.10,-.20,.26],[.05,-.9,-.25],[-.8,-.1,-.5]),fa:[.3,.95],im:[.80,.6,0]},
+const{arm,A}=ATLAS,fu=(s,X,Z,ri,h=0,p=0)=>{const o=s=='D'?1:-1,t=ri-4*o,c=Math.cos(t*Math.PI/180),n=Math.sin(t*Math.PI/180);return[X-.11*c+.025*o*n,Z-.11*n-.025*o*c,t,h,p]},XL=-2.80,XD=-1.08,R=[.512,.06,-.06,.2,-.6,-.7, 1,.12,-.1, 0,1,.1],
+// Bei Rücklage muss der Arm im Verhältnis zum Rumpf höher stehen, damit die Hand auf Schulterhöhe bleibt. Beim Stemmen ist der Ellenbogen leicht gebeugt
+RK=[.505,.095,.04,.2,-.6,-.7, 1,.18,-.1, 0,1,.1],RL=[.485,.175,.04,.2,-.6,-.7, .97,.28,-.1, -.1,1,.1],RB=[.475,.13,-.07,.25,-.65,-.6, .95,.2,-.15, -.05,1,.1],K={
+kre:{b:[XL+.31,.0,.868,34,-7,9],r:[44,-2,-68],fg:[XL-.13,-.055,10,0,54],ld:[62,-8,0,60,0],ad:RK,ag:A(.44,-.5,.12,.85,.5,-.8,0,[-.4,-.8,-.2]),im:[.94,.34,0]},
+krf:{luft:'DG',b:[-1.82,.02,.835,42,-9,13],r:[40,-2,-72],ld:[34,-6,0,38,2],lg:[8,4,0,62,8],ad:RK,ag:A(.45,-.3,.14,.88,.5,-.8,0,[-.4,-.8,-.2]),im:[.93,.36,0]},
+lan:{b:[-1.20,.04,.785,48,-16,16],r:[34,-2,-74],fd:fu('D',-1.08,.16,46),fg:[-.30,-.12,20,.2,-8],ad:RL,ag:A(.46,-.1,.16,.9,.5,-.8,0,[-.4,-.8,-.2]),im:[.92,.38,0]},
+blo:{b:[-.552,-.0,.712,20,-12,8],r:[42,-12,-58],fd:fu('D',-1.08,.16,24,0,50),fg:[0,-.12,10,0,-20],ad:RB,ag:A(.40,.75,.1,.5,.4,-.8,-.4,[-.2,-.9,0]),fa:[.85,.45],im:[.90,.43,0]},
+bog:{zieh:'D',b:[-.42,-.02,.775,0,-7,0],r:[16,-18,-8,14],fd:fu('D',-.85,.16,6,0,62),fg:[0,-.12,8,0,0],ad:[.315,.20,-.30,.7,-.1,.6,.35,.15,-.92,-.1,.95,.2],ag:ATLAS.beuge([-.10,-.20,.26],[.05,-.9,-.25],[-.8,-.1,-.5]),fa:[.85,.95],im:[.85,.5,0]},
+zug:{zieh:'D',b:[-.355,-.035,.812,-3,4,-6],r:[2,-5,3,8],fd:fu('D',-.72,.145,1,0,68),fg:[0,-.12,7,0,1],ad:[.255,.335,-.155,.75,-.15,.6,.1,.45,-.55,-.1,.7,.6],ag:ATLAS.beuge([-.10,-.20,.26],[.05,-.9,-.25],[-.8,-.1,-.5]),fa:[.6,.95],im:[.825,.55,0]},
+abw:{zieh:'D',b:[-.29,-.05,.845,-6,14,-12],r:[-14,10,14],fd:fu('D',-.60,.13,-4,0,72),fg:[0,-.12,6,0,2],ad:[.17,.475,-.035,.9,.05,.25,-.05,.93,.36,-.1,-.32,.94],ag:ATLAS.beuge([-.10,-.20,.26],[.05,-.9,-.25],[-.8,-.1,-.5]),fa:[.3,.95],im:[.80,.6,0]},
 abx:{b:[.20,-.04,.80,-16,17],r:[-18,6,18],fd:[-.12,.07,-4,.20,48],fg:[.02,-.13,3,0,26],ad:A(.47,.1,-.05,1,.9,.2,0,[.2,-.8,-.4]),ag:A(.42,.4,-.3,.2,.3,-.8,-.5),fa:[.25,.4],im:[.8,.6,0]},
 abf:{b:[.72,-.02,.74,-24,32],r:[-22,14,20],fd:[.98,.04,-10,0,0],fg:[.05,-.14,0,.34,62],ad:A(.47,-.45,-.5,.75,.9,.2,0,[.3,-.8,-.4]),ag:A(.44,.75,-.4,-.5,.2,-.7,-.7),fa:[.25,.25],im:[.8,.6,0]}};
-K.sw1={b:[-.60,.03,.735,48,-5,10],r:[36,-2,-74],fd:[-1.02,.07,50,0,0],fg:[-.03,-.12,14,0,0],ad:R,ag:A(.46,-.1,.16,.9,.5,-.8,0,[-.4,-.8,-.2]),im:[.92,.38,0]};
-K.sw2={...K.blo,b:[-.52,-.0,.755,26,-6,8],fd:[-1.02,.08,34,0,44]};
+K.sw1={b:[-.50,.03,.73,48,-5,10],r:[36,-2,-74],fd:fu('D',-.96,.16,48),fg:[0,-.12,14,0,0],ad:RK,ag:A(.46,-.1,.16,.9,.5,-.8,0,[-.4,-.8,-.2]),im:[.92,.38,0]};
+K.sw2={...K.blo,b:[-.46,-.0,.75,26,-6,8],fd:fu('D',-.96,.16,22,0,44),fg:[0,-.12,10,0,0]};
 // Arm mit Speer: Tragen über der Schulter (T), gerade Rückführung (schwedisch) und Bogen vorn unten herum (finnisch)
 const T=[.07,.17,.05,1,-.1,.5,-.3,.25,-.9,-.1,.95,.3],mix=(p,q,t)=>p.map((v,i)=>v+(q[i]-v)*t),pfad=(P,t)=>{const n=P.length-1,i=Math.min(n-1,Math.floor(t*n));return mix(P[i],P[i+1],t*n-i)},
-ARM={s:[T,[.22,.15,-.03,.9,-.1,-.1,.2,.25,-.9,-.1,.95,.25],[.38,.10,-.06,.5,-.4,-.5,.7,.2,-.55,0,1,.15],R],
+ARM={s:[T,[.13,.165,-.15,.85,-.45,-.1,.15,.25,-.95,-.1,.95,.25],[.32,.10,-.24,.5,-.6,-.4,.6,.2,-.75,0,1,.15],R],
 f:[T,[.14,-.06,.33,.8,-.5,-.3,-.1,.1,.95,-.5,.8,0],[.17,-.40,.20,.6,-.1,-.8,0,-.75,.6,-.9,.2,.3],[.27,-.42,-.13,.5,.2,-.8,.3,-.9,-.2,-.6,.2,.7],[.42,-.20,-.13,.4,.1,-.9,.8,-.35,-.4,-.1,.7,.6],R]},
 IM=[[1,-.01,0],[.95,.30,0]],IF=[[1,-.01,0],[.99,.12,0],[.995,.02,0],[.98,.16,0],[.96,.26,0],[.95,.30,0]];
 // Anlauf Schritt für Schritt. Ein Kontakt hat vier Haltungen: Aufsetzen a, Mittelstütz b, Abdruck c, Flug d
-const V={3:{n:3,L:[1.20],v:[1.9,2.5],zu:0},5:{n:11,L:[1.42,1.55,1.55,1.60,1.60,1.55,1.50,1.35,1.10],v:[1.5,3.9],zu:5},7:{n:15,L:[1.42,1.50,1.50,1.58,1.60,1.62,1.64,1.64,1.60,1.55,1.50,1.35,1.10],v:[1.5,4.2],zu:7}};
+const V={3:{n:3,L:[1.20],v:[2.6,4.4],zu:0},5:{n:11,L:[1.42,1.55,1.55,1.60,1.60,1.55,1.50,1.35,1.10],v:[2.3,6.0],zu:5},7:{n:15,L:[1.42,1.50,1.50,1.58,1.60,1.62,1.64,1.64,1.60,1.55,1.50,1.35,1.10],v:[2.3,6.2],zu:7}};
 const lauf=(k,typ)=>{const w=V[k],N=w.n,H={},seq=[],dur={},ko=[[XL,'G',N-2]];let x=XL;w.L.forEach((l,i)=>{x-=l;ko.unshift([x,i%2?'G':'D',N-3-i])});
  // rh: Beginn der Rückführung (Kontakt mit dem rechten Fuß vor Schritt 1), Ende beim übernächsten rechten Fuß
  const rh=N-w.zu,x0=ko[0][0],vx=X=>w.v[0]+(w.v[1]-w.v[0])*Math.min(1,Math.sqrt(Math.max(0,X-x0)/(XL-x0)*1.35));let hx=x0-.04;
- const add=(q,p,X,sicht)=>{const v=vx(X);if(seq.length)dur[q]=Math.max(30,Math.round((X-hx)/v*1000));hx=X;H[q]=p;seq.push((sicht?'':'_')+q)};
+ const add=(q,p,X,sicht)=>{const v=vx(X);if(seq.length)dur[q]=Math.max(8,Math.round((X-hx)/v*1000));hx=X;H[q]=p;seq.push((sicht?'':'_')+q)};
  ko.forEach(([X,s,nr],i)=>{const o=s=='D'?'G':'D',z=s=='D'?.055:-.055,letzt=i==ko.length-1,nx=ko[i+1]?.[0],g=Math.min(1,.45+i*.2),
   t=u=>w.zu?Math.max(0,Math.min(1,(nr+u-rh-.1)/1.75)):1,q0='ko'+(nr<10?'0':'')+nr;
   const bau=(u,b,S,sw,hs,arg)=>{const c=t(u),e=c*c*(3-2*c),hd=1-e,dreh=26*e,y0=(s=='D'?1:-1)*b.yw*(1-.6*e),p={b:[b.x,0,b.h,y0+dreh,4*(1-e)-6*e-(k==7&&e==1?0:0),5*e],r:[(s=='D'?-1:1)*b.yw*(-1.5)*(1-e)*-1+48*e,-2*e,-62*e]};
    if(S.f){p['f'+s.toLowerCase()]=[X-.13,z,(s=='D'?44:8)*e,0,S.f]}else p['l'+s.toLowerCase()]=S;
    p['l'+o.toLowerCase()]=o=='D'?[sw[0],8*e,...sw.slice(2)]:sw;const P=typ=='f'?IF:IM;p.ad=pfad(ARM[typ=='f'?'f':'s'],e);p.im=pfad(P,e);const an=arg*(1-e);p.ag=e>.62?A(.43,-.5*Math.min(1,(e-.62)*3)+.3*(1-Math.min(1,(e-.62)*3)),.1,.82,.5,-.8,0,[-.4,-.8,-.2]):arm(an,86);p.fa=[.85,.3];return p};
   const sg=s=='D'?-1:1,kn=(a,b)=>a+(b-a)*g;
-  if(i)add(q0+'a',bau(-.35,{x:X-.06,h:.875,yw:-5},{f:10},[kn(8,18),0,0,kn(70,104),8],0,sg*-22),X-.06);
-  if(i)add(q0+'b',bau(-.15,{x:X+.10,h:.868,yw:0},{f:13},[kn(26,44),0,0,kn(70,102),2],0,0),X+.10);
+  if(i)add(q0+'a',bau(-.35,{x:X-.05,h:.85,yw:-5},{f:10},[kn(8,18),0,0,kn(70,104),8],0,sg*-22),X-.06);
+  if(i)add(q0+'b',bau(-.15,{x:X+.10,h:.845,yw:0},{f:13},[kn(26,44),0,0,kn(70,102),2],0,0),X+.10);
   if(letzt)return;
-  add(q0+'c',bau(.1,{x:X+(i?.31:.20),h:.878,yw:5},{f:i?54:40},[kn(40,70),0,0,kn(56,80),-4],0,sg*38),X+(i?.31:.20));
-  const m=(X+.31+nx-.06)/2;add(q0+'d',bau(.4,{x:m,h:.888,yw:3},[-12,0,0,kn(42,46),30],[kn(30,46),0,0,kn(30,40),-2],0,sg*32),m)});
+  add(q0+'c',bau(.1,{x:X+(i?.31:.20),h:.85,yw:5},{f:i?66:40},[kn(40,70),0,0,kn(56,80),-4],0,sg*38),X+(i?.31:.20));
+  const m=(X+.31+nx-.06)/2;add(q0+'d',bau(.4,{x:m,h:.857,yw:3},[-12,0,0,kn(42,46),30],[kn(30,46),0,0,kn(30,40),-2],0,sg*32),m)});
  return{H,seq,dur,ko,rh,x0}};
 const tn=(k,typ,name)=>{const w=V[k],B=lauf(k,typ),{H,seq,dur,ko,rh,x0}=B,q=(nr,b)=>'ko'+(nr<10?'0':'')+nr+b,zeig=(k_,neu)=>{const i=seq.indexOf('_'+k_);seq[i]=neu;H[neu]=H[k_];dur[neu]=dur[k_];delete H[k_]};
  // Ausgangsstellung: rechter Fuß vorn belastet, linker dahinter
- const c=w.zu?0:1,s0=w.zu?'a0':'d0';H[s0]={b:[x0-.10,0,.862,c?26:0,c?-3:1,0],r:[c?48:0,0,c?-62:0],fd:[x0-.13,.085,c?44:6,0,0],fg:[x0-.13-(c?-.22:.30),-.085,c?14:4,0,c?0:22],ad:c?R:T,ag:c?A(.43,-.4,.1,.82,.5,-.8,0,[-.4,-.8,-.2]):arm(10,60),im:c?IM[1]:IM[0],fa:[.85,.3]};seq.unshift(s0);dur[seq[1].slice(1)]=520;
+ const c=w.zu?0:1,s0=w.zu?'a0':'d0';H[s0]={b:[x0-.10,0,.862,c?26:0,c?-3:1,0],r:[c?48:0,0,c?-62:0],fd:[x0-.13,.085,c?44:6,0,0],fg:[x0-.13-(c?-.22:.30),-.085,c?14:4,0,c?0:22],ad:c?R:T,ag:c?A(.43,-.4,.1,.82,.5,-.8,0,[-.4,-.8,-.2]):arm(10,60),im:c?IM[1]:IM[0],fa:[.85,.3]};seq.unshift(s0);dur[seq[1].slice(1)]=320;
  if(w.zu){zeig(q(3,'c'),'anl');if(typ=='f'){zeig(q(rh+1,'a'),'fi1');zeig(q(rh+1,'c'),'fi2')}else zeig(q(rh+1,'b'),'ru1');zeig(q(rh+2,'b'),'rue');if(k==7){zeig(q(rh+3,'c'),'hal')}zeig(q(w.n-2,'a'),'zwi')}else zeig(q(1,'a'),'auf');
- seq.push('kre','_krf','lan','blo','bog','abw','_abx','abf');Object.assign(dur,{kre:Math.round(210/w.v[1]),krf:Math.round(670/w.v[1]),lan:Math.round(690/w.v[1]),blo:Math.round(610/w.v[1])+110,bog:300,abw:260,abx:330,abf:380});
- return{k:typ=='f'?'f':''+k,n:name,seq,ps:H,dur,schritte:[...ko,[XD,'D',w.n-1],[0,'G',w.n]],zu:w.zu,rh,x0,an:['speer',{v:x0-2.6,m:w.zu?ko.find(c=>c[2]==rh)[0]:null}],ger:'speer',rel:'abw',blo:'bog',wi:34,v:[9,6],fol:1,weit:.9}};
+ seq.push('kre','_krf','lan','blo','bog','_zug','abw','_abx','abf');Object.assign(dur,{kre:Math.round(210/w.v[1]),krf:Math.round(670/w.v[1]),lan:Math.round(690/w.v[1]),blo:Math.round(610/w.v[1])+50,bog:52,zug:40,abw:38,abx:150,abf:320});
+ return{k:typ=='f'?'f':''+k,n:name,seq,ps:H,dur,schritte:[...ko,[XD,'D',w.n-1],[0,'G',w.n]],zu:w.zu,rh,x0,an:['speer',{v:x0-2.6,m:w.zu?ko.find(c=>c[2]==rh)[0]:null}],ger:'speer',rel:'abw',blo:'bog',wi:34,v:[21,14.2],fol:1,weit:.9}};
 ATLAS.add({id:'speer',griff:[.85,.3],name:'Speerwurf',gr:'Wurf und Stoß',seite:['Wurfarm','Wurfseite','Gegenseite'],
 info:'Der Anlauf hat zwei Teile: erst gerades Laufen mit dem Speer über der Schulter, dann der Wurfrhythmus mit 3, 5 oder 7 Schritten. Das Stemmbein stoppt den Schwung. Schulter und Ellenbogen werden extrem schnell bewegt und müssen danach gebremst werden.',ps:K,
 dur:{},start:'bog',
-tech:[tn(5,'s','5er-Rhythmus'),tn(7,'s','7er-Rhythmus'),tn(3,'s','3er-Rhythmus'),tn(5,'f','Finnische Rückführung'),{k:'so',n:'Standwurf',seq:['sw1','sw2','bog','abw','_abx','abf'],dur:{sw2:620,bog:330,abw:260,abx:330,abf:380},an:['speer',{v:-4}],ger:'speer',rel:'abw',blo:'bog',wi:34,v:[9,6]}],
+tech:[tn(5,'s','5er-Rhythmus'),tn(7,'s','7er-Rhythmus'),tn(3,'s','3er-Rhythmus'),tn(5,'f','Finnische Rückführung'),{k:'so',n:'Standwurf',seq:['sw1','sw2','bog','_zug','abw','_abx','abf'],dur:{sw2:520,bog:170,zug:75,abw:60,abx:250,abf:380},an:['speer',{v:-4}],ger:'speer',rel:'abw',blo:'bog',wi:34,v:[21,14.2]}],
 ph:{
 a0:['Ausgangsstellung','Ruhiger Stand, der {De} Fuß trägt vorn. Der Speer liegt über der Schulter, die Handfläche zeigt nach oben.',['Speer tragen|D|i|delta trap bic|lat|Locker, die Hand ist etwa auf Höhe des Ohrs.','Aufrecht stehen|B|i|ere gmax|rect ilio|Hüfte hoch, Blick nach vorn.','Fuß vorspannen|D|i|calf|tib|Gewicht auf dem Ballen.']],
 anl:['Zyklischer Anlauf','Gerader Steigerungslauf auf dem Ballen. Schultern und Hüfte zeigen nach vorn, der Speer bleibt ruhig.',['Abdruck|G|k|gmax ham calf|ilio tib|Hohe Hüfte, federnder Schritt.','Kniehub|D|k|ilio quad|gmax ham|Bleibt locker, kein maximaler Sprint.','Speer tragen|D|i|delta trap|lat|Die Schulter bleibt entspannt.','Gegenarm schwingen|G|k|delta bic|deltp|Gleicht die Beine aus.']],

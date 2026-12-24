@@ -1,27 +1,48 @@
 {
 const{A,um,kugelHaltung:S}=ATLAS,f=1.17,sk=p=>({...p,b:p.b.map((v,i)=>i<2?v*f:v),fd:p.fd.map((v,i)=>i<2?v*f:v),fg:p.fg.map((v,i)=>i<2?v*f:v)}),pd=[0,-1,.1],
-T=(x,y,z)=>A(.505,x,y,z,.2,-.3,-.9,pd),w=(p,tw,ad,im,ag,x={})=>{const q=sk(p);return{...q,r:[tw,...q.r.slice(1)],ad,ag:ag||q.ag,im,...x}},n=[0,1,0];
+T=(x,y,z)=>A(.518,x,y,z,.2,-.3,-.9,pd),w=(p,tw,ad,im,ag,x={})=>{const q=sk(p);return{...q,r:[tw,...q.r.slice(1)],ad,ag:ag||q.ag,im,...x}},n=[0,1,0],
+// Fuß über den Ballen gesetzt: Ort des Ballens (X vorn, Z rechts), Richtung des Fußes (0 = Wurfrichtung, + rechts), Höhe, Fersenhub.
+// Der Fuß des Modells zeigt von Natur aus 4° nach außen. So dreht der Fuß auf der Stelle, statt zu rutschen.
+fu=(s,X,Z,ri,h=0,p=0)=>{const o=s=='D'?1:-1,t=ri-4*o,c=Math.cos(t*Math.PI/180),n=Math.sin(t*Math.PI/180);return[X-.11*c+.025*o*n,Z-.11*n-.025*o*c,t,h,p]},
+R0=[-.95,-.36],L0=[-.93,.36],M=[-.03,.08],V=[.95,-.17],hub=(p,d,x=0)=>({b:sk(p).b.map((v,i)=>i==2?v+d:i==0?v+x:v)});
 const K={
-ans:w({...S.ans,b:S.ans.b.map((v,i)=>i==3?v-12:v)},60,T(.82,-.12,-.6),[-.1,.98,.1],A(.36,-.7,-.05,.7,.8,-.4,.1,[-.3,-.9,-.2])),
-an2:w(S.an2,48,T(.77,-.17,-.64),n),flb:w(S.flb,43,T(.67,-.18,-.73),n),mi2:w(S.mi2,50,T(.75,-.16,-.66),n),
-ein:w(S.ein,26,T(.72,-.22,-.68),n),flu:w(S.flu,34,T(.66,-.25,-.72),n),mit:w(S.mit,52,T(.68,-.12,-.74),n),
-st2:w(S.st2,46,T(.80,-.2,-.58),[-.1,.97,.1],0,{b:[.40,-.02,.75,-316,2]}),
-blo:w(um(S.blo),26,T(.98,-.02,-.22),[-.25,.95,.05],0),
-abw:w(um(S.sto),-8,T(.97,.16,.16),[-.45,.88,.05],0),
+ans:w({...S.ans,b:S.ans.b.map((v,i)=>i==3?v-12:v)},60,T(.82,-.12,-.6),[-.1,.98,.1],A(.46,-.35,-.05,.85,.8,-.5,.1,[-.3,-.9,-.2]),{b:[-.82,-.09,.735,176,14],fd:fu('D',...R0,200),fg:fu('G',...L0,176,0,16)}),
+an2:w(S.an2,48,T(.77,-.17,-.64),n,A(.51,.45,-.05,.85,.6,-.7,-.2,[-.2,-.95,-.1]),{fg:fu('G',...L0,82,0,22)}),flb:w(S.flb,43,T(.67,-.18,-.73),n,0,{fd:fu('D',...M,-108,.05,16)}),mi2:w(S.mi2,50,T(.75,-.16,-.66),n,0,{fd:fu('D',...M,-226,0,30)}),
+ein:w(S.ein,26,T(.72,-.22,-.68),n,A(.51,.62,.02,.75,.5,-.7,-.4,[-.1,-.95,.1]),{fg:fu('G',...L0,10,0,28)}),flu:w(S.flu,34,T(.66,-.25,-.72),n),mit:w(S.mit,52,T(.68,-.12,-.74),n,0,{fd:fu('D',...M,-147,0,24)}),
+st2:w(S.st2,46,T(.80,-.2,-.58),[-.1,.97,.1],0,{b:[.40,-.02,.745,-316,2],fd:fu('D',.0,.08,-302,0,38),fg:fu('G',...V,-321)}),
+blo:w(um(S.blo),26,T(.98,-.02,-.22),[-.25,.95,.05],0,{...hub(um(S.blo),-.005),fd:fu('D',.13,.10,-341,0,54),fg:fu('G',...V,-331)}),
+abw:w(um(S.sto),-8,T(.97,.16,.16),[-.45,.88,.05],0,{...hub(um(S.sto),-.015),fd:fu('D',.20,.10,-354,0,62),fg:fu('G',...V,-336)}),
+aba:w(um(S.sto),-15,T(.50,.12,.86),n,0,{zieh:'D',b:[.62,-.06,.865,-364,8],fd:fu('D',.36,.11,-360,.0,66),fg:fu('G',...V,-341,0,20)}),
+stm:w(um(S.sto),-24,T(.42,.05,.90),n,0,{zieh:'D',b:[.60,-.08,.85,-364,3],fd:fu('D',.23,.10,-360,0,62),fg:fu('G',...V,-340)}),
+abm:w(um(S.abf),-18,A(.48,-.05,.3,.9,.9,-.1,-.1,[-.2,-.9,0]),n,0,{b:[.68,-.05,.86,-386,10],fd:fu('D',.54,.09,-366,.09,30),fg:fu('G',.58,-.30,-362,.12,50)}),
 abf:w(um(S.abf),-26,A(.48,-.35,.2,.9,.9,-.1,-.1,[-.2,-.9,0]),n,0),
-stu:w(um(S.sto),-40,A(.47,-.4,.25,.88,.9,-.1,-.1,[-.2,-.9,0]),n,0,{b:[.66,-.08,.81,-374,8],fd:[.30,.1,-385,0,55]})};
+stu:w(um(S.sto),-40,A(.47,-.4,.25,.88,.9,-.1,-.1,[-.2,-.9,0]),n,0,{zieh:'D',b:[.63,-.08,.845,-374,6],fd:fu('D',.26,.10,-366,0,60),fg:fu('G',...V,-344)})};
 // Standwurf: Grundstellung mit Vorschwung und Ausholen in der Wurfauslage
-K.ds1=w({b:[.30,-.01,.82,-292,5],r:[0,4,0],fd:[.02,.10,-262,0,0],fg:[.74,-.17,-296,0,0]},-18,ATLAS.beuge([-.22,-.10,.36],[.4,-.8,.2],[.1,.9,.1]),n,A(.40,-.35,-.25,.9,.5,-.8,0,[-.2,.9,.1]));
-K.ds2=w({b:[.18,.01,.715,-238,10],r:[0,10,0],fd:[.02,.10,-242,0,10],fg:[.74,-.17,-292,0,14]},50,T(.82,-.14,-.58),n,A(.42,.35,-.15,.9,.6,-.7,-.2,[-.3,-.9,0]));
-const g={an:['diskus'],ger:'diskus',rel:'abw',blo:'blo',wi:36,v:[4.5,3]},a=['ans','_an2','ein','flu','_flb','mit','_mi2','st2','blo','abw'];
+K.ds1=w({b:[.36,-.01,.775,-292,5],r:[0,4,0],fd:[.02,.10,-262,0,0],fg:[.74,-.17,-296,0,0]},-18,ATLAS.beuge([-.22,-.10,.36],[.4,-.8,.2],[.1,.9,.1]),n,A(.40,-.35,-.25,.9,.5,-.8,0,[-.2,.9,.1]),{fd:fu('D',...M,-265),fg:fu('G',...V,-318)});
+K.dsm=w({b:[.31,0,.735,-264,7],r:[0,7,0],fd:[.02,.10,-252,0,5],fg:[.74,-.17,-294,0,7]},14,A(.49,.92,-.22,.32,.3,-.5,-.8,pd),n,A(.42,-.05,-.3,1,.6,-.8,0,[-.3,.6,-.5]),{fd:fu('D',...M,-252,0,4),fg:fu('G',...V,-301,0,13)});
+K.ds2=w({b:[.27,.01,.70,-238,9],r:[0,10,0],fd:[.02,.10,-242,0,10],fg:[.74,-.17,-292,0,14]},50,T(.82,-.14,-.58),n,A(.42,.35,-.15,.9,.6,-.7,-.2,[-.3,-.9,0]),{fd:fu('D',...M,-238,0,8),fg:fu('G',...V,-284,0,26)});
+// Ausdrehen und Stehen: nach dem Umsprung auf dem Bein der Wurfseite, beim Stützabwurf auf dem Stemmbein, beim Standwurf Beistellschritt
+const arm=ATLAS.arm,P=[.95,.02],lo={fa:[.25,.25]},bal={ad:arm(18,34,52),ag:arm(18,34,56),...lo},ruhe={ad:arm(6,16,12),ag:arm(6,16,12),...lo};
+Object.assign(K,{
+adr:{b:[.88,.08,.775,-460,8],r:[-10,6,0],fd:fu('D',...P,-455,0,14),fg:fu('G',.50,.10,-448,.10,22),...bal},
+std:{b:[.91,.24,.868,-510,1],r:[0,1,0],fd:fu('D',...P,-506),fg:fu('G',.74,.39,-514),...ruhe},
+ad1:{b:[.82,-.05,.80,-405,8],r:[-26,6,0],fg:fu('G',...V,-392,0,14),fd:fu('D',.92,.22,-392,.17,28),...bal},
+adg:{b:[.95,-.10,.80,-450,7],r:[-12,5,0],fg:fu('G',...V,-446,0,16),fd:fu('D',1.12,-.30,-440,.20,26),...bal},
+ad2:{b:[1.0,-.22,.82,-515,5],r:[-6,4,0],fg:fu('G',...V,-510,0,14),fd:fu('D',1.03,-.52,-512,.12,18),...bal},
+stg:{b:[.95,-.38,.868,-560,1],r:[0,1,0],fg:fu('G',...V,-564),fd:fu('D',.80,-.56,-556),...ruhe},
+stv:{b:[.83,.02,.868,-366,1],r:[0,1,0],fg:fu('G',...V,-362),fd:fu('D',.91,.22,-362),...ruhe}});
+const g={an:['diskus'],ger:'diskus',rel:'abw',blo:'blo',wi:36,v:[18.6,13.5]},a=['ans','_an2','ein','flu','_flb','mit','_mi2','st2','blo','abw'];
 ATLAS.add({id:'diskus',name:'Diskuswurf',gr:'Wurf und Stoß',seite:['Wurfarm','Wurfseite','Gegenseite'],
 info:'Eineinhalb Drehungen bauen Tempo auf, der lange Arm schleppt den Diskus hinterher. Die Drehung geht immer in dieselbe Richtung, entsprechend einseitig arbeitet der Rumpf.',ps:K,
-dur:{ds2:850,an2:450,ein:450,flu:600,flb:270,mit:260,mi2:270,st2:310,blo:400,abw:300},start:'st2',
-tech:[{k:'um',n:'Mit Umsprung',seq:[...a,'abf'],...g},{k:'st',n:'Stützabwurf',seq:[...a,'stu'],...g},{k:'so',n:'Standwurf',seq:['ds1','ds2','st2','blo','abw','stu'],...g,dur:{ds2:850,st2:520,blo:400,abw:300,stu:420}}],
+dur:{an2:290,ein:290,flu:385,flb:50,mit:45,mi2:100,st2:90,blo:115,abw:95,aba:80,abm:90,stm:110,stu:190,abf:150,adr:420,std:600,ad1:340,adg:330,ad2:380,stg:560},start:'st2',
+tech:[{k:'um',n:'Mit Umsprung',seq:[...a,'_aba','_abm','abf','adr','std'],...g},{k:'st',n:'Stützabwurf',seq:[...a,'_stm','stu','_ad1','adg','_ad2','stg'],...g},{k:'so',n:'Standwurf',seq:['ds1','_dsm','ds2','st2','blo','abw','_stm','stu','stv'],...g,dur:{dsm:400,ds2:400,st2:300,blo:140,abw:105,stm:120,stu:200,stv:600}}],
 ph:{
+adr:['Ausdrehen','Die Drehung läuft auf dem Bein der Wurfseite aus. Der Fuß dreht auf dem Ballen, das andere Bein kommt tief zurück in den Ring.',['Standbein federn|D|e|quad gmax|ham|Das gebeugte Knie nimmt den Schwung auf.','Auf dem Ballen drehen|D|i|calf|tib|Die Ferse bleibt knapp über dem Boden.','Becken stabilisieren|D|i|gmed|add|Hält die Hüfte waagerecht auf einem Bein.','Restdrehung bremsen|G|e|obl|obl:D|Der Rumpf wird nach und nach langsamer.']],
+adg:['Ausdrehen','Die Drehung läuft über dem Stemmbein aus. Der Fuß dreht auf dem Ballen, das andere Bein bleibt eng und kommt um den Körper herum.',['Stemmbein federn|G|e|quad gmax|ham|Das Knie gibt kontrolliert nach.','Auf dem Ballen drehen|G|i|calf|tib|Die Ferse bleibt knapp über dem Boden.','Becken stabilisieren|G|i|gmed|add|Hält die Hüfte waagerecht auf einem Bein.','Restdrehung bremsen|G|e|obl|obl:D|Der Rumpf wird nach und nach langsamer.']],
+...Object.fromEntries([['std','Beide Füße stehen hüftbreit im Ring, der Körper ist zur Ruhe gekommen.'],['stg','Beide Füße stehen hüftbreit im Ring, der Körper ist zur Ruhe gekommen.'],['stv','Der hintere Fuß stellt neben das Stemmbein. Der Körper steht ruhig im Ring.']].map(([k,t])=>[k,['Sicherer Stand',t,['Beine stabil halten|B|i|quad gmax|ham ilio|Die Knie bleiben locker.','Seitlich ausbalancieren|B|i|gmed add||Das Gewicht verteilt sich auf beide Füße.','Aufrecht stehen|B|i|ere rect|obl|Bauch und Rücken halten den Rumpf im Gleichgewicht.','Sprunggelenk ausgleichen|B|i|calf tib||Kleine Korrekturen statt weiterer Schritte.']]])),
 ds1:['Grundstellung mit Vorschwung','Seitlicher Stand in der Wurfauslage. Der Diskus schwingt locker vor den Körper, die freie Hand kann ihn von unten stützen.',['Diskus führen|D|k|pec delta|deltp trap|Locker schwingen, die Finger liegen nur am Rand.','Aufrecht stehen|B|i|quad gmax ere|ham ilio|Knie leicht gebeugt.','Gewicht vorn abfangen|G|i|quad gmed|ham add|Von hier geht es zurück auf das Druckbein.']],
 ds2:['Ausholen in die Wurfauslage','Das Gewicht wandert auf das gebeugte Druckbein. Der Arm schwingt weit nach hinten, die Schulter dreht weiter auf als die Hüfte.',['Druckbein beugen|D|e|quad gmax|ham|Das Knie steht über dem Fuß.','Arm zurückführen|D|k|deltp trap|pec delta|Lang und auf Schulterhöhe.','Rumpf aufdrehen|G|k|obl|obl:D|Verdreht Schulter gegen Hüfte.','Brust vorspannen|D|e|pec|deltp trap|Der Diskus bleibt lange hinten.']],
-ans:['Anschwung','Der Rumpf dreht weit gegen die Wurfrichtung auf, der Arm bleibt lang und locker.',['Rumpf aufdrehen|G|k|obl|obl:D|Je größer die Verwringung, desto länger der Weg.','Arm zurückführen|D|k|deltp trap|pec delta|Dehnt die Brust vor.','Beine tief halten|B|i|quad gmax|ham|Die Knie bleiben gebeugt.']],
+ans:['Anschwung','Der Rumpf dreht weit gegen die Wurfrichtung auf, der Arm bleibt lang und locker. Das Gewicht liegt auf dem Fuß der Wurfseite, die Ferse der Gegenseite hebt sich leicht.',['Rumpf aufdrehen|G|k|obl|obl:D|Je größer die Verwringung, desto länger der Weg.','Arm zurückführen|D|k|deltp trap|pec delta|Dehnt die Brust vor.','Beine tief halten|B|i|quad gmax|ham|Die Knie bleiben gebeugt.']],
 ein:['Eindrehen','Drehung auf dem Ballen der Gegenseite, das andere Bein schwingt weit außen herum.',['Drehbein stützen|G|i|quad gmed|ham add|Trägt das ganze Gewicht in tiefer Hüfte.','Auf dem Ballen drehen|G|i|calf|tib|Die Ferse bleibt oben.','Schwungbein führen|D|k|ilio add|gmax gmed|Weit und flach.','Wurfarm schleppen|D|i|deltp trap|pec|Der Arm bleibt hinter der Schulter.']],
 flu:['Umsprung zur Ringmitte','Kurzer, flacher Sprung. Die Beine überholen den Oberkörper.',['Abdruck|G|k|gmax ham calf|ilio tib|Nach vorn in die Mitte, nicht nach oben.','Schwungknie heben|D|k|ilio|gmax|Führt in Wurfrichtung.','Rumpf geschlossen halten|B|i|rect obl|ere|Hält die Verwringung zwischen Hüfte und Schulter.']],
 mit:['Landung und Weiterdrehen','Der Fuß landet in der Mitte und dreht ohne Pause weiter.',['Landung abfangen|D|e|quad|ham|Das Knie bleibt gebeugt und aktiv.','Auf dem Ballen drehen|D|i|calf|tib|Die Ferse darf nicht absinken.','Becken stabilisieren|D|i|gmed|add|Drehung auf einem Bein.','Brust vorspannen|D|e|pec|deltp trap|Der Arm liegt weit zurück.','Stemmbein schnell setzen|G|k|quad gmax|ham ilio|Je früher es steht, desto länger der Weg am Gerät.']],

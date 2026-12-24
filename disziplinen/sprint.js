@@ -8,18 +8,30 @@ ATLAS.lauf=g=>{const s=g.step,a=g.arm,k1={b:[0,0,0,-g.yaw,g.lean],r:[g.yaw*1.6,g
  // Feste Hüfthöhe: Becken und Stützfuß vorgeben, das Knie ergibt sich. bal = Ballen vor (+) oder hinter (-) der Hüfte
  if(g.hh)[k1,k2,k3].forEach((k,i)=>{delete k.st;delete k.ld;k.b[0]=-g.bal[i];k.b[2]=g.hh;k.fd=[-.13,.045,0,0,g.fer[i]]});
  return{k1,k2,k3,k3b,k4:flip(k1,s),k5:flip(k2,s),k6:flip(k3,s),k7:flip(k3b,s)}};
-const sp=ATLAS.lauf({lean:6,yaw:6,step:1.9,hh:.88,bal:[.07,-.11,-.29],fer:[10,22,59],arm:[56,62,88],td:[33,-4,0,16,2],sw1:[20,0,0,120,8],ms:[14,-4,0,36,-20],sw2:[50,0,0,122,0],to:[-13,-4,0,13,34],up:[90,0,0,98,-8],fo:[-14,0,0,48,32],re:[54,0,0,50,-2],fx:1.06,fh:.88});
+const SP={lean:8,yaw:6,step:2.1,hh:.86,bal:[.21,-.02,-.362],fer:[10,20,74],arm:[56,62,88],td:[33,-4,0,16,2],sw1:[20,0,0,120,8],ms:[14,-4,0,36,-20],sw2:[50,0,0,122,0],to:[-13,-4,0,13,34],up:[79,0,0,92,-6],fo:[-20,0,0,54,34],re:[56,0,0,46,-2],fx:1.137,fh:.86},sp=ATLAS.lauf(SP);
+// Einstellbare Bodenkontaktzeit im fliegenden Sprint. Ausgangspunkt sind Messwerte von Usain Bolt (Zagreb 2011, Čoh und andere 2018):
+// Kontakt 86 ms, Flug 145 ms, 12,14 m/s. Weg am Boden und Flugzeit bleiben gleich, der Rest folgt aus der Mechanik.
+// Mittlere Kraft = Gewicht mal (Kontakt + Flug) / Kontakt, Kraftverlauf als halbe Sinuswelle, daraus Spitzenkraft und Weg des Schwerpunkts.
+const BO={tc:.086,tf:.145,v:12.14},physik=t=>{const f=BO.tf,L=BO.v*BO.tc,v=L/t,g=9.81;return{t,f,v,schritt:v*(t+f),frequenz:1/(t+f),mittel:1+f/t,spitze:Math.PI/2*(1+f/t),sinkt:g*t*(.15915*f+.03416*t)*100,steigt:g*f*f/8*100}};
+// Langsamer Lauf als Gegenstück zum Sprint: weniger Kniehub, Aufsatz weiter vor der Hüfte, kleinere Arme
+const LS={lean:4,yaw:4,hh:.845,bal:[.32,0,-.36],fer:[2,0,60],arm:[22,30,80],td:[33,-4,0,16,2],sw1:[-4,0,0,58,16],ms:[14,-4,0,36,-20],sw2:[38,0,0,100,0],to:[-13,-4,0,13,34],up:[40,0,0,42,-4],fo:[-16,0,0,34,30],re:[38,0,0,40,-4]};
+// Fußaufsatz wie bei Bolt: 34 cm vor dem Körperschwerpunkt, das Knie fast gestreckt (umgerechnet auf die Größe des Modells)
+const BA={bal:[.38,-.02,-.362],fer:[12,20,74],re:[62,0,0,37,-6]};
+const kontakt=(ms,wieB)=>{const SQ=wieB?{...SP,...BA}:SP;const P=physik(ms/1000),B=physik(BO.tc),q=Math.max(0,Math.min(1,(P.v-1.2)/(BO.v-1.2)))**.6,mi=(a,b)=>Array.isArray(a)?a.map((x,i)=>x+(b[i]-x)*q):a+(b-a)*q,g={step:2.1*P.schritt/B.schritt};
+ for(const k in LS)g[k]=mi(LS[k],SQ[k]);g.fh=g.hh;g.fx=(g.step-g.bal[0]-g.bal[2])/2;const ps=ATLAS.lauf(g),d=P.sinkt-B.sinkt,s=17*(1-Math.exp(-d/17))/100;for(const k of['k2','k5'])ps[k]={...ps[k],b:ps[k].b.map((v,i)=>i==2?v-s:v)};
+ return{kz:ms,wieB:!!wieB,kmod:(g.bal[0]-g.bal[2])/(g.step/(P.t+P.f))*1000,phys:P,cyc:2*g.step,tempo:g.step/(P.t+P.f),ps}};
+const wieKontakt=function(ms,wieB){const b=kontakt(ms,wieB);Object.assign(this,b,{p:Object.fromEntries(this.key.map(z=>[z,b.ps[z]])),id:'sprint-fl-'+ms+(wieB?'b':'')})};
 const kur=p=>Object.fromEntries(Object.entries(p).map(([k,v])=>[k,{...v,kurve:-13}]));
 const hand=(x,z,y=.1)=>({W:[x,y,z],po:[-.3,.1,Math.sign(z)*1],fi:[.25,-1,0],pa:[.75,.1,0],f:.04});
 const BD=[-.72,.1,0,.05,47],BG=[-1.10,-.1,0,.06,60];
 const S={
-s1:{b:[-.54,0,.475,0,74],r:[0,14,0,-30],fd:BD,fg:[...BG,[.25,-1,0]],ad:hand(-.075,.25),ag:hand(-.075,-.25)},
-s2:{b:[-.59,0,.775,0,103],r:[0,3,0,-40],fd:BD,fg:BG,ad:hand(-.075,.25),ag:hand(-.075,-.25)},
-s3:{b:[0,0,0,6,46],r:[-10,4,0],ld:[2,-2,0,10,30],lg:[104,0,0,102,-10],st:['D',-.60,.1,.03],ad:arm(105,75),ag:arm(-68,60)},
+s1:{bl:'DG',b:[-.54,0,.475,0,74],r:[0,14,0,-30],fd:BD,fg:[...BG,[.25,-1,0]],ad:hand(-.075,.25),ag:hand(-.075,-.25)},
+s2:{bl:'DG',b:[-.59,0,.775,0,103],r:[0,3,0,-40],fd:BD,fg:BG,ad:hand(-.075,.25),ag:hand(-.075,-.25)},
+s3:{bl:'D',b:[0,0,0,6,46],r:[-10,4,0],ld:[2,-2,0,10,30],lg:[104,0,0,102,-10],st:['D',-.60,.1,.03],ad:arm(105,75),ag:arm(-68,60)},
 // Dreipunktstart: beide Füße und die Hand gegenüber dem vorderen Bein am Boden, ohne Block
 t1:{b:[-.66,0,.66,0,84],r:[0,10,0,-34],fd:[-.62,.09,0,0,14],fg:[-1.04,-.09,0,0,46],ad:arm(-18,60),ag:hand(-.085,-.17)},
 t2:{b:[-.52,0,.745,0,98],r:[-6,3,0,-40],fd:[-.62,.09,0,0,26],fg:[-1.04,-.09,0,0,54],ad:arm(-42,88),ag:hand(-.085,-.17)},
-t3:{b:[0,0,0,6,46],r:[-10,4,0],ld:[2,-2,0,10,30],lg:[104,0,0,102,-10],st:['D',-.50,.09],ad:arm(105,75),ag:arm(-68,60)},
+t3:{luft:'G',b:[0,0,0,6,46],r:[-10,4,0],ld:[2,-2,0,10,30],lg:[104,0,0,102,-10],st:['D',-.50,.09],ad:arm(105,75),ag:arm(-68,60)},
 s4:{b:[0,0,0,4,40],r:[8,4,0],lg:[58,-3,0,74,-14],ld:[12,4,0,88,15],st:['G',.42,-.06],ad:arm(-20,85),ag:arm(30,90)},
 s5:{b:[0,0,0,-6,36],r:[10,4,0],lg:[4,-3,0,10,33],ld:[100,0,0,98,-10],st:['G',.42,-.06],ad:arm(-66,75),ag:arm(80,80)},
 s6:{b:[0,0,0,-4,27],r:[8,2,0],ld:[46,-3,0,50,-10],lg:[8,5,0,95,12],st:['D',1.75,.05],ad:arm(-30,88),ag:arm(38,90)},
@@ -31,7 +43,8 @@ h2:{b:[-.24,0,.765,0,38],r:[0,6,0,-22],fd:[-.22,.09,0,0,12],fg:[-.58,-.09,0,0,48
 h3:{b:[0,0,0,6,38],r:[-10,4,0],ld:[2,-2,0,10,30],lg:[100,0,0,102,-10],st:['D',-.10,.09],ad:arm(98,75),ag:arm(-66,62)}});
 ATLAS.startHaltung=S;ATLAS.block={D:BD,G:BG};
 const vor=(p,dx,l=0)=>{const q=ATLAS.ort(p,dx);q.b[4]-=l;return q},HS={s4:vor(S.s4,.40,6),s5:vor(S.s5,.40,6),s6:vor(S.s6,.40,5),s7:vor(S.s7,.40,5)};
-const K={...sp,...S};
+// Kurze Ruhe in der Fertigstellung, danach Zeiten wie im Wettkampf (Millisekunden bis zur jeweiligen Haltung)
+S.s2r=S.s2;S.t2r=S.t2;S.h2r=S.h2;const K={...sp,...S};
 const Z=['k1','k2','k3','k3b','k4','k5','k6','k7'],P={
 s1:['Auf die Plätze','Fünf Stützpunkte: beide Hände, beide Füße an den Fußplatten und das hintere Knie am Boden. Die Schultern stehen etwa über den Händen.',['Schultergürtel stützen|B|i|serr tri|trap bic|Die Arme sind gestreckt, der Sägemuskel hält das Schulterblatt am Brustkorb.','Rumpf halten|B|i|rect obl|ere|Der Rücken bleibt lang und ruhig.']],
 s2:['Fertig','Das Becken steigt über Schulterhöhe. Das vordere Knie ist etwa rechtwinklig, das hintere offener.',['Beine vorspannen|B|i|quad gmax ham|ilio|Beide Füße drücken schon jetzt gegen die Blöcke.','Rumpf halten|B|i|ere rect||Vorder- und Rückseite spannen gemeinsam.','Schultergürtel stützen|B|i|serr tri|trap bic|Das Gewicht verlagert sich leicht auf die Hände.']],
@@ -62,7 +75,7 @@ const kurv=ATLAS.takt(kh,{c1:'c4',c2:'c5'});
 const kp=kur(sp);kp.c1=kp.k1;kp.c2=kp.k2;kp.c4=kp.k4;kp.c5=kp.k5;
 ATLAS.add({id:'sprint',name:'Sprint',gr:'Lauf',seite:['Erster Schritt','Körperseite','Körperseite'],
 info:'Im Start zählt die Kraft von Gesäß und Quadrizeps, bei Höchsttempo vor allem die Oberschenkelrückseite. Ihr Gegenspieler, der Hüftbeuger, muss genauso schnell sein.',ps:K,
-dur:{s1:900,s2:900,s3:520,t1:900,t2:900,t3:500,h1:800,h2:800,h3:460,s4:420,s5:360,s6:360,s7:360},start:'k3',
-tech:[{k:'st',n:'Blockstart',seite:['Vorderes Bein','Vorderes Bein','Hinteres Bein'],seq:['s1','s2','s3','s4','s5','s6','s7'],ty:.55,an:['start',{D:BD,G:BG}],fol:1},{k:'dp',n:'Dreipunktstart',seite:['Vorderes Bein','Vorderes Bein','Hinteres Bein'],seq:['t1','t2','t3','s4','s5','s6','s7'],ty:.6,an:['start'],fol:1},{k:'ho',n:'Hochstart',seite:['Vorderes Bein','Vorderes Bein','Hinteres Bein'],seq:['h1','h2','h3','s4','s5','s6','s7'],ps:HS,ty:.7,an:['start'],fol:1},{k:'fl',n:'Fliegend',seq:Z,an:['bahn'],hl:.88,cyc:3.8,tempo:3.4,fol:1},{k:'ku',n:'Kurve',seq:['c1','c2','k3','k3b','c4','c5','k6','k7'],an:['oval',OV],oval:OV,ps:kp,hl:.88*Math.cos(13*Math.PI/180),cyc:3.8,tempo:3.4,fol:1}],
+dur:{s2:900,s2r:700,s3:370,t2:900,t2r:700,t3:400,h2:800,h2r:500,h3:420,s4:125,s5:103,s6:155,s7:90},start:'k3',
+tech:[{k:'st',n:'Blockstart',seite:['Vorderes Bein','Vorderes Bein','Hinteres Bein'],frei:'e',seq:['s1','s2','_s2r','s3','s4','s5','s6','s7'],ty:.55,an:['start',{D:BD,G:BG}],fol:1},{k:'dp',n:'Dreipunktstart',seite:['Vorderes Bein','Vorderes Bein','Hinteres Bein'],frei:'e',seq:['t1','t2','_t2r','t3','s4','s5','s6','s7'],ty:.6,an:['start'],fol:1},{k:'ho',n:'Hochstart',seite:['Vorderes Bein','Vorderes Bein','Hinteres Bein'],frei:'e',seq:['h1','h2','_h2r','h3','s4','s5','s6','s7'],ps:HS,ty:.7,an:['start'],fol:1},{k:'fl',n:'Fliegend',seq:Z,an:['bahn'],hl:.86,...kontakt(86),bolt:physik(BO.tc),wieKontakt,mind:10,fol:1},{k:'ku',n:'Kurve',seq:['c1','c2','k3','k3b','c4','c5','k6','k7'],an:['oval',OV],oval:OV,ps:kp,hl:.86*Math.cos(13*Math.PI/180),cyc:4.2,tempo:8.9,mind:10,fol:1}],
 ph:{...P,...ganz,...kurv}});
 }

@@ -10,12 +10,12 @@ d5:{b:[7.0,0,1.14,4,3],r:[-6,3,0],lg:[84,0,0,78,-6],ld:[-18,0,0,70,22]},
 d6:{b:[0,0,0,6,-2],r:[-9,2,0],lg:[36,-3,0,10,-8],ld:[-10,0,0,78,15],st:['G',A2]},
 d6b:{b:[0,0,0,0,2],r:[0,4,0],lg:[16,-3,0,44,-24],ld:[36,0,0,104,0],st:['G',A2]},
 d7:{b:[0,0,0,-6,0],r:[9,-2,0],lg:[-15,-3,0,8,36],ld:[90,0,0,88,-6],st:['G',A2]},
-d8:{...sh(W.fh,8.75)},d9:sh(W.kla,8.1),d10:sh(W.lan,8.1)};
+d8:{...sh(W.fh,8.75)},d8b:sh(W.kl0,8.02),d9:sh(W.kla,7.87),d10:sh(W.lan,7.5),d10b:sh(W.la2,7.5),d11:sh(W.rut,7.5),d11b:sh(W.au1,7.5),d12:sh(W.auf,7.5)};
 const ein={d1:[70,-50],d2:[-42,45],d3:[-45,40],d3b:[5,0],d4:[70,-55],d5:[55,-50],d6:[42,-45],d6b:[0,5],d7:[-50,80]},dop={d1:[80,80],d2:[-20,-15],d3:[-58,-58],d3b:[-10,-10],d4:[88,88],d5:[-30,-30],d6:[-60,-60],d6b:[-10,-10],d7:[115,115]};
-const mit=a=>Object.fromEntries(Object.entries(K).map(([k,p])=>[k,a[k]?{...p,ad:arm(a[k][0],70,14),ag:arm(a[k][1],70,14)}:p])),seq=['d1','d2','d3','_d3b','d4','d5','d6','_d6b','d7','d8','d9','d10'],g={seq,an:['weit',{a:10.4}],fol:1,weit:.9};
+const mit=a=>Object.fromEntries(Object.entries(K).map(([k,p])=>[k,a[k]?{...p,ad:arm(a[k][0],70,14),ag:arm(a[k][1],70,14)}:p])),seq=['d1','d2','d3','_d3b','d4','d5','d6','_d6b','d7','d8','_d8b','d9','d10','_d10b','d11','_d11b','d12'],g={seq,an:['weit',{a:10.4}],fol:1,weit:.9,sand:'d10',frei:'a',flug:[['d1','d3'],['d4','d6'],['d7','d10']]};
 ATLAS.add({id:'drei',name:'Dreisprung',gr:'Sprung',seite:['Hop-Bein','Hop-Bein-Seite','Gegenseite'],
 info:'Hop und Step werden vom selben Bein abgesprungen, der Jump vom anderen. Bei den Zwischenlandungen wirken mit die höchsten Stoßkräfte der Leichtathletik.',ps:mit(ein),
-dur:{d2:560,d3:480,d3b:150,d4:190,d5:470,d6:470,d6b:150,d7:190,d8:560,d9:520,d10:420},start:'d3',
+dur:{d2:264,d3:266,d3b:70,d4:62,d5:236,d6:206,d6b:78,d7:64,d8:290,d8b:178,d9:131,d10:134,d10b:55,d11:115,d11b:420,d12:820},start:'d3',
 tech:[{k:'e',n:'Einarmschwung',...g},{k:'d',n:'Doppelarmschwung',ps:mit(dop),...g}],
 ph:{
 d1:['Absprung Hop','Flacher Absprung vom Balken, das Tempo soll erhalten bleiben.',['Hüftstreckung|D|k|gmax ham|ilio|Mehr nach vorn als beim Weitsprung.','Knie- und Fußstreckung|D|k|quad calf|ham tib|Schnell und vollständig.','Schwungbein heben|G|k|ilio quad|gmax ham|Bleibt nur kurz oben.']],
@@ -27,5 +27,7 @@ d6:['Landung Step','Das andere Bein übernimmt die Last und setzt aktiv auf.',['
 d7:['Absprung Jump','Der letzte Absprung geht stärker nach oben.',['Hüftstreckung|G|k|gmax ham|ilio|Holt die verbliebene Höhe heraus.','Knie- und Fußstreckung|G|k|quad calf|ham tib|Vollständig bis zur Fußspitze.','Schwungbein heben|D|k|ilio quad|gmax ham|Unterstützt den Auftrieb.','Arme hochschwingen|B|k|delta trap|lat|Beim Doppelarmschwung besonders wirksam.']],
 d8:['Flug Jump','Meist im Hang oder Schrittsprung.',['Hüfte öffnen|B|i|gmax ham|ilio|Verzögert die Drehung nach vorn.','Arme oben halten|B|i|delta trap|lat|Verlängert den Körper.','Rücken strecken|B|i|ere|rect|Leichte Bogenspannung.']],
 d9:['Landevorbereitung','Beide Beine schwingen nach vorn.',['Beine anheben|B|k|ilio quad|gmax ham|Fast gestreckt.','Oberkörper beugen|B|k|rect obl|ere|Klappt den Beinen entgegen.','Beweglichkeit hinten|B|e|ham|quad|Begrenzt, wie weit die Füße nach vorn kommen.']],
-d10:['Landung','Die Fersen treffen in den Sand, das Becken rutscht nach.',['Landung abfangen|B|e|quad gmax|ham|Weich in die Knie.','Becken nach vorn ziehen|B|k|ham|quad|Über die Fersen hinweg.']]}});
+d10:['Fersen im Sand','Die Fersen treffen weit vor dem Körper zuerst in den Sand. Gemessen wird bis zum hintersten Abdruck.',['Beine vorn halten|B|i|ilio quad|gmax ham|Die Füße sinken möglichst spät.','Fußspitzen anziehen|B|i|tib|calf|So trifft die Ferse zuerst.','Rumpf vorgebeugt halten|B|i|rect obl|ere|Hält den Schwerpunkt vor dem Gesäß.']],
+d11:['Hineinrutschen','Die Knie geben sofort nach, das Becken rutscht nach vorn in die Spur der Fersen.',['Landung abfangen|B|e|quad gmax|ham|Weich in die Knie.','Becken nach vorn ziehen|B|k|ham|quad|Über die Fersen hinweg.','Oberkörper vorn halten|B|i|rect obl ilio|ere|Verhindert das Zurückfallen.']],
+d12:['Nach vorn aufstehen','Der Schwung trägt den Körper über die Füße. Die Grube wird nach vorn oder zur Seite verlassen, nie nach hinten.',['Knie und Hüfte strecken|B|k|quad gmax|ham ilio|Der Körper richtet sich über den Füßen auf.','Rumpf aufrichten|B|k|ere|rect|Erst wenn das Gewicht vorn ist.','Gleichgewicht halten|B|i|calf tib gmed||Der Sand gibt nach.']]}});
 }

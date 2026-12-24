@@ -1,32 +1,39 @@
 {
 // Letzte drei Schritte kurz, lang, kurz: Mittelwerte der Männer beim Weltfinale 2009, auf die Modellgröße 1,70 m umgerechnet (angenommen 1,85 m)
 const{arm}=ATLAS,up=(a=165,o=18)=>({sh:[a,o,0],el:22}),SL={m:[2.30,2.59,2.15],f:[2.19,2.32,1.99]},SK=1.70/1.85,x1=-.02-SL.m[2]*SK,x2=x1-SL.m[1]*SK,x3=x2-SL.m[0]*SK,fu=(x,z,an=0,li=0)=>[x-.13,z,0,li,an],K={
-l1:{b:[x3+.35,0,.885,-6,5],r:[11,0,0],fg:fu(x3,-.045,58),ld:[88,0,0,98,-8],ad:arm(-60,88),ag:arm(56,80)},
-l1b:{b:[x3+1.10,0,.89,-3,5],r:[5,0,0],lg:[-14,0,0,52,32],ld:[54,0,0,50,-2],ad:arm(-46,88),ag:arm(44,84)},
-l1c:{b:[x2-.22,0,.875,-4,4],r:[6,0,0],fd:fu(x2,.045,4),lg:[8,0,0,112,12],ad:arm(-34,86),ag:arm(32,86)},
-s2:{b:[x2+.06,0,.865,0,4],r:[0,0,0],fd:fu(x2,.045,10),lg:[48,0,0,122,0],ad:arm(2,86),ag:arm(0,86)},
-l2:{b:[x2+.37,0,.88,6,3],r:[-11,0,0],fd:fu(x2,.045,60),lg:[90,0,0,88,-8],ad:arm(58,80),ag:arm(-62,88)},
-l2b:{b:[x2+1.22,0,.88,4,2],r:[-6,0,0],ld:[-18,0,0,56,32],lg:[58,0,0,44,-2],ad:arm(48,84),ag:arm(-48,88)},
-l2c:{b:[x1-.27,0,.845,4,1],r:[-6,0,0],fg:fu(x1,-.045,0),ld:[4,0,0,108,12],ad:arm(34,86),ag:arm(-34,86)},
+l1:{b:[x3+.38,0,.85,-6,5],r:[11,0,0],fg:fu(x3,-.045,70),ld:[88,0,0,98,-8],ad:arm(-60,88),ag:arm(56,80)},
+l1b:{b:[x3+1.10,0,.853,-3,5],r:[5,0,0],lg:[-14,0,0,52,32],ld:[54,0,0,50,-2],ad:arm(-46,88),ag:arm(44,84)},
+l1c:{b:[x2-.20,0,.85,-4,4],r:[6,0,0],fd:fu(x2,.045,4),lg:[8,0,0,112,12],ad:arm(-34,86),ag:arm(32,86)},
+s2:{b:[x2+.06,0,.843,0,4],r:[0,0,0],fd:fu(x2,.045,10),lg:[48,0,0,122,0],ad:arm(2,86),ag:arm(0,86)},
+l2:{b:[x2+.40,0,.845,6,3],r:[-11,0,0],fd:fu(x2,.045,70),lg:[90,0,0,88,-8],ad:arm(58,80),ag:arm(-62,88)},
+l2b:{b:[x2+1.22,0,.843,4,2],r:[-6,0,0],ld:[-18,0,0,56,32],lg:[58,0,0,44,-2],ad:arm(48,84),ag:arm(-48,88)},
+l2c:{b:[x1-.27,0,.825,4,1],r:[-6,0,0],fg:fu(x1,-.045,0),ld:[4,0,0,108,12],ad:arm(34,86),ag:arm(-34,86)},
 vor:{b:[x1+.05,0,.785,0,0],r:[0,0,0],fg:fu(x1,-.045,2),ld:[44,0,0,118,2],ad:arm(2,86),ag:arm(2,86)},
 l3:{b:[x1+.37,0,.80,-6,-1],r:[10,0,0],fg:fu(x1,-.045,50),ld:[68,0,0,84,-8],ad:arm(-50,84),ag:arm(48,82)},
 l3b:{b:[x1+.98,0,.805,-6,-3],r:[10,0,0],lg:[-16,0,0,62,24],ld:[56,-2,0,44,-4],ad:arm(-46,82),ag:arm(46,84)},
 ste:{b:[0,0,0,-6,-5],r:[9,0,0],ld:[30,-3,0,13,-11],lg:[-8,0,0,74,18],st:['D',-.02],ad:arm(-42,80),ag:arm(42,85)},
-abs:{b:[0,0,0,6,-1],r:[-9,-3,0],ld:[-15,-3,0,7,36],lg:[88,0,0,88,-6],st:['D',-.02],ad:arm(95,75),ag:arm(-48,85)},
+abs:{b:[0,0,0,6,-1],r:[-9,-3,0],ld:[-17,-3,0,3,38],lg:[88,0,0,88,-6],st:['D',-.02],ad:arm(95,75),ag:arm(-48,85)},
 fs:{b:[2.5,0,1.40,3,2],r:[-6,2,0],ld:[-22,2,0,62,24],lg:[74,2,0,56,0],ad:arm(85,40,20),ag:arm(-25,60,30)},
 fh:{b:[2.5,0,1.40,0,-4],r:[0,-15,0],ld:[-16,5,0,66,20],lg:[-10,5,0,62,20],ad:up(170,22),ag:up(170,22)},
-fl:{b:[1.7,0,1.34,-3,1],r:[4,-4,0],ld:[72,2,0,70,0],lg:[-20,2,0,40,20],ad:arm(-40,40,40),ag:up(150,20)},
-fm:{b:[3.1,0,1.38,3,2],r:[-4,2,0],ld:[-4,3,0,45,10],lg:[88,2,0,52,0],ad:up(160,18),ag:arm(-20,40,45)},
-kla:{b:[4.55,0,1.05,0,16],r:[0,30,0],ld:[108,4,0,26,-12],lg:[108,4,0,26,-12],ad:arm(105,12,8,0),ag:arm(105,12,8,0)},
-lan:{b:[5.17,0,.47,0,16],r:[0,30,0],fd:[5.72,.1,0,0,-16,[0,1,.4]],fg:[5.72,-.1,0,0,-16,[0,1,.4]],ad:arm(70,10,10,0),ag:arm(70,10,10,0)}};
-ATLAS.sprungSchritte=SL;ATLAS.sprungSkala=SK;const lauf=['l1','_l1b','_l1c','s2','l2','_l2b','_l2c','vor','l3','_l3b','ste','abs'],g={weg:1,an:['weit',{a:2.4,v:-9,m:[x3,x2,x1]}],fol:1,weit:.9},kl='Beide Beine schwingen nach vorn, der Oberkörper klappt dagegen.';
+fl:{b:[1.7,0,1.31,-3,1],r:[4,-4,0],ld:[72,2,0,70,0],lg:[-20,2,0,40,20],ad:arm(-40,40,40),ag:up(150,20)},
+fm:{b:[3.1,0,1.39,3,2],r:[-4,2,0],ld:[-4,3,0,45,10],lg:[88,2,0,52,0],ad:up(160,18),ag:arm(-20,40,45)},
+// Flug und Landung auf einer Wurfparabel: Hüfthöhe = 0,93 + 0,346·u − 0,0638·u² (u = Weg ab dem Abdruck), beim Klappen sinkt das Becken etwa 6 cm unter die Bahn
+kl0:{b:[4.1,0,1.28,0,6],r:[0,12,0],ld:[84,4,0,74,-4],lg:[84,4,0,74,-4],ad:arm(142,14,14,0),ag:arm(142,14,14,0)},
+kl1:{b:[4.1,0,1.28,1,8],r:[-2,14,0],ld:[66,3,0,82,0],lg:[92,3,0,48,-6],ad:arm(112,14,14,0),ag:arm(84,16,16,0)},
+kla:{b:[5.0,0,1.06,0,16],r:[0,30,0],ld:[112,4,0,20,-14],lg:[112,4,0,20,-14],ad:arm(105,12,8,0),ag:arm(105,12,8,0)},
+lan:{b:[6.27,0,.62,0,20],r:[0,24,0],fd:[6.85,.1,4,-0.01,-32,[.3,1,.10]],fg:[6.85,-.1,-4,-0.01,-32,[.3,1,-.10]],ad:arm(16,14,16),ag:arm(16,14,16)},
+la2:{zieh:'DG',b:[6.61,0,.35,0,18],r:[0,30,0],fd:[7.03,.1,4,-0.005,-24,[.3,1,.10]],fg:[7.03,-.1,-4,-0.005,-24,[.3,1,-.10]],ad:arm(52,14,16),ag:arm(52,14,16)},
+rut:{zieh:'DG',b:[6.93,0,.125,0,-10],r:[0,36,0],fd:[7.42,.1,4,0,-18,[.3,1,.10]],fg:[7.42,-.1,-4,0,-18,[.3,1,-.10]],ad:arm(84,14,14),ag:arm(84,14,14)},
+au1:{b:[7.19,0,.35,0,36],r:[0,28,0],fd:[7.41,.1,4,0,0,[.3,1,.10]],fg:[7.41,-.1,-4,0,0,[.3,1,-.10]],ad:arm(82,14,22),ag:arm(82,14,22)},
+auf:{b:[7.38,0,.852,0,4],r:[0,2,0],fd:[7.41,.1,4,0,0,[.3,1,.10]],fg:[7.41,-.1,-4,0,0,[.3,1,-.10]],ad:arm(8,14,14),ag:arm(8,14,14)}};
+ATLAS.sprungSchritte=SL;ATLAS.sprungSkala=SK;const lauf=['l1','_l1b','_l1c','s2','l2','_l2b','_l2c','vor','l3','_l3b','ste','abs'],g={weg:1,an:['weit',{a:2.4,v:-9,m:[x3,x2,x1]}],fol:1,weit:.9,sand:'lan',frei:'a',flug:[['abs','lan']]},kl='Beide Beine schwingen nach vorn, der Oberkörper klappt dagegen.';
 ATLAS.sprungHaltung=K;
-// Dauer aus dem Hüftweg: überall gleiches Anlauftempo
-const HX={ste:-.55,abs:.20},LD={},LK=['l1','l1b','l1c','s2','l2','l2b','l2c','vor','l3','l3b','ste','abs'],hx=k=>HX[k]??K[k].b[0];LK.forEach((k,i)=>{if(i)LD[k]=Math.round((hx(k)-hx(LK[i-1]))/3.9*1000)});LD.abs=300;
+// Dauer aus dem Hüftweg: überall gleiches Anlauftempo von 8,2 m/s
+const HX={ste:-.55,abs:.20},LD={},LK=['l1','l1b','l1c','s2','l2','l2b','l2c','vor','l3','l3b','ste','abs'],hx=k=>HX[k]??K[k].b[0];LK.forEach((k,i)=>{if(i)LD[k]=Math.round((hx(k)-hx(LK[i-1]))/8.2*1000)});LD.abs=112;
 ATLAS.add({id:'weit',name:'Weitsprung',gr:'Sprung',seite:['Sprungbein','Sprungbeinseite','Schwungbeinseite'],
 info:'Das Sprungbein muss in Sekundenbruchteilen ein Vielfaches des Körpergewichts abfangen und wieder abdrücken. Diese Belastung trifft fast nur eine Seite.',ps:K,
-dur:{...LD,fs:700,fh:700,fl:480,fm:480,kla:650,lan:420},start:'l1',
-tech:[{k:'sc',n:'Schrittsprung',seq:[...lauf,'fs','kla','lan'],...g},{k:'ha',n:'Hangsprung',seq:[...lauf,'fh','kla','lan'],...g},{k:'la',n:'Laufsprung',seq:[...lauf,'fl','fm','kla','lan'],...g}],
+dur:{...LD,fs:276,fh:276,fl:180,fm:168,kl0:196,kl1:196,kla:110,lan:158,la2:55,rut:115,au1:420,auf:820},start:'l1',
+tech:[{k:'sc',n:'Schrittsprung',seq:[...lauf,'fs','_kl1','kla','lan','_la2','rut','_au1','auf'],...g},{k:'ha',n:'Hangsprung',seq:[...lauf,'fh','_kl0','kla','lan','_la2','rut','_au1','auf'],...g},{k:'la',n:'Laufsprung',seq:[...lauf,'fl','fm','_kl1','kla','lan','_la2','rut','_au1','auf'],...g,dur:{...LD,fl:180,fm:170,kl1:122,kla:110,lan:158,la2:55,rut:115,au1:420,auf:820}}],
 ph:{
 l1:['Drittletzter Schritt: kurz','Vom Schwungbein auf das Sprungbein. Normaler schneller Sprintschritt, das Tempo ist fast am höchsten.',['Hüftstreckung|G|k|gmax ham|ilio|Drückt den Körper nach vorn.','Fußabdruck|G|k|calf|tib|Kurz und federnd.','Knie heben|D|k|ilio quad|gmax ham|Wie im Sprint, der Oberkörper richtet sich schon auf.','Rumpf stabilisieren|B|i|rect obl ere||Hält das Becken ruhig.']],
 s2:['Stütz vor dem langen Schritt','Das Sprungbein stützt unter der Hüfte und bereitet den langen Schritt vor.',['Hüfte strecken|D|k|gmax ham|ilio|Zieht den Körper über den Fuß.','Knie stabil halten|D|e|quad|ham|Die Hüfte sinkt hier noch kaum.','Becken stabilisieren|D|i|gmed|add|Verhindert das seitliche Abkippen.','Fuß versteifen|D|e|calf|tib|Speichert Energie für den Abdruck.','Schwungbein durchziehen|G|k|ilio|gmax|Eng gefaltet nach vorn.']],
@@ -40,5 +47,7 @@ fh:['Hang','Beide Beine hängen hinter der Hüfte, die Arme sind oben. Die lange
 fl:['Erster Luftschritt','Die Beine laufen in der Luft weiter und wechseln das erste Mal.',['Sprungbein vorführen|D|k|ilio quad|gmax ham|Mit gebeugtem Knie nach vorn.','Schwungbein zurückziehen|G|k|gmax ham|ilio quad|Lang nach hinten schwingen.','Arme kreisen|B|k|delta deltp|lat pec|Gleichen die Beinbewegung aus.']],
 fm:['Zweiter Luftschritt','Das Schwungbein ist wieder vorn, das Sprungbein zieht nach.',['Bein vorführen|G|k|ilio quad|gmax ham|Bleibt für die Landung vorn.','Sprungbein nachziehen|D|k|ilio|gmax|Schließt zum anderen Bein auf.','Rumpf stabilisieren|B|i|rect obl ere||Hält das Gleichgewicht.']],
 kla:['Landevorbereitung',kl,['Beine anheben|B|k|ilio quad|gmax ham|Die Beine sind fast gestreckt.','Oberkörper beugen|B|k|rect obl|ere|Das Klappen bringt die Füße weiter nach vorn.','Beweglichkeit hinten|B|e|ham|quad|Eine verkürzte Rückseite kostet hier Weite.','Arme nach vorn unten|B|k|lat pec|delta|Unterstützt das Anheben der Beine.']],
-lan:['Landung','Die Fersen treffen zuerst in den Sand, die Knie geben nach und das Becken rutscht zu den Füßen.',['Landung abfangen|B|e|quad gmax|ham|Die Knie beugen sich weich.','Becken nach vorn ziehen|B|k|ham|quad|Verhindert das Zurückfallen.','Fuß abbremsen|B|e|tib|calf|Kontrolliert den Fersenkontakt.']]}});
+lan:['Fersen im Sand','Die Fersen treffen weit vor dem Körper zuerst in den Sand. Gemessen wird bis zum hintersten Abdruck. Die Arme schwingen nach unten und hinten, das hält die Füße lange oben.',['Beine vorn halten|B|i|ilio quad|gmax ham|Die Füße sinken möglichst spät.','Fußspitzen anziehen|B|i|tib|calf|So trifft die Ferse zuerst.','Rumpf vorgebeugt halten|B|i|rect obl|ere|Hält den Schwerpunkt vor dem Gesäß.','Arme nach hinten schwingen|B|k|lat deltp|delta pec|Der Gegenschwung hebt die Beine.']],
+rut:['Hineinrutschen','Die Knie geben sofort nach, das Becken rutscht nach vorn in die Spur der Fersen. Die Füße schieben den Sand vor sich her.',['Landung abfangen|B|e|quad gmax|ham|Weich nachgeben, nicht gegen den Sand stemmen.','Becken nach vorn ziehen|B|k|ham|quad|Die Fersen ziehen das Becken heran.','Oberkörper vorn halten|B|i|rect obl ilio|ere|Verhindert das Zurückfallen.','Arme nach vorn reißen|B|k|delta pec|lat|Nehmen den Körper mit nach vorn.']],
+auf:['Nach vorn aufstehen','Der Schwung trägt den Körper über die Füße. Die Grube wird nach vorn oder zur Seite verlassen, nie nach hinten.',['Knie und Hüfte strecken|B|k|quad gmax|ham ilio|Der Körper richtet sich über den Füßen auf.','Rumpf aufrichten|B|k|ere|rect|Erst wenn das Gewicht vorn ist.','Gleichgewicht halten|B|i|calf tib gmed||Der Sand gibt nach.']]}});
 }

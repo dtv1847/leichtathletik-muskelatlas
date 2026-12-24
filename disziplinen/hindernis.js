@@ -8,8 +8,8 @@ w5:{b:[1.75,0,1.24,-2,6],r:[4,4,0],ld:[50,2,0,24,2],lg:[-14,2,0,60,22],ad:arm(-3
 w6:{b:[0,0,0,2,8],r:[-3,5,0],ld:[18,-3,0,16,6],lg:[12,0,0,92,10],st:['D',2.95],ad:arm(-15,80,18),ag:arm(18,85,18)}};
 ATLAS.add({id:'hindernis',name:'Hindernislauf',gr:'Lauf',seite:['Nachziehbein','Nachziehbein','Schwungbein'],
 info:'35 Überquerungen in 3000 Metern, sieben davon am Wassergraben. Zur Laufausdauer kommen Sprünge und Landungen auf müden Beinen.',ps:K,
-dur:{h2:360,h3:330,h4:280,h5:320,h6:330,w2:430,w3:330,w4:380,w5:460,w6:420},start:'w3',
-tech:[{k:'w',n:'Wassergraben',seq:['w1','w2','w3','w4','w5','w6'],an:['graben',{h:.762}],fol:1,weit:.3},{k:'h',n:'Hindernis',seq:['h1','h2','h3','h4','h5','h6'],an:['hindernis',{h:.762}],fol:1}],
+dur:{h2:135,h3:155,h4:90,h5:76,h6:95,w2:200,w3:135,w4:125,w5:195,w6:190},start:'w3',
+tech:[{k:'w',n:'Wassergraben',seq:['w1','w2','w3','w4','w5','w6'],an:['graben',{h:.762}],frei:'ae',fol:1,weit:.3},{k:'h',n:'Hindernis',seq:['h1','h2','h3','h4','h5','h6'],an:['hindernis',{h:.762}],frei:'ae',fol:1}],
 ph:{
 w1:['Abdruck zum Balken','Der Abdruck geht nach vorn oben, das Tempo bleibt erhalten.',['Hüftstreckung|D|k|gmax ham|ilio|Kräftig, aber nicht zu hoch.','Fußstreckung|D|k|calf|tib|Gibt den letzten Impuls.','Knie heben|G|k|ilio quad|gmax ham|Der Fuß zielt auf die Oberkante des Balkens.']],
 w2:['Aufsetzen auf dem Balken','Der Fuß setzt mit gebeugtem Knie weich auf, der Oberkörper bleibt tief.',['Aufsetzen abfedern|G|e|quad gmax|ham|Das Knie gibt nach, damit die Hüfte flach bleibt.','Gleichgewicht halten|G|i|gmed calf|add tib|Der Balken ist nur 12,7 cm breit.','Rumpf vorneigen|B|i|rect ere||Hält den Körperschwerpunkt tief.']],

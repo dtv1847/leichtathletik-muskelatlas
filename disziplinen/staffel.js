@@ -16,12 +16,12 @@ v:[-.02,-.05,.455, .7,-.7,-.2, .0,.0,1, -1,0,.0]};
 // Richtung des Stabs in der Hand bei der Übergabe
 const IM={s:[.05,1,0],d:[.93,.36,0],w:[.42,.91,0],v:[.10,1,0]};
 const bau=(typ,o)=>{const L=o.L,C=[{x:.86,s:'G',u:o.u0}];L.forEach((l,i)=>C.push({x:C[i].x+l,s:i%2?'G':'D',u:Math.min(1,o.u0+(1-o.u0)*(i+1)/o.auf)}));
- const N=C.length,ue=o.ue,V=i=>o.v*Math.min(1,.42+.58*Math.sqrt(Math.min(1,(i+.6)/o.auf*1.0)));
+ const N=C.length,ue=o.ue,V=i=>(L[Math.min(i,L.length-1)])*(i?o.f:o.f*.9);
  // Arm bleibt ab dem Aufsetzen von Schritt ue-1 hinten, Übergabe im Mittelstütz von Schritt ue
  const teil={a:0,b:.25,c:.5,d:.75},zu=(i,t)=>i+teil[t];
  const um=(p,i,t)=>{const z=zu(i,t);if(z>=ue-o.vor&&z<=ue+.3){const q={...p,ad:AN[typ],r:[...p.r]};q.r[0]*=.4;if(typ=='v'){q.r[0]=22;q.r[2]=62}return q}if(typ=='v'&&z<ue-o.vor){const q={...p,r:[...p.r]};q.r[0]+=14;q.r[2]=66;return q}return p};
  const M=ATLAS.anlauf({C,v:V,name:'a',x0:[-.02,0],um,bis:'d'});
- const H={...M.H},seq=[...M.seq],dur={...M.dur};H.s0=o.s0;H.s1=o.s1;seq.unshift('s0','_s1');dur.s1=o.t1;dur.a0a=300;
+ const H={...M.H},seq=[...M.seq],dur={...M.dur};H.s0=o.s0;H.s1=o.s1;seq.unshift('s0','_s1');dur.s1=o.t1;dur.a0a=o.t0;
  const nenn=(k,neu)=>{seq[seq.indexOf('_'+k)]=neu;H[neu]=H[k];dur[neu]=dur[k];delete H[k]};for(const[k,neu]of o.z)nenn(k,neu);
  const key=seq.map(q=>q.replace('_','')),t=[0];key.slice(1).forEach((k,i)=>t.push(t[i]+dur[k]));
  // Bringer: läuft gleichmäßig mit Höchsttempo und ist bei der Übergabe um gap Meter dahinter, im gleichen Schritt
@@ -34,12 +34,12 @@ const S0={b:[-.32,0,.755,10,34],r:[14,6,78,-18],fd:[-.22,.09,6,0,8],fg:[-.60,-.0
  S1={b:[0,0,0,6,38],r:[-6,4,0],ld:[2,-2,0,10,30],lg:[98,0,0,102,-10],st:['D',-.10,.09],ad:arm(94,75),ag:arm(-62,62)},
  V0={b:[-.24,0,.845,20,6],r:[34,2,68,-4],fd:[-.22,.09,14,0,0],fg:[-.56,-.09,8,0,28],ad:arm(-20,60,16),ag:arm(24,80)},
  V1={b:[0,0,0,10,22],r:[16,3,60],ld:[2,-2,0,12,28],lg:[78,0,0,88,-6],st:['D',-.10,.09],ad:arm(60,80),ag:arm(-45,75)};
-const o1={L:[1.14,1.28,1.40,1.50,1.58,1.66,1.72,1.78,1.82,1.86,1.88],u0:0,auf:6,ue:8,vor:1.0,v:3.6,s0:S0,s1:S1,t1:460,sp:1.86},
+const o1={L:[1.14,1.28,1.40,1.50,1.58,1.66,1.72,1.78,1.82,1.86,1.88],u0:0,auf:6,ue:8,vor:1.0,v:8.5,f:4.55,s0:S0,s1:S1,t1:420,t0:140,sp:1.86},
  z=t=>[['a1c','abl'],['a4b','bes'],['a7b','sig'+t],['a8b','ue'+t],['a10c','wei']],
  GAP={s:[1.17,.42],d:[1.29,.40],w:[.94,.41],v:[1.25,.25]};
-const T=(k,typ,n,ex={})=>{const o={...o1,z:z(typ),gap:GAP[typ][0],dz:GAP[typ][1],...ex},B=bau(typ,o);return{k,n,...B,dur:B.dur,an:['staffel',{v:-34,l:32,m:B.marke,w:typ=='v'?20:30}],ger:'staffel',fol:1,vx:-.62,weit:1.1}};
+const T=(k,typ,n,ex={})=>{const o={...o1,z:z(typ),gap:GAP[typ][0],dz:GAP[typ][1],...ex},B=bau(typ,o);return{k,n,...B,dur:B.dur,an:['staffel',{v:-34,l:32,m:B.marke,w:typ=='v'?20:30}],ger:'staffel',frei:'e',fol:1,vx:-.62,weit:1.1}};
 const tech=[T('s','s','Schubtechnik'),T('d','d','Drucktechnik'),T('w','w','Schwungtechnik'),
- T('v','v','Sichtwechsel 4 × 400 m',{L:[1.15,1.30,1.42,1.52,1.60,1.66,1.70,1.74],auf:5,ue:5,vor:2.0,v:2.9,sp:1.62,s0:V0,s1:V1,t1:480,u0:.35,z:[['a1c','anv'],['a3b','sigv'],['a5b','uev'],['a7c','wev']]})];
+ T('v','v','Sichtwechsel 4 × 400 m',{L:[1.15,1.30,1.42,1.52,1.60,1.66,1.70,1.74],auf:5,ue:5,vor:2.0,v:6.6,f:4.0,sp:1.62,s0:V0,s1:V1,t1:440,t0:150,u0:.35,z:[['a1c','anv'],['a3b','sigv'],['a5b','uev'],['a7c','wev']]})];
 for(const t of tech)if(t.k=='v'){t.ps.st0=t.ps.s0;t.seq[0]='st0';t.dur.st0=0}
 ATLAS.add({id:'staffel',name:'Staffellauf',gr:'Lauf',seite:['Annehmende Hand','Annehmende Seite','Gegenseite'],
 info:'Entscheidend ist das Tempo des Stabs: Beide Läufer sollen bei der Übergabe möglichst gleich schnell sein. Vorn läuft, wer annimmt, hinten, wer übergibt. Bei beiden sind die arbeitenden Muskeln eingefärbt.',ps:{},start:'ues',dur:{},tech,
